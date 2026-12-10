@@ -8,7 +8,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#151515;font:16px/1.6 system-ui,sans-serif}header{border-bottom:1px solid #e4dfd4;background:#fff}a{color:inherit;text-underline-offset:3px}header a{text-decoration:none}.wrap{width:min(1040px,calc(100% - 36px));margin:auto}.top{min-height:76px;display:flex;justify-content:space-between;align-items:center}.hero{padding:52px 0 34px}.hero h1{font-size:clamp(34px,6vw,65px);letter-spacing:-.06em;margin:0;line-height:1.1}.jump{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}.jump a,.cta{display:inline-block;padding:9px 14px;border:1px solid #cab995;background:#fff;text-decoration:none}.group{padding:26px 0 38px;border-top:1px solid #e4dfd4}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid article{background:white;border:1px solid #e4dfd4;padding:18px}.grid h3{margin:0;font-size:17px}.grid p{margin:.5em 0 0}.note{font-size:14px;color:#555}.group>.cta{margin-top:15px}.fc-benefit a{margin-top:4px}@media(max-width:650px){.grid{grid-template-columns:1fr}}
 </style>
-</head><body>
+<script src="/flex-shipping-estimate.js" defer></script></head><body>
 <header><div class="wrap top"><a class="brand" href="/" aria-label="FLEX CENTER home"><span class="fc-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="fc-word" aria-hidden="true"><strong>FLEX</strong><small>CENTER</small></span></a><a class="fc-language" href="/" lang="ko" hreflang="ko" aria-label="한국어">KR</a></div></header>
 <main class="wrap">
 <section class="hero"><h1>Find the right FLEX service.</h1><nav class="jump" aria-label="Services"><a href="#business">Business logistics &amp; sourcing</a><a href="#shop-ship">Shop &amp; Ship from Korea</a><a href="#pricing">Pricing</a><a href="#shipping-estimate">Shipping estimate</a></nav></section>
@@ -18,7 +18,7 @@
 <article><h3>FLEX PREP</h3><p>Inspection, labeling and packing for Amazon FBA, Walmart WFS, TikTok Shop FBT and Shopify 3PL inbound shipments.</p></article>
 <article><h3>FLEX BUY</h3><p>Overseas procurement and import support for businesses acting as the importer.</p></article>
 <article><h3>FLEX IMPORT</h3><p>Import through a partner importer and delivery within Korea.</p></article>
-<article><h3>FLEX RECOMMERCE</h3><p>Returns intake, photo inspection, and sorting for restocking, repacking or review. For businesses and registered sellers.</p></article>
+<article id="recommerce"><h3>FLEX RECOMMERCE</h3><p>Returns intake, photo inspection, and sorting for restocking, repacking or review. For businesses and registered sellers.</p></article>
 </div><a class="cta" href="/business#services">Business service details in Korean</a></section>
 <section class="group" id="shop-ship"><h2>Shop &amp; Ship from Korea</h2>
 <div class="grid">
@@ -64,7 +64,35 @@
 <p>Applied once per outbound shipment. Duties, taxes and carrier pass-through surcharges are excluded from the discount calculation.</p>
 </section>
 </section>
-<section class="fc-freight" id="shipping-estimate" aria-labelledby="estimate-title"><h2 id="estimate-title">International shipping estimate</h2><p>Prepare the destination country, packed weight and box dimensions. Your MY SHIP quote lists international shipping and any applicable carrier surcharges.</p></section>
+<section class="fc-freight" id="shipping-estimate" aria-labelledby="estimate-title">
+  <h2 id="estimate-title">International shipping estimate</h2>
+  <p>For one parcel shipped from Korea. Enter the weight and dimensions of the packed parcel.</p>
+  <div class="fc-estimator">
+    <form aria-describedby="estimate-status" data-estimate data-summary="Your parcel" data-invalid="Enter a number greater than zero for the weight and each dimension.">
+      <label for="estimate-destination">Destination country<select id="estimate-destination" name="country" required><option value="">Select a destination</option></select></label>
+      <div class="fc-estimate-measurements">
+      <label for="estimate-weight">Actual weight (kg)<input id="estimate-weight" name="weight" type="number" inputmode="decimal" step="any" required></label>
+      <label for="estimate-length">Length (cm)<input id="estimate-length" name="length" type="number" inputmode="decimal" step="any" required></label>
+      <label for="estimate-width">Width (cm)<input id="estimate-width" name="width" type="number" inputmode="decimal" step="any" required></label>
+      <label for="estimate-height">Height (cm)<input id="estimate-height" name="height" type="number" inputmode="decimal" step="any" required></label>
+      </div>
+      <button class="fc-estimate-button" type="submit">Check estimated shipping</button>
+    </form>
+    <p id="estimate-status" class="fc-estimate-status">Estimated prices will appear after the EMS, UPS and DHL rate tables are published.</p>
+    <div class="fc-estimate-result" hidden>
+      <p class="fc-estimate-summary" tabindex="-1" role="status"></p>
+      <table class="fc-rate-table fc-estimate-table" aria-label="Estimated shipping">
+        <thead><tr><th scope="col">Carrier</th><th scope="col">Estimated shipping</th></tr></thead>
+        <tbody><tr><th scope="row">EMS</th><td class="fc-rate-price">Rates pending</td></tr><tr><th scope="row">UPS</th><td class="fc-rate-price">Rates pending</td></tr><tr><th scope="row">DHL</th><td class="fc-rate-price">Rates pending</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<aside class="fc-business-returns" aria-labelledby="company-returns-title">
+  <h2 id="company-returns-title">Returns for Korean and overseas businesses</h2>
+  <p>FLEX RECOMMERCE handles returns intake, photo inspection and sorting for restocking, repacking or review for businesses and registered sellers.</p>
+  <a href="#recommerce">Explore FLEX RECOMMERCE →</a>
+</aside>
 <p class="note">Shopping and shipping services are being prepared for public launch. Available shipping and handover arrangements depend on the order.</p>
 <a class="cta" href="/personal#personal-choices">Shopping and shipping guide in Korean</a>
 </section>

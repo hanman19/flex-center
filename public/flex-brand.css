@@ -42,3 +42,21 @@ a.fc-language{display:inline-flex;align-items:center;justify-content:center;min-
   .fc-rate-table tbody tr>*{padding:0;border:0}
   .fc-rate-table .fc-rate-condition{grid-column:1/-1;font-size:13px}
 }
+
+/* MY SHIP public delivery estimate */
+.fc-estimator,.fc-business-returns{margin-top:18px;padding:clamp(16px,4vw,28px);border:1px solid #e3d7c4;background:#fff}
+.fc-estimator label{display:grid;gap:6px;min-width:0;font-size:14px;font-weight:650}
+.fc-estimator select,.fc-estimator input{box-sizing:border-box;min-width:0;width:100%;min-height:44px;border:1px solid #c9c1b2;border-radius:4px;background:#fff;color:#191919;font:inherit;padding:8px 10px}
+.fc-estimator select{max-width:430px}
+.fc-estimate-measurements{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 18px}
+.fc-estimate-button{min-height:44px;border:0;border-radius:4px;background:#171717;color:#fff;font:inherit;font-weight:700;padding:10px 16px;cursor:pointer}
+.fc-estimate-status{font-size:13px;margin:12px 0 0}
+.fc-estimate-result{margin-top:14px}
+.fc-estimate-summary{font-weight:650}
+.fc-estimate-table thead th:first-child,.fc-estimate-table thead th:nth-child(2){width:50%}
+.fc-business-returns{margin-block:20px;background:#fbf7ef}
+.fc-business-returns h2{font-size:20px;margin:0}
+.fc-business-returns p{color:#555;margin:8px 0 10px}
+.fc-business-returns a{text-decoration:underline;text-underline-offset:3px;font-weight:650}
+@media(max-width:620px){.fc-estimate-measurements{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.fc-estimate-table tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}}
