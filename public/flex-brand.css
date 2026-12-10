@@ -14,3 +14,31 @@ a.fc-language{display:inline-flex;align-items:center;justify-content:center;min-
 .fc-benefit ul{padding-left:1.35em}
 .fc-benefit .outline{margin-top:4px}
 @media(max-width:420px){.account{gap:8px}.account .solid{padding-inline:10px}a.fc-language{min-height:30px;padding-inline:7px}}
+
+/* Public MY SHIP and MY BUY rates */
+.fc-pricing{scroll-margin-top:24px}
+.fc-price-jump,.fc-card-actions{display:flex;flex-wrap:wrap;gap:8px 12px;height:auto}
+.fc-price-jump a{display:inline-flex;align-items:center;min-height:38px;padding:7px 12px;border:1px solid #ded5c6;background:#fff;color:#654e22;text-decoration:none;font-size:14px;font-weight:650}
+.fc-price-jump a:hover{background:#fbf7ef}
+.fc-price-service{margin-top:24px}
+.fc-price-service h3{margin:0 0 10px;font-size:20px;scroll-margin-top:24px}
+.fc-rate-table{width:100%;border:1px solid #e3d7c4;border-collapse:collapse;table-layout:fixed;background:#fff;font-size:14px;line-height:1.55}
+.fc-rate-table tr>*{text-align:left;vertical-align:top;padding:12px 15px;border-bottom:1px solid #ede6da;overflow-wrap:anywhere}
+.fc-rate-table thead th{background:#f7f0e3;color:#5c471f}
+.fc-rate-table thead th:first-child{width:30%}
+.fc-rate-table thead th:nth-child(2){width:24%;text-align:right}
+.fc-rate-table .fc-rate-price{text-align:right;font-weight:750;font-variant-numeric:tabular-nums}
+.fc-rate-condition,.fc-rate-note{color:#555}
+.fc-rate-note{margin:9px 0 0;font-size:13px}
+.fc-rate-note a,.fc-freight a{text-decoration:underline;text-underline-offset:3px}
+.fc-freight{margin-top:28px;scroll-margin-top:24px}
+.fc-freight p{max-width:68ch;color:#555;line-height:1.7}
+@media(max-width:580px){
+  .fc-rate-table{display:block}
+  .fc-rate-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .fc-rate-table tbody{display:block}
+  .fc-rate-table tbody tr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:10px 12px;gap:3px 10px;border-top:1px solid #ede6da}
+  .fc-rate-table tbody tr:first-child{border-top:0}
+  .fc-rate-table tbody tr>*{padding:0;border:0}
+  .fc-rate-table .fc-rate-condition{grid-column:1/-1;font-size:13px}
+}
