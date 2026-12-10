@@ -1,0 +1,16 @@
+a.brand{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+a.brand .fc-mark{position:relative;display:block;flex:none;width:38px;height:38px;margin:0;border-radius:8px;background:#151515}
+.fc-mark i{position:absolute;display:block;left:9px;background:#efd6a5;transform:skewX(-24deg);border-radius:1px}
+.fc-mark i:nth-child(1){top:10px;width:22px;height:4px}
+.fc-mark i:nth-child(2){top:17px;left:11px;width:17px;height:4px}
+.fc-mark i:nth-child(3){top:10px;left:12px;width:5px;height:19px}
+a.brand .fc-word{display:grid;gap:2px;margin:0;line-height:1;color:#141414}
+.fc-word strong{font:900 24px/1 Inter,"Segoe UI",sans-serif;letter-spacing:-1.4px}
+.fc-word small{font:750 9px/1 Inter,"Segoe UI",sans-serif;letter-spacing:.23em;color:#735823}
+a.fc-language{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 9px;border:1px solid #ded5c6;border-radius:4px;font:700 12px/1 system-ui,sans-serif;color:#654e22;text-decoration:none;white-space:nowrap}
+.fc-handoff{margin-top:20px}
+.fc-benefit{margin-top:22px;padding:clamp(18px,4vw,30px);border:1px solid #e3d4b8;background:#fbf7ef;line-height:1.65}
+.fc-benefit h3{margin:0;font-size:22px}
+.fc-benefit ul{padding-left:1.35em}
+.fc-benefit .outline{margin-top:4px}
+@media(max-width:420px){.account{gap:8px}.account .solid{padding-inline:10px}a.fc-language{min-height:30px;padding-inline:7px}}
