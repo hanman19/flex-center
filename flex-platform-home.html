@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="기업 국제특송·물류와 해외 소싱, 한국 상품 구매와 해외배송 중 필요한 FLEX 서비스를 선택하세요.">
+  <title>FLEX CENTER · 필요한 서비스 선택</title>
+  <link rel="stylesheet" href="/flex-brand.css">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#faf9f6;color:#151515;font:16px/1.6 "Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible{outline:3px solid #ad7f2b;outline-offset:5px}
+    .frame{width:min(1100px,calc(100% - 40px));margin-inline:auto}
+    header{background:#fff;border-bottom:1px solid #e7e2d8}
+    .top{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:12px}
+    .account{display:flex;align-items:center;gap:16px;font-size:.875rem;font-weight:700}
+    .account a:first-child{padding-block:10px;text-decoration:underline;text-underline-offset:4px}
+    main{padding-block:clamp(38px,7vw,85px)}
+    h1,p,h2{margin:0;word-break:keep-all;overflow-wrap:anywhere}
+    h1{font-size:clamp(2rem,5vw,3.65rem);letter-spacing:-.065em;line-height:1.17}
+    .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(20px,4vw,42px)}
+    .choice{display:flex;flex-direction:column;min-width:0;gap:14px;padding:clamp(21px,4vw,39px);background:#fff;border:1px solid #e3d9c7;border-radius:14px}
+    .choice:hover{border-color:#a57f37;box-shadow:0 10px 25px #422c1710}
+    .choice.business{background:#1b1a18;border-color:#1b1a18;color:#fff}
+    .choice .audience{font-size:.85rem;color:#71531b;font-weight:750}
+    .choice.business .audience{color:#f1cd90}
+    .choice h2{font-size:clamp(1.55rem,3.2vw,2.4rem);line-height:1.25;letter-spacing:-.055em}
+    .choice .description{color:#535047;margin-bottom:8px}
+    .choice.business .description{color:#e3ded4}
+    .action{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:13px;border-top:1px solid #e6dfd1;font-weight:750}
+    .choice.business .action{border-color:#696155}
+    footer{border-top:1px solid #e7e2d8;color:#5b554b;font-size:.82rem;padding-block:18px}
+    @media(max-width:700px){.choices{grid-template-columns:minmax(0,1fr)}.account{gap:10px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="frame top">
+      <a class="brand" href="/" aria-label="FLEX CENTER"><span class="fc-word" aria-hidden="true"><strong>FLEX</strong><small>CENTER</small></span></a>
+      <nav class="account" aria-label="계정 및 언어"><a href="https://flex-operations.onrender.com/signin-with-chatgpt?return_to=%2Fworkspace">로그인</a><a class="fc-language" href="/flex-english.html" lang="en" hreflang="en" aria-label="English">EN</a></nav>
+    </div>
+  </header>
+  <main class="frame">
+    <h1>어떤 업무를 맡기시나요?</h1>
+    <div class="choices">
+      <a class="choice business" href="/business">
+        <p class="audience">포워더 · 물류사 · 셀러 · 기업 구매 담당자</p>
+        <h2>기업 물류·해외 소싱</h2>
+        <p class="description">한국발 특송 현장 운영, 플랫폼 입고와 반품 검수, 해외 상품 수입과 국내 납품.</p>
+        <span class="action">기업 서비스 보기 <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="choice" href="/personal">
+        <p class="audience">한국 상품을 해외에서 받으려는 고객</p>
+        <h2>한국 상품 구매·해외배송</h2>
+        <p class="description">한국에서 직접 구매한 상품을 보내거나, 상품 구매부터 FLEX에 맡기세요.</p>
+        <span class="action">구매·배송 서비스 보기 <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </main>
+  <footer><div class="frame">© FLEX CENTER</div></footer>
+</body>
+</html>

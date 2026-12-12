@@ -1,0 +1,103 @@
+a.brand{display:inline-flex;align-items:center;white-space:nowrap}
+a.brand .fc-word{display:grid;gap:2px;margin:0;line-height:1;color:#141414}
+.fc-word strong{font:900 24px/1 Inter,"Segoe UI",sans-serif;letter-spacing:-1.4px}
+.fc-word small{font:750 9px/1 Inter,"Segoe UI",sans-serif;letter-spacing:.23em;color:#735823}
+a.fc-language{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 9px;border:1px solid #ded5c6;border-radius:4px;font:700 12px/1 system-ui,sans-serif;color:#654e22;text-decoration:none;white-space:nowrap}
+.fc-handoff{margin-top:20px}
+.fc-benefit{margin-top:22px;padding:clamp(18px,4vw,30px);border:1px solid #e3d4b8;background:#fbf7ef;line-height:1.65}
+.fc-benefit h3{margin:0;font-size:22px}
+.fc-benefit ul{padding-left:1.35em}
+.fc-benefit .outline{margin-top:4px}
+@media(max-width:420px){.account{gap:8px}.account .solid{padding-inline:10px}a.fc-language{min-height:30px;padding-inline:7px}}
+
+/* Business and shopping pages share the same navigation grid. */
+.fc-site-header{
+  position:sticky;inset-block-start:0;z-index:10;display:block;
+  height:auto;min-height:0;padding:0;border-bottom:1px solid #e7e2d8;background:#fff
+}
+.fc-site-header .fc-header-inner{
+  width:min(1220px,calc(100% - 80px));min-height:76px;margin-inline:auto;
+  display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);
+  align-items:center;gap:16px
+}
+.fc-site-header .brand{justify-self:start}
+.fc-site-header .fc-header-menu,.fc-site-header .fc-header-account{
+  display:flex;align-items:center;flex-wrap:wrap;gap:18px;
+  width:auto;height:auto;margin:0;padding:0;order:initial
+}
+.fc-site-header .fc-header-menu{justify-content:center}
+.fc-site-header .fc-header-account{justify-self:end;justify-content:flex-end;gap:12px}
+.fc-site-header .fc-header-menu>a,.fc-site-header .fc-header-menu summary,
+.fc-site-header .fc-header-account>a{
+  display:inline-flex;align-items:center;min-height:44px;padding-block:4px;
+  border-bottom:0;font-size:14px;font-weight:700;line-height:1.25;white-space:nowrap
+}
+.fc-site-header .fc-header-account>a.fc-header-login{
+  padding-inline:13px;border-radius:6px;background:#151515;color:#fff
+}
+.fc-site-header .fc-header-account>a.fc-language{font-size:12px}
+html:has(.fc-site-header){scroll-padding-top:90px}
+@media(max-width:900px){
+  .fc-site-header .fc-header-inner{
+    width:min(1220px,calc(100% - 36px));min-height:0;padding-top:9px;
+    grid-template-columns:minmax(0,1fr) auto;gap:0 12px
+  }
+  .fc-site-header .fc-header-menu{
+    grid-column:1/-1;grid-row:2;justify-content:flex-start;gap:0 14px;padding-block:3px
+  }
+  .fc-site-header .fc-header-account{grid-column:2;grid-row:1}
+  .fc-site-header .fc-header-menu>a,.fc-site-header .fc-header-menu summary,
+  .fc-site-header .fc-header-account>a{font-size:13px}
+  html:has(.fc-site-header){scroll-padding-top:116px}
+}
+@media(max-width:380px){
+  .fc-site-header .fc-header-inner{width:calc(100% - 24px)}
+  .fc-site-header .fc-header-account,.fc-site-header .fc-header-menu{column-gap:9px}
+  .fc-site-header .fc-header-account>a.fc-header-login{padding-inline:9px}
+}
+
+/* Public MY SHIP and MY BUY rates */
+.fc-pricing{scroll-margin-top:24px}
+.fc-price-jump,.fc-card-actions{display:flex;flex-wrap:wrap;gap:8px 12px;height:auto}
+.fc-price-jump a{display:inline-flex;align-items:center;min-height:38px;padding:7px 12px;border:1px solid #ded5c6;background:#fff;color:#654e22;text-decoration:none;font-size:14px;font-weight:650}
+.fc-price-jump a:hover{background:#fbf7ef}
+.fc-price-service{margin-top:24px}
+.fc-price-service h3{margin:0 0 10px;font-size:20px;scroll-margin-top:24px}
+.fc-rate-table{width:100%;border:1px solid #e3d7c4;border-collapse:collapse;table-layout:fixed;background:#fff;font-size:14px;line-height:1.55}
+.fc-rate-table tr>*{text-align:left;vertical-align:top;padding:12px 15px;border-bottom:1px solid #ede6da;overflow-wrap:anywhere}
+.fc-rate-table thead th{background:#f7f0e3;color:#5c471f}
+.fc-rate-table thead th:first-child{width:30%}
+.fc-rate-table thead th:nth-child(2){width:24%;text-align:right}
+.fc-rate-table .fc-rate-price{text-align:right;font-weight:750;font-variant-numeric:tabular-nums}
+.fc-rate-condition,.fc-rate-note{color:#555}
+.fc-rate-note{margin:9px 0 0;font-size:13px}
+.fc-rate-note a,.fc-freight a{text-decoration:underline;text-underline-offset:3px}
+.fc-freight{margin-top:28px;scroll-margin-top:24px}
+.fc-freight p{max-width:68ch;color:#555;line-height:1.7}
+@media(max-width:580px){
+  .fc-rate-table{display:block}
+  .fc-rate-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .fc-rate-table tbody{display:block}
+  .fc-rate-table tbody tr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:10px 12px;gap:3px 10px;border-top:1px solid #ede6da}
+  .fc-rate-table tbody tr:first-child{border-top:0}
+  .fc-rate-table tbody tr>*{padding:0;border:0}
+  .fc-rate-table .fc-rate-condition{grid-column:1/-1;font-size:13px}
+}
+
+/* MY SHIP public delivery estimate */
+.fc-estimator,.fc-business-returns{margin-top:18px;padding:clamp(16px,4vw,28px);border:1px solid #e3d7c4;background:#fff}
+.fc-estimator label{display:grid;gap:6px;min-width:0;font-size:14px;font-weight:650}
+.fc-estimator select,.fc-estimator input{box-sizing:border-box;min-width:0;width:100%;min-height:44px;border:1px solid #c9c1b2;border-radius:4px;background:#fff;color:#191919;font:inherit;padding:8px 10px}
+.fc-estimator select{max-width:430px}
+.fc-estimate-measurements{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 18px}
+.fc-estimate-button{min-height:44px;border:0;border-radius:4px;background:#171717;color:#fff;font:inherit;font-weight:700;padding:10px 16px;cursor:pointer}
+.fc-estimate-status{font-size:13px;margin:12px 0 0}
+.fc-estimate-result{margin-top:14px}
+.fc-estimate-summary{font-weight:650}
+.fc-estimate-table thead th:first-child,.fc-estimate-table thead th:nth-child(2){width:50%}
+.fc-business-returns{margin-block:20px;background:#fbf7ef}
+.fc-business-returns h2{font-size:20px;margin:0}
+.fc-business-returns p{color:#555;margin:8px 0 10px}
+.fc-business-returns a{text-decoration:underline;text-underline-offset:3px;font-weight:650}
+@media(max-width:620px){.fc-estimate-measurements{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.fc-estimate-table tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}}
