@@ -7,24 +7,41 @@
 <link rel="stylesheet" href="/flex-brand.css">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#151515;font:16px/1.6 system-ui,sans-serif}header{border-bottom:1px solid #e4dfd4;background:#fff}a{color:inherit;text-underline-offset:3px}header a{text-decoration:none}.wrap{width:min(1040px,calc(100% - 36px));margin:auto}.top{min-height:76px;display:flex;justify-content:space-between;align-items:center}.hero{padding:52px 0 34px}.hero h1{font-size:clamp(34px,6vw,65px);letter-spacing:-.06em;margin:0;line-height:1.1}.jump{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}.jump a,.cta{display:inline-block;padding:9px 14px;border:1px solid #cab995;background:#fff;text-decoration:none}.group{padding:26px 0 38px;border-top:1px solid #e4dfd4}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid article{background:white;border:1px solid #e4dfd4;padding:18px}.grid h3{margin:0;font-size:17px}.grid p{margin:.5em 0 0}.note{font-size:14px;color:#555}.group>.cta{margin-top:15px}.fc-benefit a{margin-top:4px}@media(max-width:650px){.grid{grid-template-columns:1fr}}
-</style>
+.business-route-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:820px){.business-route-grid{grid-template-columns:1fr}}</style>
 <script src="/flex-shipping-estimate.js" defer></script></head><body>
 <header><div class="wrap top"><a class="brand" href="/" aria-label="FLEX CENTER home"><span class="fc-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="fc-word" aria-hidden="true"><strong>FLEX</strong><small>CENTER</small></span></a><a class="fc-language" href="/" lang="ko" hreflang="ko" aria-label="한국어">KR</a></div></header>
 <main class="wrap">
-<section class="hero"><h1>Find the right FLEX service.</h1><nav class="jump" aria-label="Services"><a href="#business">Business logistics &amp; sourcing</a><a href="#shop-ship">Shop &amp; Ship from Korea</a><a href="#pricing">Pricing</a><a href="#shipping-estimate">Shipping estimate</a></nav></section>
-<section class="group" id="business"><h2>Business logistics &amp; sourcing</h2>
-<div class="grid">
-<article><h3>FLEX E-SHIPPING</h3><p>Export parcel warehouse operations in Korea for freight forwarders and logistics providers.</p></article>
-<article><h3>FLEX PREP</h3><p>Inspection, labeling and packing for Amazon FBA, Walmart WFS, TikTok Shop FBT and Shopify 3PL inbound shipments.</p></article>
-<article><h3>FLEX BUY</h3><p>Overseas procurement and import support for businesses acting as the importer.</p></article>
-<article><h3>FLEX IMPORT</h3><p>Import through a partner importer and delivery within Korea.</p></article>
-<article id="recommerce"><h3>FLEX RECOMMERCE</h3><p>Returns intake, photo inspection, and sorting for restocking, repacking or review. For businesses and registered sellers.</p></article>
-</div><a class="cta" href="/business#services">Business service details in Korean</a></section>
-<section class="group" id="shop-ship"><h2>Shop &amp; Ship from Korea</h2>
-<div class="grid">
-<article><h3>FLEX MY SHIP</h3><p>Already bought your items? Send them to our Korean warehouse and request international shipping.</p><p><a href="#ship-rates">View MY SHIP fees</a></p></article>
-<article><h3>FLEX MY BUY</h3><p>Send your product links and options. After purchase and arrival, choose overseas shipping with MY SHIP or handover to your preferred logistics provider.</p><p><a href="#buy-rates">View MY BUY fees</a></p></article>
-</div>
+<section class="hero">
+  <h1>What would you like FLEX to handle?</h1>
+  <nav class="jump" aria-label="Services"><a href="#business">Business logistics &amp; sourcing</a><a href="#shop-ship">Shop &amp; ship from Korea</a></nav>
+</section>
+<section class="group" id="business">
+  <h2>Business logistics &amp; sourcing</h2>
+  <div class="grid business-route-grid">
+    <article>
+      <h3>Handle outbound express parcels</h3>
+      <p><a href="/business#express"><strong>FLEX E-SHIPPING</strong></a> · Receiving, measuring, labeling and carrier handoff in Korea for freight forwarders.</p>
+    </article>
+    <article>
+      <h3>Prepare inventory or handle returns</h3>
+      <p><a href="/business#prep"><strong>FLEX PREP</strong></a> · Inspect, label and pack inventory for platform fulfillment centers.</p>
+      <p id="recommerce"><a href="/business#recommerce"><strong>FLEX RECOMMERCE</strong></a> · Inspect and sort returned goods for businesses and registered sellers.</p>
+    </article>
+    <article>
+      <h3>Bring overseas goods into Korea</h3>
+      <p><a href="/business#buy"><strong>FLEX BUY</strong></a> · Your business is the importer.</p>
+      <p><a href="/business#import"><strong>FLEX IMPORT</strong></a> · A partner imports the goods for delivery within Korea.</p>
+      <p><a href="/business#import-comparison">Compare the two options in Korean</a></p>
+    </article>
+  </div>
+</section>
+<section class="group" id="shop-ship">
+  <h2>Shop &amp; ship from Korea</h2>
+  <p>Have you already bought your items?</p>
+  <div class="grid">
+    <article><h3>Yes, I need overseas shipping</h3><p><strong>FLEX MY SHIP</strong> · Send your items to the FLEX warehouse in Korea and request international shipping.</p><p><a href="#ship-rates">View MY SHIP fees</a></p></article>
+    <article><h3>No, I need help buying them</h3><p><strong>FLEX MY BUY</strong> · Send your Korean product links and options to request a purchase quote.</p><p><a href="#buy-rates">View MY BUY fees</a></p></article>
+  </div>
 <section class="fc-pricing" id="pricing" aria-labelledby="pricing-title">
   <h2 id="pricing-title">Service pricing</h2><p class="fc-rate-note">Prices are in USD. Check your quote for the amount payable in KRW.</p>
   <nav class="fc-price-jump" aria-label="Pricing sections"><a href="#ship-rates">MY SHIP fees</a><a href="#buy-rates">MY BUY fees</a><a href="#bundle-title">Bundle savings</a></nav>
