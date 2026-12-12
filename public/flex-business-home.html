@@ -98,14 +98,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex="-1"]:focus
 @media(max-width:630px){.business-page{--section-gutter:15px}}
 /* Keep the three business navigation targets distinct on narrow screens. */
 .fc-site-header .fc-header-menu.nav{column-gap:clamp(28px,3.5vw,48px)}
-@media(max-width:900px){.fc-site-header .fc-header-menu.nav{column-gap:22px}}
+@media(max-width:900px){
+  .fc-site-header .fc-header-menu.nav{position:relative;column-gap:22px}
+  .fc-site-header .fc-header-menu.nav>details{position:static}
+  .fc-site-header .fc-header-menu.nav .dropdown{
+    inset-inline-start:0;width:min(330px,100%);max-height:65dvh;overflow-y:auto
+  }
+}
 @media(max-width:380px){.fc-site-header .fc-header-menu.nav{column-gap:14px}}
 </style>
 <link rel="stylesheet" href="/flex-brand.css"></head>
 <body id="home">
 <header class="fc-site-header">
   <div class="fc-header-inner">
-    <a class="brand" href="/" aria-label="FLEX CENTER 홈"><span class="fc-word" aria-hidden="true"><strong>FLEX</strong><small>CENTER</small></span></a>
+    <a class="brand" href="/" aria-label="FLEX CENTER 홈"><span class="fc-word" aria-hidden="true"><strong>FLEX</strong><small><span>C</span><span>E</span><span>N</span><span>T</span><span>E</span><span>R</span></small></span></a>
     <nav class="nav fc-header-menu" aria-label="기업 서비스 메뉴">
       <a href="#company" lang="en">ABOUT FLEX</a>
       <details id="service-menu"><summary lang="en">SERVICES</summary><ul class="dropdown">
