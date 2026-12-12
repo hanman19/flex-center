@@ -8,7 +8,7 @@
 <style>
 :root{font:16px/1.65 "Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:#172923;background:#f7f8f3;scroll-behavior:smooth;scroll-padding-top:90px;--ink:#172923;--mute:#4d6159;--line:#d7dfd6;--green:#145c47;--deep:#123e32;--light:#e0f2c7;--paper:#f7f8f3;--white:#fff}
 *{box-sizing:border-box}body,h1,h2,h3,p,dl,dd,ol,ul{margin:0}a{color:inherit;text-decoration:none}button,summary{font:inherit;cursor:pointer}button{color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #3c9572;outline-offset:4px}h1,h2,h3,p,dd{word-break:keep-all;overflow-wrap:anywhere}ul,ol{padding-left:1.3em}[hidden]{display:none!important}
-.wrap{width:min(1220px,calc(100% - 80px));margin-inline:auto}.preview{padding:6px 0;background:#e8ede4;color:#3d544a;font-size:12px}.header{position:relative;z-index:3;border-bottom:1px solid var(--line);background:#fff}.head{min-height:76px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}.brand{font-size:23px;font-weight:900;letter-spacing:-.06em;white-space:nowrap;width:max-content}.brand span{color:var(--green);font-weight:580}.nav,.account{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:730}.account{justify-self:end;gap:15px}.nav>a,.account>a,.nav summary{min-height:44px;display:flex;align-items:center;white-space:nowrap}.nav a[aria-current="page"],.nav details[open]>summary{color:var(--green);text-decoration:underline;text-underline-offset:6px}.nav details{position:relative}.nav summary{gap:8px;list-style:none}.nav summary::-webkit-details-marker{display:none}.nav summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-4px}.nav details[open] summary::after{transform:rotate(225deg);margin-top:3px}.dropdown{position:absolute;left:-12px;top:100%;width:min(330px,88vw);margin:4px 0 0;padding:7px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:0 14px 32px #17292326}.dropdown a{padding:9px 11px;display:grid;gap:1px;border-radius:5px}.dropdown a:hover,.dropdown a:focus-visible{background:#eef5ed}.dropdown small{color:var(--mute);font-weight:550;font-size:12px}.nav details[data-current="true"]>summary{color:var(--green)}
+.wrap{width:min(var(--fc-content-max),calc(100% - 80px));margin-inline:auto}.preview{padding:6px 0;background:#e8ede4;color:#3d544a;font-size:12px}.header{position:relative;z-index:3;border-bottom:1px solid var(--line);background:#fff}.head{min-height:76px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}.brand{font-size:23px;font-weight:900;letter-spacing:-.06em;white-space:nowrap;width:max-content}.brand span{color:var(--green);font-weight:580}.nav,.account{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:730}.account{justify-self:end;gap:15px}.nav>a,.account>a,.nav summary{min-height:44px;display:flex;align-items:center;white-space:nowrap}.nav a[aria-current="page"],.nav details[open]>summary{color:var(--green);text-decoration:underline;text-underline-offset:6px}.nav details{position:relative}.nav summary{gap:8px;list-style:none}.nav summary::-webkit-details-marker{display:none}.nav summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-4px}.nav details[open] summary::after{transform:rotate(225deg);margin-top:3px}.dropdown{position:absolute;left:-12px;top:100%;width:min(330px,88vw);margin:4px 0 0;padding:7px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:0 14px 32px #17292326}.dropdown a{padding:9px 11px;display:grid;gap:1px;border-radius:5px}.dropdown a:hover,.dropdown a:focus-visible{background:#eef5ed}.dropdown small{color:var(--mute);font-weight:550;font-size:12px}.nav details[data-current="true"]>summary{color:var(--green)}
 .button{display:inline-flex;align-items:center;justify-content:center;gap:15px;min-height:46px;width:max-content;max-width:100%;padding:9px 16px;border-radius:6px;border:1px solid var(--deep);background:var(--deep);color:#fff;font-weight:750;font-size:14px}.button:hover{background:var(--green)}.button.secondary{background:transparent;color:var(--deep)}.button.secondary:hover{background:#eaf3e7}.account .button{padding-inline:13px;min-height:40px}.text-link{color:var(--green);font-weight:780;font-size:14px;border-bottom:1px solid #87a59a;padding-bottom:3px;width:max-content}.text-link:hover{border-color:var(--green)}
 .home-first{padding:clamp(35px,5.2vw,74px) 0 32px;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:clamp(25px,6vw,86px)}h1{font-size:clamp(37px,5.3vw,70px);line-height:1.13;font-weight:850;letter-spacing:-.085em}.home-first h1 span{color:var(--green)}.lead{margin-top:18px;color:var(--mute);font-size:clamp(15px,1.45vw,18px);max-width:61ch}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:24px}
 .finder{background:var(--deep);color:#fff;border-radius:12px;padding:clamp(18px,3vw,30px)}.finder h2{font-size:19px;letter-spacing:-.055em;margin-bottom:8px}.finder a{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border-top:1px solid #ffffff32;padding:11px 0}.finder a:last-child{padding-bottom:3px}.finder a:hover strong{color:var(--light)}.finder strong{display:block;font-size:15px}.finder small{display:block;color:#e4eee9;font-size:12px}.finder .arrow{color:var(--light);font-size:18px}
@@ -87,7 +87,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex="-1"]:focus
 @media(max-width:820px){.business-jobs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:530px){.import-compare-options{grid-template-columns:minmax(0,1fr)}}
 /* Full-width section backgrounds and a shared content alignment. */
-.business-page{--section-gutter:max(40px,calc((100% - 1220px)/2))}
+.business-page{--section-gutter:max(40px,calc((100% - var(--fc-content-max))/2))}
 .business-page>section{padding-inline:var(--section-gutter)}
 .business-page>.home-section{padding-block:clamp(36px,6vw,76px)}
 .business-page>#connected-services,.business-page>#company,.business-page>#guide{background:#f7f7f6}
@@ -98,14 +98,30 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex="-1"]:focus
 @media(max-width:630px){.business-page{--section-gutter:15px}}
 /* Keep the three business navigation targets distinct on narrow screens. */
 .fc-site-header .fc-header-menu.nav{column-gap:clamp(28px,3.5vw,48px)}
-@media(max-width:900px){.fc-site-header .fc-header-menu.nav{column-gap:22px}}
+@media(max-width:900px){
+  .fc-site-header .fc-header-menu.nav{position:relative;column-gap:22px}
+  .fc-site-header .fc-header-menu.nav>details{position:static}
+  .fc-site-header .fc-header-menu.nav .dropdown{
+    inset-inline-start:0;width:min(330px,100%);max-height:65dvh;overflow-y:auto
+  }
+}
 @media(max-width:380px){.fc-site-header .fc-header-menu.nav{column-gap:14px}}
+@media(min-width:1700px){
+  .business-intro h1{font-size:clamp(4.25rem,3vw,5.75rem)}
+  .business-intro .lead,.business-page .service-description .lead{font-size:clamp(18px,1vw,22px)}
+  .business-page>.home-section .section-title{font-size:clamp(44px,2vw,58px)}
+  .business-jobs,.business-page .details-grid{gap:clamp(18px,1.1vw,28px)}
+  .business-job{padding:clamp(26px,1.1vw,36px)}
+  .business-job h3{font-size:clamp(23px,1.2vw,28px)}
+  .job-links strong{font-size:clamp(17px,.85vw,20px)}
+  .job-audience,.job-links span,.alternate-route{font-size:clamp(14px,.7vw,17px)}
+}
 </style>
 <link rel="stylesheet" href="/flex-brand.css"></head>
 <body id="home">
 <header class="fc-site-header">
   <div class="fc-header-inner">
-    <a class="brand" href="/" aria-label="FLEX CENTER 홈"><span class="fc-word" aria-hidden="true"><strong>FLEX</strong><small>CENTER</small></span></a>
+    <a class="brand" href="/" aria-label="FLEX CENTER 홈"><span class="fc-word" aria-hidden="true"><strong>FLEX</strong><small><span>C</span><span>E</span><span>N</span><span>T</span><span>E</span><span>R</span></small></span></a>
     <nav class="nav fc-header-menu" aria-label="기업 서비스 메뉴">
       <a href="#company" lang="en">ABOUT FLEX</a>
       <details id="service-menu"><summary lang="en">SERVICES</summary><ul class="dropdown">
