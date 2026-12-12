@@ -13,7 +13,7 @@
     a:focus-visible{outline:3px solid #ad7f2b;outline-offset:5px}
     .frame{width:min(1100px,calc(100% - 40px));margin-inline:auto}
     header{background:#fff;border-bottom:1px solid #e7e2d8}
-    .top{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:12px}
+    .top{display:flex;align-items:center;justify-content:flex-end;min-height:72px;gap:12px}
     .account{display:flex;align-items:center;gap:16px;font-size:.875rem;font-weight:700}
     .account a:first-child{padding-block:10px;text-decoration:underline;text-underline-offset:4px}
     main{padding-block:clamp(38px,7vw,85px)}
@@ -37,7 +37,6 @@
 <body>
   <header>
     <div class="frame top">
-      <a class="brand" href="/" aria-label="FLEX CENTER"><span class="fc-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="fc-word" aria-hidden="true"><strong>FLEX</strong><small>CENTER</small></span></a>
       <nav class="account" aria-label="계정 및 언어"><a href="https://flex-operations.onrender.com/signin-with-chatgpt?return_to=%2Fworkspace">로그인</a><a class="fc-language" href="/flex-english.html" lang="en" hreflang="en" aria-label="English">EN</a></nav>
     </div>
   </header>
