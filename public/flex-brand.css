@@ -1,3 +1,4 @@
+:root{--fc-content-max:clamp(1220px,64vw,2240px)}
 a.brand{display:inline-flex;align-items:center;white-space:nowrap}
 a.brand .fc-word{display:grid;grid-template-columns:max-content;gap:2px;margin:0;line-height:1;color:#141414}
 .fc-word strong{font:900 24px/1 Inter,"Segoe UI",sans-serif;letter-spacing:normal}
@@ -17,7 +18,7 @@ a.fc-language{display:inline-flex;align-items:center;justify-content:center;min-
   height:auto;min-height:0;padding:0;border-bottom:1px solid #e7e2d8;background:#fff
 }
 .fc-site-header .fc-header-inner{
-  width:min(1220px,calc(100% - 80px));min-height:76px;margin-inline:auto;
+  width:min(var(--fc-content-max),calc(100% - 80px));min-height:76px;margin-inline:auto;
   display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);
   align-items:center;gap:16px
 }
