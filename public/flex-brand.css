@@ -15,6 +15,52 @@ a.fc-language{display:inline-flex;align-items:center;justify-content:center;min-
 .fc-benefit .outline{margin-top:4px}
 @media(max-width:420px){.account{gap:8px}.account .solid{padding-inline:10px}a.fc-language{min-height:30px;padding-inline:7px}}
 
+/* Business and shopping pages share the same navigation grid. */
+.fc-site-header{
+  position:sticky;inset-block-start:0;z-index:10;display:block;
+  height:auto;min-height:0;padding:0;border-bottom:1px solid #e7e2d8;background:#fff
+}
+.fc-site-header .fc-header-inner{
+  width:min(1220px,calc(100% - 80px));min-height:76px;margin-inline:auto;
+  display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);
+  align-items:center;gap:16px
+}
+.fc-site-header .brand{justify-self:start}
+.fc-site-header .fc-header-menu,.fc-site-header .fc-header-account{
+  display:flex;align-items:center;flex-wrap:wrap;gap:18px;
+  width:auto;height:auto;margin:0;padding:0;order:initial
+}
+.fc-site-header .fc-header-menu{justify-content:center}
+.fc-site-header .fc-header-account{justify-self:end;justify-content:flex-end;gap:12px}
+.fc-site-header .fc-header-menu>a,.fc-site-header .fc-header-menu summary,
+.fc-site-header .fc-header-account>a{
+  display:inline-flex;align-items:center;min-height:44px;padding-block:4px;
+  border-bottom:0;font-size:14px;font-weight:700;line-height:1.25;white-space:nowrap
+}
+.fc-site-header .fc-header-account>a.fc-header-login{
+  padding-inline:13px;border-radius:6px;background:#151515;color:#fff
+}
+.fc-site-header .fc-header-account>a.fc-language{font-size:12px}
+html:has(.fc-site-header){scroll-padding-top:90px}
+@media(max-width:900px){
+  .fc-site-header .fc-header-inner{
+    width:min(1220px,calc(100% - 36px));min-height:0;padding-top:9px;
+    grid-template-columns:minmax(0,1fr) auto;gap:0 12px
+  }
+  .fc-site-header .fc-header-menu{
+    grid-column:1/-1;grid-row:2;justify-content:flex-start;gap:0 14px;padding-block:3px
+  }
+  .fc-site-header .fc-header-account{grid-column:2;grid-row:1}
+  .fc-site-header .fc-header-menu>a,.fc-site-header .fc-header-menu summary,
+  .fc-site-header .fc-header-account>a{font-size:13px}
+  html:has(.fc-site-header){scroll-padding-top:116px}
+}
+@media(max-width:380px){
+  .fc-site-header .fc-header-inner{width:calc(100% - 24px)}
+  .fc-site-header .fc-header-account,.fc-site-header .fc-header-menu{column-gap:9px}
+  .fc-site-header .fc-header-account>a.fc-header-login{padding-inline:9px}
+}
+
 /* Public MY SHIP and MY BUY rates */
 .fc-pricing{scroll-margin-top:24px}
 .fc-price-jump,.fc-card-actions{display:flex;flex-wrap:wrap;gap:8px 12px;height:auto}

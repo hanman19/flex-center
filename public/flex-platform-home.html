@@ -1,3 +1,63 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FLEX CENTER · 서비스 선택</title><style>
-*{box-sizing:border-box}body{margin:0;background:#fafafa;color:#151515;font-family:Inter,'Segoe UI','Malgun Gothic',sans-serif}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #af8534;outline-offset:6px}.top{height:95px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e5e5e5}.brand{display:flex;align-items:center;gap:10px}.mark{display:grid;place-items:center;width:37px;height:37px;background:#111;border-radius:8px}.mark:before{content:'';width:20px;height:20px;background:#f5c96a;clip-path:polygon(0 0,100% 0,84% 24%,26% 24%,26% 43%,80% 43%,64% 66%,26% 66%,26% 100%,0 100%)}.word{display:grid;gap:2px;line-height:1}.word strong{font-size:24px;font-weight:900;letter-spacing:-1.5px}.word small{font-size:10px;font-weight:800;letter-spacing:2px;color:#79560f}.note{font-size:12px;color:#898989}main{max-width:1220px;margin:auto;padding:64px 6% 55px}.intro{text-align:center;margin-bottom:40px}.intro p{font-size:11px;letter-spacing:2px;color:#8b8069;margin:0 0 16px}.intro h1{font-size:31px;font-weight:500;letter-spacing:-1.5px;margin:0}.choices{display:grid;grid-template-columns:1fr 1fr;gap:22px}.choice{min-height:350px;padding:40px;display:flex;flex-direction:column;border:1px solid #ddd;background:white;transition:transform .18s,box-shadow .18s}.choice:hover{transform:translateY(-4px);box-shadow:0 15px 35px #0000000b}.choice.business{background:#151719;color:white;border-color:#151719}.label{font-size:11px;letter-spacing:2px;color:#969da5;margin:0 0 35px}.choice h2{font-size:clamp(31px,3.5vw,47px);line-height:1.12;letter-spacing:-2px;font-weight:600;margin:0 0 23px}.choice .desc{font-size:14px;line-height:1.9;color:#7b8086;margin:0 0 30px}.business .desc{color:#b0b5bd}.bottom{border-top:1px solid #ddd;margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}.business .bottom{border-color:#41444a}.bottom span:last-child{font-size:11px;color:#91979f;font-weight:400}.footer{display:flex;justify-content:space-between;gap:15px;margin-top:38px;font-size:11px;color:#929292;line-height:1.8}@media(max-width:700px){.top{height:80px}.note{font-size:10px}.choices{grid-template-columns:1fr}.choice{min-height:300px;padding:28px}main{padding-top:38px}.intro h1{font-size:25px}.choice h2{font-size:39px}.label{margin-bottom:26px}.footer{display:block}.footer p{margin:5px 0}}
-</style><link rel="stylesheet" href="/flex-brand.css"></head><body><header class="top"><a class="brand" href="/" aria-label="FLEX CENTER"><span class="fc-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="fc-word" aria-hidden="true"><strong>FLEX</strong><small>CENTER</small></span></a><a class="fc-language" href="/flex-english.html" lang="en" hreflang="en" aria-label="English">EN</a></header><main><div class="intro"><p>WELCOME TO FLEX CENTER</p><h1>당신에게 맞는 FLEX를 만나보세요.</h1></div><div class="choices"><a class="choice business" href="/business"><p class="label">BUSINESS LOGISTICS &amp; SOURCING</p><h2>Across Borders.<br>In Sync.</h2><p class="desc">국제특송 현장 운영, 플랫폼 입고 준비,<br>기업 구매·수입, 반품 검수까지.</p><div class="bottom"><span>기업 물류·구매</span><span>BUSINESS</span></div></a><a class="choice" href="/personal"><p class="label">SHOP &amp; SHIP FROM KOREA</p><h2>Your Finds.<br>Delivered.</h2><p class="desc">한국 상품을 대신 구매하거나,<br>직접 구매한 상품을 해외로 보내세요.</p><div class="bottom"><span>한국 상품 구매·배송</span><span>PERSONAL</span></div></a></div><div class="footer"><p>© FLEX CENTER</p><p>기업의 비즈니스와 개인의 쇼핑을 연결합니다.</p></div></main></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="기업 국제특송·물류와 해외 소싱, 한국 상품 구매와 해외배송 중 필요한 FLEX 서비스를 선택하세요.">
+  <title>FLEX CENTER · 필요한 서비스 선택</title>
+  <link rel="stylesheet" href="/flex-brand.css">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#faf9f6;color:#151515;font:16px/1.6 "Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible{outline:3px solid #ad7f2b;outline-offset:5px}
+    .frame{width:min(1100px,calc(100% - 40px));margin-inline:auto}
+    header{background:#fff;border-bottom:1px solid #e7e2d8}
+    .top{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:12px}
+    .account{display:flex;align-items:center;gap:16px;font-size:.875rem;font-weight:700}
+    .account a:first-child{padding-block:10px;text-decoration:underline;text-underline-offset:4px}
+    main{padding-block:clamp(38px,7vw,85px)}
+    h1,p,h2{margin:0;word-break:keep-all;overflow-wrap:anywhere}
+    h1{font-size:clamp(2rem,5vw,3.65rem);letter-spacing:-.065em;line-height:1.17}
+    .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(20px,4vw,42px)}
+    .choice{display:flex;flex-direction:column;min-width:0;gap:14px;padding:clamp(21px,4vw,39px);background:#fff;border:1px solid #e3d9c7;border-radius:14px}
+    .choice:hover{border-color:#a57f37;box-shadow:0 10px 25px #422c1710}
+    .choice.business{background:#1b1a18;border-color:#1b1a18;color:#fff}
+    .choice .audience{font-size:.85rem;color:#71531b;font-weight:750}
+    .choice.business .audience{color:#f1cd90}
+    .choice h2{font-size:clamp(1.55rem,3.2vw,2.4rem);line-height:1.25;letter-spacing:-.055em}
+    .choice .description{color:#535047;margin-bottom:8px}
+    .choice.business .description{color:#e3ded4}
+    .action{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:13px;border-top:1px solid #e6dfd1;font-weight:750}
+    .choice.business .action{border-color:#696155}
+    footer{border-top:1px solid #e7e2d8;color:#5b554b;font-size:.82rem;padding-block:18px}
+    @media(max-width:700px){.choices{grid-template-columns:minmax(0,1fr)}.account{gap:10px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="frame top">
+      <a class="brand" href="/" aria-label="FLEX CENTER"><span class="fc-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="fc-word" aria-hidden="true"><strong>FLEX</strong><small>CENTER</small></span></a>
+      <nav class="account" aria-label="계정 및 언어"><a href="https://flex-operations.onrender.com/signin-with-chatgpt?return_to=%2Fworkspace">로그인</a><a class="fc-language" href="/flex-english.html" lang="en" hreflang="en" aria-label="English">EN</a></nav>
+    </div>
+  </header>
+  <main class="frame">
+    <h1>어떤 업무를 맡기시나요?</h1>
+    <div class="choices">
+      <a class="choice business" href="/business">
+        <p class="audience">포워더 · 물류사 · 셀러 · 기업 구매 담당자</p>
+        <h2>기업 물류·해외 소싱</h2>
+        <p class="description">한국발 특송 현장 운영, 플랫폼 입고와 반품 검수, 해외 상품 수입과 국내 납품.</p>
+        <span class="action">기업 서비스 보기 <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="choice" href="/personal">
+        <p class="audience">한국 상품을 해외에서 받으려는 고객</p>
+        <h2>한국 상품 구매·해외배송</h2>
+        <p class="description">한국에서 직접 구매한 상품을 보내거나, 상품 구매부터 FLEX에 맡기세요.</p>
+        <span class="action">구매·배송 서비스 보기 <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </main>
+  <footer><div class="frame">© FLEX CENTER</div></footer>
+</body>
+</html>
