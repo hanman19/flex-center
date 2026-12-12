@@ -96,6 +96,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex="-1"]:focus
 }
 @media(max-width:860px){.business-page{--section-gutter:22px}}
 @media(max-width:630px){.business-page{--section-gutter:15px}}
+/* Keep the three business navigation targets distinct on narrow screens. */
+.fc-site-header .fc-header-menu.nav{column-gap:clamp(28px,3.5vw,48px)}
+@media(max-width:900px){.fc-site-header .fc-header-menu.nav{column-gap:22px}}
+@media(max-width:380px){.fc-site-header .fc-header-menu.nav{column-gap:14px}}
 </style>
 <link rel="stylesheet" href="/flex-brand.css"></head>
 <body id="home">
