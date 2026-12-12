@@ -1,4 +1,4 @@
-:root{--fc-content-max:clamp(1220px,64vw,2240px)}
+:root{--fc-content-max:clamp(1220px,calc(48vw + 528px),2240px)}
 a.brand{display:inline-flex;align-items:center;white-space:nowrap}
 a.brand .fc-word{display:grid;grid-template-columns:max-content;gap:2px;margin:0;line-height:1;color:#141414}
 .fc-word strong{font:900 24px/1 Inter,"Segoe UI",sans-serif;letter-spacing:normal}
