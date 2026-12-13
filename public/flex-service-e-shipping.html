@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ko" data-palette="gold">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FLEX E-SHIPPING | FLEX CENTER</title>
+<meta name="description" content="한국 출발지 물류 운영, 해외 소싱, 한국 상품 구매와 해외배송까지 FLEX CENTER의 서비스를 확인하세요.">
+<style>
+:root{font:16px/1.65 "Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:#172923;background:#f7f8f3;scroll-behavior:smooth;scroll-padding-top:90px;--ink:#172923;--mute:#4d6159;--line:#d7dfd6;--green:#145c47;--deep:#123e32;--light:#e0f2c7;--paper:#f7f8f3;--white:#fff}
+*{box-sizing:border-box}body,h1,h2,h3,p,dl,dd,ol,ul{margin:0}a{color:inherit;text-decoration:none}button,summary{font:inherit;cursor:pointer}button{color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #3c9572;outline-offset:4px}h1,h2,h3,p,dd{word-break:keep-all;overflow-wrap:anywhere}ul,ol{padding-left:1.3em}[hidden]{display:none!important}
+.wrap{width:min(var(--fc-content-max),calc(100% - 80px));margin-inline:auto}.preview{padding:6px 0;background:#e8ede4;color:#3d544a;font-size:12px}.header{position:relative;z-index:3;border-bottom:1px solid var(--line);background:#fff}.head{min-height:76px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}.brand{font-size:23px;font-weight:900;letter-spacing:-.06em;white-space:nowrap;width:max-content}.brand span{color:var(--green);font-weight:580}.nav,.account{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:730}.account{justify-self:end;gap:15px}.nav>a,.account>a,.nav summary{min-height:44px;display:flex;align-items:center;white-space:nowrap}.nav a[aria-current="page"],.nav details[open]>summary{color:var(--green);text-decoration:underline;text-underline-offset:6px}.nav details{position:relative}.nav summary{gap:8px;list-style:none}.nav summary::-webkit-details-marker{display:none}.nav summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-4px}.nav details[open] summary::after{transform:rotate(225deg);margin-top:3px}.dropdown{position:absolute;left:-12px;top:100%;width:min(330px,88vw);margin:4px 0 0;padding:7px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:0 14px 32px #17292326}.dropdown a{padding:9px 11px;display:grid;gap:1px;border-radius:5px}.dropdown a:hover,.dropdown a:focus-visible{background:#eef5ed}.dropdown small{color:var(--mute);font-weight:550;font-size:12px}.nav details[data-current="true"]>summary{color:var(--green)}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:15px;min-height:46px;width:max-content;max-width:100%;padding:9px 16px;border-radius:6px;border:1px solid var(--deep);background:var(--deep);color:#fff;font-weight:750;font-size:14px}.button:hover{background:var(--green)}.button.secondary{background:transparent;color:var(--deep)}.button.secondary:hover{background:#eaf3e7}.account .button{padding-inline:13px;min-height:40px}.text-link{color:var(--green);font-weight:780;font-size:14px;border-bottom:1px solid #87a59a;padding-bottom:3px;width:max-content}.text-link:hover{border-color:var(--green)}
+.home-first{padding:clamp(35px,5.2vw,74px) 0 32px;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:clamp(25px,6vw,86px)}h1{font-size:clamp(37px,5.3vw,70px);line-height:1.13;font-weight:850;letter-spacing:-.085em}.home-first h1 span{color:var(--green)}.lead{margin-top:18px;color:var(--mute);font-size:clamp(15px,1.45vw,18px);max-width:61ch}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:24px}
+.finder{background:var(--deep);color:#fff;border-radius:12px;padding:clamp(18px,3vw,30px)}.finder h2{font-size:19px;letter-spacing:-.055em;margin-bottom:8px}.finder a{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border-top:1px solid #ffffff32;padding:11px 0}.finder a:last-child{padding-bottom:3px}.finder a:hover strong{color:var(--light)}.finder strong{display:block;font-size:15px}.finder small{display:block;color:#e4eee9;font-size:12px}.finder .arrow{color:var(--light);font-size:18px}
+.section{padding:28px 0;border-top:1px solid var(--line);scroll-margin-top:24px}.section-title{font-size:clamp(25px,3.1vw,38px);letter-spacing:-.06em;margin-bottom:11px;line-height:1.3}.section-intro{color:var(--mute);max-width:64ch;margin-bottom:16px}.service-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}.service-card{padding:21px 22px;background:#fff;display:grid;grid-template-columns:1fr auto;align-items:start;gap:8px 16px;min-height:142px}.service-card:hover{background:#edf4ea}.service-card h3{font-size:clamp(1.3125rem,2.4vw,1.75rem);font-weight:850;letter-spacing:-.035em;line-height:1.2;color:var(--green)}.service-card strong{font-size:15px;font-weight:650;line-height:1.5}.service-card p{font-size:14px;color:var(--mute);grid-column:1/-1}.service-card .arrow{font-size:22px;color:var(--green);grid-row:1/3;grid-column:2}.system{display:grid;grid-template-columns:.72fr 1.28fr;gap:24px;align-items:start}.system-list,.info-list{display:grid;gap:10px}.system-list div,.info-list div{padding:11px 0;border-bottom:1px solid var(--line)}dt{font-weight:820}dd{color:var(--mute);font-size:14px}
+.inside{padding:28px 0 50px}.trail{display:flex;gap:9px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:22px}.trail a{text-decoration:underline;text-underline-offset:4px}.inner-hero{padding:clamp(21px,4vw,42px) 0 27px;display:grid;grid-template-columns:1.3fr .7fr;gap:22px;align-items:end}.inner-hero h1{font-size:clamp(31px,4.8vw,58px)}.label{font-size:13px;font-weight:820;letter-spacing:.08em;color:var(--green);margin-bottom:7px}.scope{padding:15px 17px;border:1px solid var(--line);background:white;border-radius:8px}.scope h2{font-size:14px;color:var(--green);margin-bottom:3px}.scope p{font-size:14px}.details-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}.detail{padding:18px 20px;border:1px solid var(--line);background:#fff;border-radius:8px}.detail h2{font-size:20px;letter-spacing:-.035em;margin-bottom:6px}.detail p,.detail li{font-size:14px;color:var(--mute)}.detail li+li{margin-top:5px}.note{color:var(--mute);font-size:14px;margin:10px 0 0}.steps{display:grid;gap:12px;color:var(--mute);font-size:15px}.steps li{padding-left:3px}.steps li::marker{font-weight:800;color:var(--green)}.next-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:20px}.guide-block{border-top:1px solid var(--line);padding:22px 0;scroll-margin-top:18px}.faq details{padding:12px 0;border-bottom:1px solid var(--line)}.faq summary{font-weight:780}.faq p{color:var(--mute);font-size:14px;margin:6px 0 5px}
+.footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:17px 0;margin-top:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.foot nav{display:flex;gap:14px}.foot a:hover{text-decoration:underline}
+.header{position:sticky;top:0}
+.header .brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;letter-spacing:normal}
+.header .brand-mark{display:grid;place-items:center;width:37px;height:37px;flex:none;background:var(--deep);border-radius:8px}
+.header .brand-mark::before{content:"";width:20px;height:20px;background:#e0f2c7;clip-path:polygon(0 0,100% 0,84% 24%,26% 24%,26% 43%,80% 43%,64% 66%,26% 66%,26% 100%,0 100%)}
+.header .brand-wordmark{display:grid;gap:2px;color:var(--ink);line-height:1}
+.header .brand-wordmark strong{font-family:"DM Sans","Segoe UI",system-ui,sans-serif;font-size:24px;font-weight:900;letter-spacing:-.065em}
+.header .brand-wordmark small{color:var(--green);font-size:10px;font-weight:800;letter-spacing:.19em}
+.header .brand:hover .brand-mark{background:var(--green)}
+.header .brand:focus-visible{outline-offset:3px;border-radius:4px}
+.home-section{padding:clamp(25px,4.5vw,55px) 0;border-top:1px solid var(--line)}
+.home-first h1[lang="en"]{font-family:"DM Sans","Segoe UI",system-ui,sans-serif;letter-spacing:-.065em;line-height:1.03}
+.home-section:target>.section-title,.service-description:target .label{color:var(--green)}
+.service-description{padding:24px 0;border-top:1px solid var(--line);margin-top:18px}
+.service-description:first-of-type{margin-top:24px}
+.home-section>.section-title{font-size:clamp(26px,3.7vw,44px);line-height:1.23;letter-spacing:-.065em}
+.service-description .inner-hero > div > .label{font-size:clamp(1.875rem,4vw,2.75rem);font-weight:850;line-height:1.15;letter-spacing:-.04em;color:var(--ink);margin-bottom:7px}
+.service-description h2{font-size:clamp(1.125rem,2vw,1.4375rem);font-weight:680;line-height:1.4;letter-spacing:-.035em}
+.scope h3{font-size:14px;color:var(--green);margin-bottom:3px}
+.detail h3{font-size:20px;letter-spacing:-.035em;margin-bottom:6px}
+.guide-block h3{font-size:clamp(18px,2.2vw,25px);letter-spacing:-.04em;margin-bottom:9px}
+.integrations{padding:20px 22px;margin:8px 0 20px;background:#edf4e8;border:1px solid var(--line);border-radius:9px}
+.integrations h3{font-size:clamp(19px,2.7vw,28px);letter-spacing:-.04em}.integrations .section-intro{margin:6px 0 12px}
+.integration-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 17px}.integration-grid div{border-top:1px solid #cfdcca;padding-top:7px}
+.nav a[aria-current="location"]{color:var(--green);text-decoration:underline;text-underline-offset:6px}
+@media(max-width:860px){:root{scroll-padding-top:110px}.wrap{width:calc(100% - 44px)}.head{grid-template-columns:1fr auto;gap:0 12px;padding-top:8px;min-height:0}.nav{grid-row:2;grid-column:1/-1;gap:18px;flex-wrap:wrap}.account{grid-row:1;grid-column:2}.home-first{gap:24px}.finder a{padding:8px 0}.inner-hero{align-items:start}.system{gap:15px}}
+@media(max-width:630px){.wrap{width:calc(100% - 30px)}.brand{font-size:19px}.nav,.account{font-size:13px;gap:12px}.home-first,.inner-hero,.system,.details-grid,.service-list,.integration-grid{grid-template-columns:1fr}.home-first{gap:20px;padding-bottom:23px}.home-first h1{font-size:clamp(34px,8vw,49px)}.section{padding:20px 0}.service-card{min-height:0;padding:16px}.finder{padding:15px}.system>div:first-child .section-intro{margin-bottom:0}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+html[data-palette]{--ink:#111;--mute:#545454;--line:#e2e2e2;--deep:#111;--paper:#fff;--on-dark:#e5e5e5;color:var(--ink);background:var(--paper)}
+html[data-palette="blue"]{--green:#204ac0;--light:#96b8ff;--tint:#f0f4ff}
+html[data-palette="orange"]{--green:#a83d11;--light:#ffab73;--tint:#fff3eb}
+html[data-palette="violet"]{--green:#6334a5;--light:#c8a4ff;--tint:#f6f0ff}
+html[data-palette="gold"]{--green:#79560f;--light:#f5c96a;--tint:#fcf6e7}
+.preview{background:var(--tint);color:var(--mute);border-bottom:1px solid var(--line)}
+.preview .wrap,.palette-options{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.preview .wrap{justify-content:space-between}
+.palette-options button{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:5px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:12px;line-height:1.4}
+.palette-options button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--swatch)}
+.palette-options button[data-palette="blue"]{--swatch:#315bdb}.palette-options button[data-palette="orange"]{--swatch:#e7662b}.palette-options button[data-palette="violet"]{--swatch:#8b54d0}.palette-options button[data-palette="gold"]{--swatch:#c49125}
+.palette-options button[aria-pressed="true"]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);font-weight:800}
+.header .brand-mark::before{background:var(--light)}
+.header .brand:hover .brand-mark,.button:not(.secondary):hover{background:#292929}
+.home-first h1 span{color:var(--ink)}
+.home-first h1 span::after{content:"";display:block;width:clamp(34px,6vw,74px);height:4px;margin-top:14px;background:var(--green)}
+.finder small{color:var(--on-dark)}
+.service-card h3{color:var(--ink)}
+.dropdown a:hover,.dropdown a:focus-visible,.button.secondary:hover,.service-card:hover,.integrations{background:var(--tint)}
+.integration-grid div{border-color:var(--line)}
+.text-link{border-color:var(--line)}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{outline-color:var(--green)}
+.head{grid-template-columns:auto 1fr auto}.nav{justify-content:center;gap:19px}.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}.chain>a{display:block;border:1px solid var(--line);padding:25px 22px;background:white;border-top:3px solid var(--green)}.chain>a:hover{background:var(--tint)}.chain-label{font-size:10px;font-weight:750;letter-spacing:1px;color:var(--green)}.chain h3{font-size:23px;letter-spacing:-1px;margin:14px 0 5px;line-height:1.3}.chain strong{font-size:15px;font-weight:650}.chain p{color:var(--mute);font-size:14px;line-height:1.9;margin-top:17px}.route-examples{background:#141414;color:white;padding:6px 24px}.route-examples>div{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;border-bottom:1px solid #ffffff26;padding:17px 0}.route-examples>div:last-child{border:0}.route-examples b{font-size:14px;font-weight:500}.route-examples p{font-size:13px;color:#f5c96a}.linked-note{background:var(--tint);padding:23px;margin-top:18px;border:1px solid var(--line)}.linked-note strong{font-size:16px}.linked-note p{font-size:13px;color:var(--mute);line-height:1.9;margin-top:8px}.service-list .service-card:last-child:nth-child(odd){grid-column:1/-1}.preview{position:relative;z-index:4}.preview strong{font-weight:600;font-size:12px}.preview span{font-size:11px}.prototype-account{display:none}.preview-account:target{outline:2px solid var(--green);outline-offset:5px}@media(max-width:1050px){.head{grid-template-columns:1fr auto}.nav{grid-row:2;grid-column:1/-1;justify-content:flex-start;flex-wrap:wrap;padding:6px 0}.account{grid-row:1;grid-column:2}}@media(max-width:700px){.chain{grid-template-columns:1fr}.route-examples>div{grid-template-columns:1fr;gap:6px}.chain>a{padding:20px}.nav{gap:15px}.preview .wrap{gap:3px 10px}}
+.business-intro{display:block;padding-block:clamp(36px,6vw,72px) clamp(28px,5vw,53px)}
+.business-intro h1{font-size:clamp(2.25rem,6vw,4.25rem);line-height:1.13}
+.business-intro .lead{margin-top:12px}
+.business-jobs{
+  display:grid;gap:14px;
+  margin-top:clamp(26px,3.4vw,52px)
+}
+.business-job{
+  --group-border:#e2dfd7;
+  --card-border:#e0dcd2;
+  --card-fill:#fff;
+  --card-hover:#a1844a;
+  --card-title:#161615;
+  --card-copy:#555148;
+  --card-action:#73521a;
+  display:grid;
+  grid-template-columns:minmax(150px,.78fr) minmax(0,3.2fr);
+  gap:clamp(16px,2vw,34px);align-items:start;
+  padding:clamp(16px,2vw,34px);
+  border:1px solid var(--group-border);border-radius:18px;background:#f0eee8
+}
+.business-job h3{
+  margin:2px 0 0;color:var(--card-title);
+  font-size:clamp(1.125rem,1.42vw,1.65rem);line-height:1.28;letter-spacing:-.035em
+}
+.business-job .text-link{
+  display:inline-block;margin-top:10px;color:var(--card-action);
+  font-size:.875rem;line-height:1.45
+}
+.job-links{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0
+}
+.business-job--sourcing .job-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+.job-links a{
+  display:flex;flex-direction:column;align-items:flex-start;min-width:0;
+  min-height:clamp(112px,8vw,154px);padding:clamp(13px,1.25vw,22px);
+  border:1px solid var(--card-border);border-radius:11px;
+  background:var(--card-fill);color:var(--card-title);
+  transition:background .18s ease,border-color .18s ease
+}
+.job-links a:hover{border-color:var(--card-hover)}
+.job-links a:focus-visible{outline:2px solid var(--card-action);outline-offset:3px}
+.job-links strong{
+  font-size:clamp(.94rem,1.04vw,1.24rem);font-weight:850;line-height:1.18;
+  letter-spacing:-.02em;overflow-wrap:anywhere
+}
+.job-links .job-copy{
+  margin-top:6px;color:var(--card-copy);font-size:clamp(.825rem,.78vw,.99rem);
+  line-height:1.45;word-break:keep-all;overflow-wrap:anywhere
+}
+.job-links .job-action{
+  display:flex;align-items:center;gap:8px;
+  margin-top:auto;padding-top:12px;color:var(--card-action);
+  font-size:.77rem;font-weight:750;line-height:1.3
+}
+.job-action span{transition:transform .18s ease}
+.job-links a:hover .job-action span{transform:translateX(3px)}
+.business-job--overseas{
+  --group-border:#29231a;
+  --card-border:#ffffff2b;
+  --card-fill:#ffffff0b;
+  --card-hover:#e2bb72;
+  --card-title:#fff8eb;
+  --card-copy:#eee2cd;
+  --card-action:#f0ca80;
+  grid-template-columns:minmax(0,1.04fr) minmax(0,3fr);align-items:center;
+  padding-block:clamp(22px,3.5vw,58px);
+  background:radial-gradient(ellipse at 8% 100%,#493820 0,transparent 62%),#1c1915
+}
+.business-job--overseas h3{
+  font:850 clamp(1.85rem,2.75vw,4.1rem)/1.02 "DM Sans","Segoe UI",system-ui,sans-serif;
+  letter-spacing:-.065em
+}
+.business-job--overseas h3 span{display:block}
+.business-job--overseas .job-links a{min-height:clamp(130px,10.5vw,195px)}
+.business-job--overseas .job-links a:hover{background:#ffffff14}
+.business-job--overseas .job-links strong{font-size:clamp(1rem,1.2vw,1.4rem)}
+@media(max-width:980px){
+  .business-job,.business-job--overseas{grid-template-columns:minmax(0,1fr)}
+  .business-job--overseas h3 span{display:inline}
+}
+@media(max-width:620px){
+  .business-job .job-links{grid-template-columns:minmax(0,1fr)}
+  .business-job .job-links a{min-height:0}
+  .job-links .job-action{padding-top:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .job-links a,.job-action span{transition:none}
+}
+.text-link{max-width:100%}
+.import-compare{margin-top:25px;padding:clamp(16px,2.7vw,26px);background:var(--tint);border:1px solid var(--line);border-radius:10px}
+.import-compare h3{font-size:1.2rem}
+.import-compare-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.import-compare-options>div{border-top:1px solid var(--line);padding-top:9px}
+.import-compare-options p{margin:4px 0 7px;color:var(--mute);font-size:.9rem}
+@media(max-width:530px){.import-compare-options{grid-template-columns:minmax(0,1fr)}}
+/* Full-width section backgrounds and a shared content alignment. */
+.business-page{--section-gutter:max(40px,calc((100% - var(--fc-content-max))/2))}
+.business-page>section{padding-inline:var(--section-gutter)}
+.business-page>.home-section{padding-block:clamp(36px,6vw,76px)}
+.business-page>#connected-services{background:#f5f4f0}
+.business-page>#company,.business-page>#guide{background:#f7f7f6}
+.business-page>.home-section .section-title{
+  font-size:clamp(26px,3.7vw,44px);line-height:1.23;letter-spacing:-.065em
+}
+@media(max-width:860px){.business-page{--section-gutter:22px}}
+@media(max-width:630px){.business-page{--section-gutter:15px}}
+/* Keep the three business navigation targets distinct on narrow screens. */
+.fc-site-header .fc-header-menu.nav{column-gap:clamp(28px,3.5vw,48px)}
+@media(max-width:900px){
+  .fc-site-header .fc-header-menu.nav{position:relative;column-gap:22px}
+  .fc-site-header .fc-header-menu.nav>details{position:static}
+  .fc-site-header .fc-header-menu.nav .dropdown{
+    inset-inline-start:0;width:min(330px,100%);max-height:65dvh;overflow-y:auto
+  }
+}
+@media(max-width:380px){.fc-site-header .fc-header-menu.nav{column-gap:14px}}
+@media(min-width:1700px){
+  .business-intro h1{font-size:clamp(4.25rem,3vw,5.75rem)}
+  .business-intro .lead,.business-page .service-description .lead{font-size:clamp(18px,1vw,22px)}
+  .business-page>.home-section .section-title{font-size:clamp(44px,2vw,58px)}
+  .business-page .details-grid{gap:clamp(18px,1.1vw,28px)}
+}
+.fc-pricing .section-intro{margin-bottom:12px}
+.fc-freight h3{margin-bottom:6px}
+.business-page #guide .steps strong{color:var(--ink)}
+.business-page #guide .detail .note{margin-top:8px}
+.business-page #guide .details-grid{margin-top:18px}
+@media(max-width:900px){
+  .fc-site-header .fc-header-menu.nav>details{position:relative}
+  .fc-site-header .fc-header-menu.nav .dropdown{width:min(280px,calc(100vw - 134px))}
+}
+.fc-site-header .fc-unified-word{
+  display:grid;grid-template-columns:max-content;gap:2px;
+  background:#fff;color:#000;
+  font:900 23px/1 Inter,"Segoe UI",sans-serif;letter-spacing:normal
+}
+.fc-site-header .fc-unified-word span{color:inherit;font-weight:inherit}
+.fc-site-header .fc-unified-word .fc-word-center{
+  display:flex;justify-content:space-between;
+  inline-size:0;min-inline-size:100%;font-size:11px
+}
+
+/* FLEX purpose: editorial brand statement, scoped to this section. */
+.business-page>#purpose{background:#111;color:#fff;padding-block:clamp(64px,7.5vw,120px);border-color:#111}
+.fc-purpose-eyebrow{font-size:.875rem;font-weight:750;letter-spacing:.18em;color:#c9c9c9;margin-bottom:32px}
+.fc-purpose-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:end}
+#purpose .fc-purpose-title{font:850 clamp(2.3rem,4.6vw,5rem)/1.06 "DM Sans","Segoe UI",system-ui,sans-serif;letter-spacing:-.055em;color:#fff;overflow-wrap:normal;word-break:normal}
+.fc-purpose-title span{display:block;color:#aaa}
+.fc-purpose-copy h3{font-size:clamp(1.4rem,2.1vw,2rem);line-height:1.5;letter-spacing:-.045em;margin-bottom:20px;color:#fff}
+.fc-purpose-copy p{font-size:1rem;line-height:1.9;color:#c9c9c9;max-width:43ch}
+.fc-purpose-principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:64px;padding:0;list-style:none}
+.fc-purpose-principles li{padding-top:22px;border-top:1px solid #555}
+.fc-purpose-principles h3{font-size:1.125rem;line-height:1.5;letter-spacing:-.025em;color:#fff;margin-bottom:10px}
+.fc-purpose-principles p{font-size:1rem;line-height:1.8;color:#bdbdbd}
+.fc-purpose-close{margin-top:44px;padding-top:24px;border-top:1px solid #333;font-size:1rem;color:#dedede}
+@media(max-width:760px){.fc-purpose-head{grid-template-columns:minmax(0,1fr)}.fc-purpose-principles{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:40px}.fc-purpose-eyebrow{margin-bottom:24px}.fc-purpose-title span{margin-top:5px}}
+
+</style>
+<link rel="stylesheet" href="/flex-brand.css">
+<script src="/flex-shipping-estimate.js" defer></script>
+<style>
+.fc-mega{position:absolute;inset-inline-start:-180px;top:100%;width:min(760px,88vw);padding:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 32px #0002;border-radius:10px}.fc-mega p{font-size:.875rem;color:#666;border-bottom:1px solid #ddd;padding-bottom:12px;margin-bottom:8px}.fc-mega a{display:block;padding:11px 0;font-size:1rem;font-weight:750}.fc-mega a:hover{color:var(--green)}.fc-support-menu{position:relative}.fc-support-menu .dropdown{left:auto;right:0;width:230px}.fc-detail-page{--section-gutter:max(40px,calc((100% - var(--fc-content-max))/2))}.fc-detail-page>section{padding-inline:var(--section-gutter)}.fc-detail-top{padding-block:48px 24px;background:var(--service-tint,#f7f7f6)}.fc-breadcrumb{font-size:.875rem;color:#555;margin-bottom:20px}.fc-breadcrumb a{text-decoration:underline}.fc-detail-top h1{font-size:clamp(2.3rem,5vw,4.25rem);letter-spacing:-.06em;line-height:1.1}.fc-detail-top p{margin-top:18px;max-width:65ch}.fc-page-tabs{display:flex;gap:14px;flex-wrap:wrap;margin-top:25px}.fc-page-tabs a{border-bottom:2px solid var(--service-accent,#111);padding:8px 0;font-size:1rem}.fc-detail-section{padding-block:56px;border-bottom:1px solid var(--line);scroll-margin-top:110px}.fc-detail-section>h2{font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.05em;margin-bottom:20px}.fc-detail-section p,.fc-detail-section li{font-size:1rem;line-height:1.85}.fc-detail-section .service-description{border:0;margin:0;padding:0}.fc-detail-section .inner-hero{padding-top:0}.fc-detail-section .detail p,.fc-detail-section .detail li,.fc-detail-section dd{font-size:1rem}.fc-guide-intro{color:#555;max-width:72ch;margin-bottom:25px}.fc-flow{display:flex;flex-wrap:wrap;padding:20px;gap:10px;background:var(--service-tint,#f6f6f6);border:1px solid var(--line);border-radius:10px;margin-bottom:30px}.fc-flow span{padding:8px 12px;background:white;border:1px solid #ddd;border-radius:6px;font-size:1rem}.fc-step{padding:22px 0;border-bottom:1px solid var(--line)}.fc-step summary{font-size:1.125rem;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:20px}.fc-step summary:after{content:'+'}.fc-step[open] summary:after{content:'−'}.fc-step-body{padding-top:20px;max-width:850px}.fc-step-body p+p{margin-top:12px}.fc-step-body strong{color:#111}.fc-screen-note{font-size:.875rem!important;color:#666;border-left:3px solid var(--service-accent,#111);padding:12px 16px;background:#f7f7f7;margin-top:25px}.fc-inquiry{background:var(--service-tint,#f7f7f6);padding:30px;border:1px solid var(--line);border-radius:10px}.fc-inquiry .button{margin-top:20px}.fc-questions details{padding:20px 0;border-bottom:1px solid var(--line)}.fc-questions summary{font-size:1rem;font-weight:750}.fc-questions p{margin-top:14px}.fc-request-template{white-space:pre-wrap;font:inherit;line-height:1.9;padding:24px;border:1px solid #ddd;border-radius:8px;background:#fafafa}.fc-mini-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.fc-mini-services a{border-top:2px solid #111;padding:22px 0;font-size:1.125rem;font-weight:800}.fc-color-line{width:64px;height:4px;background:var(--service-accent,#111);margin-top:20px}.fc-detail-page .button{background:#111;color:#fff;border-color:#111}.fc-detail-page .button:hover{background:#333}#connected-services h3{scroll-margin-top:100px}.fc-legacy-anchor{display:block;scroll-margin-top:110px}
+@media(max-width:900px){.fc-site-header .fc-header-menu.nav>details{position:static}.fc-mega{inset-inline-start:0;width:min(760px,calc(100vw - 44px));max-height:65dvh;overflow:auto}.fc-support-menu .dropdown{inset-inline-start:auto;right:0}}
+@media(max-width:630px){.fc-mega{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px}.fc-detail-page{--section-gutter:15px}.fc-mini-services{grid-template-columns:minmax(0,1fr)}.fc-detail-section{padding-block:36px}.fc-detail-top{padding-block:30px}.fc-inquiry{padding:20px}}
+</style></head><body><header class="fc-site-header">
+  <div class="fc-header-inner">
+    <a class="brand" href="/" aria-label="FLEX CENTER 홈"><span class="fc-unified-word" aria-hidden="true"><span>FLEX</span><span class="fc-word-center"><span>C</span><span>E</span><span>N</span><span>T</span><span>E</span><span>R</span></span></span></a>
+    <nav class="nav fc-header-menu" aria-label="주 메뉴"><details id="service-menu"><summary>SERVICES</summary><div class="fc-mega"><div><p>물류 운영대행</p><a href="/flex-service-e-shipping.html">FLEX E-SHIPPING</a><a href="/flex-service-prep.html">FLEX PREP</a><a href="/flex-service-recommerce.html">FLEX RECOMMERCE</a></div><div><p>해외 소싱·수입</p><a href="/flex-service-sourcing.html">FLEX SOURCING</a><a href="/flex-service-import.html">FLEX IMPORT</a></div><div><p>한국 구매·해외배송</p><a href="/flex-service-my-buy.html">FLEX MY BUY</a><a href="/flex-service-my-ship.html">FLEX MY SHIP</a></div></div></details><details class="fc-support-menu"><summary>고객지원</summary><ul class="dropdown"><li><a href="/flex-company.html">회사소개</a></li><li><a href="/flex-faq.html">FAQ</a></li><li><a href="/flex-partnership.html">투자·협업 문의</a></li></ul></details></nav>
+    <nav class="fc-header-account" aria-label="계정 메뉴">
+      <a class="fc-language" href="/flex-english.html" lang="en" hreflang="en" aria-label="English">EN</a><a href="/join">회원가입</a>
+      <a class="fc-header-login" href="https://flex-operations.onrender.com/signin-with-chatgpt?return_to=%2Fworkspace">로그인</a>
+    </nav>
+  </div>
+</header><main class="fc-detail-page" style="--service-accent:#79560f;--service-tint:#faf8f3"><section class="fc-detail-top"><div class="fc-breadcrumb"><a href="/">홈</a> / FLEX E-SHIPPING</div><h1>FLEX E-SHIPPING</h1><div class="fc-color-line"></div><p>한국에서 출발하는 국제특송 화물의 입고 확인부터 운송사 픽업 인계까지 현장 업무를 대행합니다.</p><nav class="fc-page-tabs" aria-label="페이지 목차"><a href="#overview">서비스 상세</a><a href="#procedure">이용절차</a><a href="#rates">요금·도입문의</a><a href="#faq">FAQ</a></nav></section><section class="fc-detail-section" id="overview"><h2>서비스 상세</h2><article class="service-description" id="express" aria-labelledby="express-title">
+    <div class="inner-hero"><div><p class="label">FLEX E-SHIPPING</p><h2 id="express-title">국제특송 현장 운영대행</h2><p class="lead">한국에서 출발하는 국제특송 화물의 입고 확인부터 운송사 픽업 인계까지 현장 업무를 대행합니다.</p></div>
+    <aside class="scope"><h3>이용 대상</h3><p>한국발 국제특송을 운영하는 포워더와 물류사</p></aside></div>
+    <div class="details-grid"><section class="detail"><h3>맡길 수 있는 작업</h3><ul><li>입고 스캔과 중량·규격 측정</li><li>고객이 제공한 라스트마일 라벨 부착과 국가별 분류</li><li>BAG 적입, 기본 Manifest 처리와 픽업 인계</li></ul></section>
+    <section class="detail"><h3>준비할 정보</h3><ul><li>주요 목적지 국가와 예상 월 처리량</li><li>라스트마일 라벨 제공 방식과 도착지 파트너</li><li>출고 일정과 픽업 인계 조건</li></ul></section></div>
+
+    <p class="note">기본 작업 범위는 국내 현장 운영입니다. 국제운임, 통관료와 해외 배송비는 별도입니다.</p>
+    <div class="next-links"><a class="button" href="https://flex-operations.onrender.com/join?service=express">이용신청</a><a class="text-link" href="/flex-service-e-shipping.html#procedure">이용 절차</a></div></article></section><section class="fc-detail-section" id="procedure"><h2>이용절차</h2><p class="fc-guide-intro">처음 이용하는 고객을 위해 준비할 정보, 진행 순서와 확인할 사항을 정리했습니다. 세부 작업 범위와 제공 조건은 실제 견적·승인 내용에 따라 확인하세요.</p><div class="fc-flow" aria-label="이용 흐름"><span>1. 운영 조건을 정리합니다</span><span>2. 도입 상담과 이용 승인을 받습니다</span><span>3. 화물 정보와 라벨을 준비합니다</span><span>4. 입고와 현장 작업을 진행합니다</span><span>5. 분류·BAG 적입과 인계를 확인합니다</span><span>6. 처리 결과와 정산을 대조합니다</span></div><details class="fc-step" open><summary>1. 운영 조건을 정리합니다</summary><div class="fc-step-body"><p><strong>진행 방법</strong><br>주요 도착 국가, 월 예상 물량, 피크 시간대, 라스트마일 라벨 제공 방식과 픽업 마감시간을 정리합니다.</p><p><strong>확인할 사항</strong><br>작업 범위는 입고 대조·계측·라벨 부착·국가별 분류·BAG 적입·인계 중 필요한 항목을 적습니다. 국제운임·통관·해외배송은 별도 제공 주체와 조건을 확인합니다.</p></div></details><details class="fc-step"><summary>2. 도입 상담과 이용 승인을 받습니다</summary><div class="fc-step-body"><p><strong>진행 방법</strong><br>이용신청에서 운영 조건을 전달하고 FLEX와 작업 범위, 단가, 사고 대응 및 인계 기준을 협의합니다.</p><p><strong>확인할 사항</strong><br>서비스 이용 승인 여부를 확인한 뒤 등록을 시작합니다. 화면 접근 권한만으로 계약이나 운송 조건이 확정되는 것은 아닙니다.</p></div></details><details class="fc-step"><summary>3. 화물 정보와 라벨을 준비합니다</summary><div class="fc-step-body"><p><strong>진행 방법</strong><br>운영공간의 해당 메뉴에서 화물 정보를 등록합니다. 대량 주문은 제공되는 엑셀 양식의 필수 항목에 맞춰 준비합니다.</p><p><strong>확인할 사항</strong><br>주문번호, 목적지, 수취 정보와 제공할 라벨을 대조하세요. 오류가 있으면 등록 결과와 오류 사유를 확인해 수정합니다.</p></div></details><details class="fc-step"><summary>4. 입고와 현장 작업을 진행합니다</summary><div class="fc-step-body"><p><strong>진행 방법</strong><br>센터 도착 후 입고 스캔으로 등록 자료와 실물을 대조하고 중량·규격을 확인합니다.</p><p><strong>확인할 사항</strong><br>라벨 불일치나 누락 화물은 확인 대상으로 분리합니다. 확인되지 않은 화물을 정상 화물과 함께 인계하지 않도록 처리 기준을 협의합니다.</p></div></details><details class="fc-step"><summary>5. 분류·BAG 적입과 인계를 확인합니다</summary><div class="fc-step-body"><p><strong>진행 방법</strong><br>목적지와 협의된 운영 기준에 따라 분류하고 BAG 및 Manifest를 준비합니다.</p><p><strong>확인할 사항</strong><br>픽업 인계 시 실제 수량, 인계 내역과 예외 화물을 확인합니다. 국제운송 진행은 해당 운송 제공 주체의 조건을 따릅니다.</p></div></details><details class="fc-step"><summary>6. 처리 결과와 정산을 대조합니다</summary><div class="fc-step-body"><p><strong>진행 방법</strong><br>운영공간에서 처리 내역과 예외 사유를 확인하고, 합의한 작업 단위에 따라 청구 내역을 대조합니다.</p><p><strong>확인할 사항</strong><br>주문번호와 인계 기록을 기준으로 누락이나 중복 청구 여부를 확인합니다.</p></div></details><p class="fc-screen-note">위 안내는 이용 흐름을 설명한 가이드입니다. 실제 운영 화면 캡처·시연 영상은 검증된 자료를 준비한 뒤 추가할 예정이며, 설명용 흐름을 실제 화면으로 표시하지 않습니다.</p></section><section class="fc-detail-section" id="rates"><h2>요금·도입문의</h2><div class="fc-inquiry"><h3>운영 조건에 맞춰 견적을 안내합니다.</h3><p>공개된 고정 요금표가 없는 서비스입니다. 예상 물량, 품목, 작업 범위와 일정에 따라 도입 조건을 협의합니다.</p><a class="button" href="/flex-partnership.html?service=e-shipping#service-inquiry">도입문의</a></div></section><section class="fc-detail-section" id="faq"><h2>자주 묻는 질문</h2><div class="fc-questions"><details><summary>처음 이용하려면 무엇을 준비하나요?</summary><p>주요 도착 국가, 월 예상 물량, 피크 시간대, 라스트마일 라벨 제공 방식과 픽업 마감시간을 정리합니다.</p></details><details><summary>신청하면 바로 작업이 시작되나요?</summary><p>서비스별 이용 가능 여부, 필수 정보와 비용을 확인하고 필요한 승인·견적·결제 조건이 충족된 뒤 진행합니다.</p></details><details><summary>추가 비용과 예외 조건은 어디서 확인하나요?</summary><p>공개 요금표의 적용 기준과 개별 견적을 함께 확인하세요. 작업 변경, 운송사 할증이나 추가 처리 비용은 진행 전에 확인합니다.</p></details></div></section><section class="fc-detail-section" id="related"><h2>다른 서비스 살펴보기</h2><div class="fc-mini-services"><a href="/flex-service-prep.html">FLEX PREP</a><a href="/flex-service-recommerce.html">FLEX RECOMMERCE</a><a href="/flex-service-sourcing.html">FLEX SOURCING</a><a href="/flex-service-import.html">FLEX IMPORT</a><a href="/flex-service-my-buy.html">FLEX MY BUY</a><a href="/flex-service-my-ship.html">FLEX MY SHIP</a></div></section></main><footer class="footer"><div class="wrap foot"><span>© FLEX CENTER · 플렉스센터</span><nav aria-label="하단 메뉴"><a href="/flex-company.html">회사소개</a><a href="/flex-faq.html">FAQ</a><a href="/flex-partnership.html">투자·협업 문의</a></nav></div></footer></body></html>
