@@ -79,7 +79,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex="-1"]:focus
         <li><a href="#services" lang="en">ALL SERVICES</a></li>
         <li><a href="#express">FLEX E-SHIPPING<small>국제특송 현장 운영대행</small></a></li>
         <li><a href="#prep">FLEX PREP<small>플랫폼 물류센터 입고 준비</small></a></li>
-        <li><a href="#buy">FLEX BUY<small>고객사 명의 해외 구매·수입대행</small></a></li>
+        <li><a href="#buy">FLEX SOURCING<small>고객사 명의 해외 구매·수입대행</small></a></li>
         <li><a href="#import">FLEX IMPORT<small>제휴 수입업체 기반 국내 납품</small></a></li>
       </ul></details>
       <a href="#guide" lang="en">HOW IT WORKS</a>
@@ -115,14 +115,14 @@ const services = [
     action:'PREP 이용 안내',
   },
   {
-    id:'buy', brand:'FLEX BUY', short:'고객사 명의 해외 구매·수입대행', question:'해외 상품을 우리 회사 명의로 구매하고 싶어요',
+    id:'buy', brand:'FLEX SOURCING', short:'고객사 명의 해외 구매·수입대행', question:'해외 상품을 우리 회사 명의로 구매하고 싶어요',
     description:'상품 링크나 제품명으로 견적을 요청하면 공급처와 거래 조건을 확인하고, 국내 지정 장소까지의 예상 비용을 안내합니다.',
     audience:'자사 명의로 해외 상품을 구매·수입해야 하는 기업과 기관',
     work:['상품 링크 검토와 공급처 확인','상품대금, 운송비와 대행비 산정','견적 승인 후 해외 발주 및 배송 진행 확인'],
     ready:['상품 URL 또는 제품명·모델명','수량, 국내 납품지와 희망 납기','추가로 필요한 서류나 구매 조건'],
     steps:['상품 링크 또는 제품 정보로 견적 요청','예상 비용과 조건 확인','견적 승인과 선입금 확인 후 해외 발주'],
     note:'이 서비스에서는 고객사가 수입자입니다.',
-    action:'BUY 견적 요청 안내',
+    action:'SOURCING 견적 요청 안내',
   },
   {
     id:'import', brand:'FLEX IMPORT', short:'제휴 수입업체 기반 국내 납품', question:'해외 상품을 국내에서 납품받고 싶어요',
@@ -146,7 +146,7 @@ const system=`<div class="system"><div><h2 class="section-title">고객용 FLEX 
   <p class="section-intro">신청한 서비스의 진행 상황을 확인하고 필요한 자료를 제출할 수 있습니다.</p></div>
   <dl class="system-list"><div><dt>PREP</dt><dd>입고 예정 등록, 입고 라벨 출력, 작업·출고 진행 확인</dd></div>
   <div><dt>E-SHIPPING</dt><dd>이용 승인 확인, 특송 운영공간에서 화물 처리 현황 확인</dd></div>
-  <div><dt>BUY · IMPORT</dt><dd>요청한 견적과 거래 진행 내역 확인</dd></div></dl></div>`;
+  <div><dt>SOURCING · IMPORT</dt><dd>요청한 견적과 거래 진행 내역 확인</dd></div></dl></div>`;
 const integrations=`<section class="integrations" id="integrations" aria-labelledby="integrations-title">
   <p class="label">자동 연동 개발 계획</p>
   <h3 id="integrations-title">플랫폼 정보는 한 번만 입력하도록</h3>
@@ -180,8 +180,8 @@ const guide=`<section id="guide" class="home-section" aria-labelledby="guide-tit
     <div class="next-links"><a class="text-link" href="#${service.id}">서비스 상세 보기 →</a></div></section>`).join('')}</div>
   <section class="section faq"><h3 class="section-title">자주 묻는 질문</h3>
     <details><summary>PREP과 E-SHIPPING 요금표는 어디서 보나요?</summary><p>서비스 이용 신청 후 관리자 승인을 받으면 로그인한 계정에서 회원 요금표를 확인할 수 있습니다.</p></details>
-    <details><summary>BUY와 IMPORT의 수입자는 각각 누구인가요?</summary><p>BUY에서는 고객사가 수입자이며, IMPORT에서는 제휴 수입업체가 수입자로 진행합니다.</p></details>
-    <details><summary>상품 링크가 없어도 BUY 견적을 요청할 수 있나요?</summary><p>품명, 모델명, 사양과 필요 수량으로 공급처 확인 및 견적을 요청할 수 있습니다.</p></details>
+    <details><summary>SOURCING와 IMPORT의 수입자는 각각 누구인가요?</summary><p>SOURCING에서는 고객사가 수입자이며, IMPORT에서는 제휴 수입업체가 수입자로 진행합니다.</p></details>
+    <details><summary>상품 링크가 없어도 SOURCING 견적을 요청할 수 있나요?</summary><p>품명, 모델명, 사양과 필요 수량으로 공급처 확인 및 견적을 요청할 수 있습니다.</p></details>
   </section></section>`;
 function detail(service){
   return `<article class="service-description" id="${service.id}" aria-labelledby="${service.id}-title">
