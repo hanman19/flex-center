@@ -1,4 +1,4 @@
-/* Keep the site's header, support hero, gutters and footer identical to FAQ. */
+/* The guide shares the FAQ page's header, white intro, gutters and footer. */
 .fc-guide-page,dialog{--muted:#606060;--gold:#f5c96a;--ochre:#79560f;--tint:#fcf6e7;--line:#e2e2e2;overflow-wrap:anywhere}
 :where(.practice,dialog) :where(button,a,input,select){font:inherit;color:inherit;letter-spacing:inherit;touch-action:manipulation}
 :where(.practice,dialog) button,.fc-guide-page .text-button,#services button{font:inherit;background:none;color:inherit;border:0;padding:0;cursor:pointer}
@@ -6,6 +6,15 @@
 :where(.practice,dialog) button:not(:disabled):hover,.fc-guide-page .text-button:hover{color:#79560f}
 :where(.practice,dialog) :is(input,select,button,a):focus-visible,#services button:focus-visible{outline:2px solid #79560f;outline-offset:3px}
 .fc-guide-page .support-trail{gap:10px}
+.fc-guide-page .support-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.08fr);gap:clamp(18px,2.4vw,54px);align-items:center}
+.guide-heading{container-type:inline-size}
+.guide-heading #guide-title{font-size:min(clamp(2.2rem,4.5vw,5rem),15.5cqi);overflow-wrap:anywhere}
+.guide-conveyor{position:relative;justify-self:center;width:min(100%,490px);aspect-ratio:1.78}
+.guide-conveyor canvas{position:absolute;inset:0;display:block;width:100%;height:100%;background:radial-gradient(ellipse,#fff7e6 10%,#fff 72%);mask-image:radial-gradient(ellipse 51% 51%,#000 69%,transparent 100%)}
+#motion-toggle{position:absolute;right:0;bottom:0;display:grid;place-items:center;width:36px;height:36px;padding:0;background:#fff;color:#514c42;border:1px solid #ddd9d2;border-radius:50%}
+#motion-toggle:is(:hover,:focus-visible){border-color:#8d7746;color:#694c10;background:#fff9ec}
+#motion-toggle::before{content:'';width:5px;height:12px;border-inline:3px solid}
+#motion-toggle[data-paused=true]::before{width:0;height:0;margin-left:3px;border:6px solid transparent;border-left:10px solid;border-right:0}
 .fc-guide-page .support-intro h2{margin-bottom:12px}
 .support-intro .actions{margin-top:20px}
 .fc-guide-page #search{border:1px solid #111;background:#fff;color:#111}
@@ -126,6 +135,10 @@ video{display:block;width:100%;max-height:65dvh;background:#161616;border-radius
   .toolbar{align-items:flex-start}
   .who{flex-direction:column;align-items:start}
 }
+@media(max-width:980px){
+  .fc-guide-page .support-hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px}
+  .guide-conveyor{grid-area:1/2/3/3;max-width:380px}
+}
 @media(max-width:850px){
   .walkthrough{grid-template-columns:minmax(0,1fr);gap:22px}
   .steps{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 14px;padding:0}
@@ -137,6 +150,12 @@ video{display:block;width:100%;max-height:65dvh;background:#161616;border-radius
   .desk{padding:22px}
   .who{flex-direction:row;align-items:center}
   .item{border-bottom:1px solid var(--line);padding-bottom:12px}
+}
+@media(max-width:760px){
+  .fc-guide-page .support-hero-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .guide-heading #guide-title{font-size:min(clamp(2.2rem,8vw,3.4rem),15.5cqi)}
+  .guide-conveyor{grid-area:auto;max-width:300px;aspect-ratio:2}
+  .fc-guide-page .support-trail{margin-bottom:28px}
 }
 @media(max-width:630px){
   #services{margin-top:28px;padding-top:15px;gap:4px 19px}

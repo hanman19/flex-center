@@ -243,6 +243,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex="-1"]:focus
   <script defer src="flex-guide-export.js"></script>
   <script defer src="flex-guide-express.js"></script>
   <script defer src="flex-guide.js"></script>
+  <script defer src="flex-guide-motion.js"></script>
 </head>
 <body id="guide-start">
 <header class="fc-site-header">
@@ -259,9 +260,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex="-1"]:focus
   <section class="support-hero" aria-labelledby="guide-title">
     <div class="support-trail"><a href="/" id="guide-home">홈</a><span aria-hidden="true">/</span><span id="brand-title">이용가이드</span></div>
     <div class="support-hero-grid">
-      <div>
+      <div class="guide-heading">
         <p class="support-eyebrow" lang="en">FLEX CENTER · USER GUIDE</p>
         <h1 id="guide-title" lang="en">Get Started.<br><span>Step by Step.</span></h1>
+      </div>
+      <div class="guide-conveyor">
+        <canvas id="art" aria-hidden="true"></canvas>
+        <button id="motion-toggle" type="button" aria-controls="art" hidden></button>
       </div>
       <div class="support-intro" aria-live="polite">
         <h2 id="name" lang="en">FLEX E-SHIPPING</h2>

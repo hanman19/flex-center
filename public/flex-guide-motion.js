@@ -1,15 +1,29 @@
 // Isometric conveyor. All positions below are in the same warehouse coordinate system.
 (() => {
   const canvas = document.querySelector('#art');
+  const toggle = document.querySelector('#motion-toggle');
   const context = canvas.getContext('2d');
+  if (!context) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const labels = {
+    ko:['컨베이어 애니메이션 일시정지','컨베이어 애니메이션 재생'],
+    en:['Pause conveyor animation','Play conveyor animation'],
+    ja:['コンベアのアニメーションを一時停止','コンベアのアニメーションを再生'],
+    'zh-CN':['暂停传送带动画','播放传送带动画'],
+    'zh-TW':['暫停輸送帶動畫','播放輸送帶動畫'],
+    de:['Förderband-Animation pausieren','Förderband-Animation abspielen'],
+    fr:['Mettre en pause l’animation du convoyeur','Lire l’animation du convoyeur'],
+    es:['Pausar animación de la cinta transportadora','Reproducir animación de la cinta transportadora'],
+    ru:['Приостановить анимацию конвейера','Запустить анимацию конвейера']
+  };
+  let paused = false;
   let visible = false;
   let frame;
   let last = -Infinity;
   let size = 1;
   let elapsed = 0;
   let origin = 0;
-  const point = (x, y, z) => [origin + x + y, 149 - .415 * x + .492 * y - z];
+  const point = (x, y, z) => [origin + x + y, 196 - .415 * x + .492 * y - z];
 
   function poly(points, fill, stroke, weight = 1) {
     context.beginPath();
@@ -41,9 +55,9 @@
   function packageAt(x, k) {
     const w = 73 * k, d = 58 * k, h = 60 * k, y = -d/2;
     context.save();
-    context.shadowColor = '#000b';
-    context.shadowBlur = 18 * size;
-    face(x-4,y-4,5,w+6,d+10,'#100d09');
+    context.shadowColor = '#4f352451';
+    context.shadowBlur = 12 * size;
+    face(x-4,y-4,5,w+6,d+10,'#46341f54');
     context.restore();
     block(x,y,6,w,d,h,'#f6d292','#dca65c','#ab7138','#fce4b844');
     const top = 6 + h;
@@ -70,47 +84,49 @@
   function draw() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     const ratio = Math.min(2, devicePixelRatio || 1);
-    size = Math.min(h/248,w/424);
-    origin = w/size * .54;
-    context.setTransform(ratio*size,0,0,ratio*size,0,ratio*(h-248*size)*.5);
+    if (!w || !h) return;
+    size = Math.min(h/294,w/450);
+    origin = w/size * .45;
+    context.setTransform(ratio*size,0,0,ratio*size,0,ratio*(h-294*size)*.5);
     context.clearRect(0,-200,w/size,800);
     for (let i=-700;i<700;i+=45) {
-      poly([point(i,-350,-85),point(i,350,-85)],null,'#e6bd791b',.7);
-      poly([point(-700,i,-85),point(700,i,-85)],null,'#e6bd791b',.7);
+      poly([point(i,-350,-85),point(i,350,-85)],null,'#cdb99250',.85);
+      poly([point(-700,i,-85),point(700,i,-85)],null,'#cdb99250',.85);
     }
     for (let x=-440;x<=320;x+=128) {
-      block(x,-44,-150,14,12,130,'#53514e','#21211e','#0c0c0c');
-      block(x,32,-150,14,12,130,'#53514e','#33302b','#171714','#ffffff14');
+      block(x,-44,-150,14,12,130,'#c2bcae','#948d80','#827d75');
+      block(x,32,-150,14,12,130,'#cfc7b7','#b8b2a6','#87837a','#ffffff66');
     }
-    block(-530,-54,-27,1030,108,27,'#373531','#302d29','#1a1918','#9d9586');
+    block(-530,-54,-27,1030,108,27,'#928c82','#494743','#3c3935','#a59f94');
     for(let x=-522;x<510;x+=13) {
-      block(x,-49,0,10,98,3,'#706b62','#4b4945','#3d3b37');
-      poly([point(x+3,-49,3),point(x+3,49,3)],null,'#aca89e',1.3);
+      block(x,-49,0,10,98,3,'#ded9cf','#b7b1a8','#7c7972');
+      poly([point(x+3,-49,3),point(x+3,49,3)],null,'#fffdf7',1.5);
     }
-    block(-530,-54,1,1030,6,6,'#918a80','#232221','#151412');
-    block(-530,48,1,1030,6,6,'#c0b6a6','#47453e','#191812');
+    block(-530,-54,1,1030,6,6,'#cdc7bb','#77746f','#585449');
+    block(-530,48,1,1030,6,6,'#ece5d8','#938b7d','#777064');
     for(let x=-433;x<470;x+=65){
       poly([point(x,54,-10),point(x+22,54,-10)],null,'#f3bc5f',2);
       poly([point(x+16,54,-6),point(x+23,54,-10),point(x+16,54,-14)],null,'#f3bc5f',2);
     }
     const gate = 17;
     block(gate,-64,-24,21,12,146,'#a38f68','#776c55','#36322a','#cdb99466');
-    const offset = reduced.matches ? 0 : elapsed/77 % 174;
+    const offset = elapsed/50 % 174;
     for(let i=3;i>=-3;i--)packageAt(i*174 - 113 + offset, .98);
     block(gate,52,-24,21,13,146,'#958670','#45433d','#27251f','#dac39b88');
     block(gate,-65,110,21,130,14,'#e0dbcc','#59564e','#635d4f','#fff8e575');
     block(gate-1,55,73,3,6,27,'#ffe7af','#855932','#ffce64');
     context.save();
-    context.shadowBlur=12*size;
+    const scanning = offset > 57 && offset < 130;
+    context.shadowBlur=(scanning ? 20 : 9)*size;
     context.shadowColor='#f5a53f';
     poly([point(gate,-49,109),point(gate,50,109)],null,'#ffdb86',3);
-    poly([point(gate,-49,109),point(gate,50,109),point(gate,50,4),point(gate,-49,4)],'#ffd9841f');
+    poly([point(gate,-49,109),point(gate,50,109),point(gate,50,4),point(gate,-49,4)],scanning?'#ffc55250':'#ffd98420');
     poly([point(gate,55,80),point(gate,55,99)],null,'#ffda7e',2.5);
     context.restore();
   }
 
   function animate(time) {
-    if(!visible || reduced.matches || document.hidden) return;
+    if(!visible || paused || reduced.matches || document.hidden) return;
     if(time-last >= 32) {
       elapsed += Math.min(time-last,48);
       last=time;
@@ -126,11 +142,28 @@
   }
   function refresh() {
     cancelAnimationFrame(frame);
-    resize();
-    frame=requestAnimationFrame(animate);
+    if (visible && !paused && !reduced.matches && !document.hidden) {
+      last = performance.now();
+      frame=requestAnimationFrame(animate);
+    }
   }
+  function updateToggle() {
+    const copy = labels[document.documentElement.lang] || labels.en;
+    toggle.hidden = reduced.matches;
+    toggle.dataset.paused = String(paused);
+    toggle.title = copy[paused ? 1 : 0];
+    toggle.setAttribute('aria-label', toggle.title);
+  }
+  toggle.addEventListener('click',()=>{
+    paused = !paused;
+    updateToggle();
+    refresh();
+  });
+  updateToggle();
+  resize();
   new ResizeObserver(resize).observe(canvas);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh();}).observe(canvas);
-  reduced.addEventListener('change',refresh);
+  reduced.addEventListener('change',()=>{updateToggle();refresh()});
+  document.addEventListener('flex:languagechanged',updateToggle);
   document.addEventListener('visibilitychange',refresh);
 })();
