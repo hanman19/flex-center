@@ -27,15 +27,15 @@
   const operations = new URL('https://app.flexcentersync.com');
   const accountOrigins = new Set(['https://www.flexcentersync.com', 'https://flexcentersync.com']);
   const accountLabels = {
-    ko: ['운영공간', '최고관리자', '작업자'],
-    en: ['Workspace', 'Owner', 'Staff'],
-    ja: ['運用画面', '最高管理者', 'スタッフ'],
-    'zh-CN': ['运营工作台', '超级管理员', '操作员'],
-    'zh-TW': ['營運工作台', '最高管理員', '操作員'],
-    de: ['Arbeitsbereich', 'Hauptadministrator', 'Mitarbeiter'],
-    fr: ['Espace de travail', 'Administrateur principal', 'Opérateur'],
-    es: ['Espacio de trabajo', 'Administrador principal', 'Operador'],
-    ru: ['Рабочая область', 'Главный администратор', 'Оператор'],
+    ko: ['운영공간', '최고관리자', '작업자', '로그아웃'],
+    en: ['Workspace', 'Owner', 'Staff', 'Log out'],
+    ja: ['運用画面', '最高管理者', 'スタッフ', 'ログアウト'],
+    'zh-CN': ['运营工作台', '超级管理员', '操作员', '退出登录'],
+    'zh-TW': ['營運工作台', '最高管理員', '操作員', '登出'],
+    de: ['Arbeitsbereich', 'Hauptadministrator', 'Mitarbeiter', 'Abmelden'],
+    fr: ['Espace de travail', 'Administrateur principal', 'Opérateur', 'Se déconnecter'],
+    es: ['Espacio de trabajo', 'Administrador principal', 'Operador', 'Cerrar sesión'],
+    ru: ['Рабочая область', 'Главный администратор', 'Оператор', 'Выйти'],
   };
 
   function setupAccountHeader() {
@@ -58,18 +58,29 @@
     workspace.href = new URL('/workspace', operations).href;
     workspace.className = 'fc-header-login';
     workspace.translate = false;
-    profile.hidden = workspace.hidden = true;
-    login.after(profile, workspace);
+
+    const signOut = document.createElement('form');
+    signOut.className = 'flex-signout';
+    signOut.method = 'post';
+    signOut.action = new URL('/signout-with-chatgpt?home=1', operations).href;
+    signOut.translate = false;
+    const signOutButton = document.createElement('button');
+    signOutButton.type = 'submit';
+    signOut.append(signOutButton);
+
+    profile.hidden = workspace.hidden = signOut.hidden = true;
+    login.after(profile, workspace, signOut);
 
     let account = null;
     let checking = false;
     function render() {
-      const [workspaceLabel, ownerLabel, staffLabel] = accountLabels[document.documentElement.lang] || accountLabels.en;
+      const [workspaceLabel, ownerLabel, staffLabel, signOutLabel] = accountLabels[document.documentElement.lang] || accountLabels.en;
       workspace.textContent = workspaceLabel;
+      signOutButton.textContent = signOutLabel;
       email.textContent = account?.email || '';
       role.textContent = account?.role === 'owner' ? ownerLabel : account?.role === 'staff' ? staffLabel : '';
       role.hidden = !role.textContent;
-      profile.hidden = workspace.hidden = !account;
+      profile.hidden = workspace.hidden = signOut.hidden = !account;
       guestLinks.forEach(link => { link.hidden = checking || Boolean(account); });
     }
 

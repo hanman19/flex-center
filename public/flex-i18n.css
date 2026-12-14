@@ -18,3 +18,48 @@ html:not([lang="ko"]) .fc-questions summary{line-height:1.7}
 .fc-site-header .fc-header-account > .flex-account-link{align-items:flex-end;justify-content:center;flex-direction:column;gap:2px;max-width:min(34vw,240px);white-space:normal;text-align:right;overflow-wrap:anywhere;font-size:.8125rem}
 .flex-account-link small{color:#605a50;font-size:.7rem;font-weight:600;line-height:1.25}
 @media(max-width:630px){.flex-language-trigger{min-height:38px;padding:7px 8px;gap:4px}.flex-language-panel{position:fixed;top:104px;right:15px;width:230px;max-width:calc(100vw - 30px)}.fc-site-header .fc-header-account{gap:8px!important}html:not([lang="ko"]) .fc-header-account>a{font-size:.75rem!important;padding-inline:8px!important}}
+
+.fc-header-account .flex-signout { margin: 0; }
+.flex-signout button {
+  padding: 0 10px;
+  min-height: 44px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: white;
+  color: #222;
+  font-family: inherit;
+  font-size: .8125rem;
+  font-weight: 650;
+  line-height: 1.25;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.flex-signout button:hover { border-color: #111; }
+.flex-signout button:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .fc-site-header .fc-header-account:has(.flex-signout:not([hidden])) {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 6px 8px;
+    justify-items: end;
+    max-width: calc(100vw - 104px);
+  }
+  .fc-site-header .fc-header-account > .flex-account-link {
+    max-width: calc(100vw - 196px);
+    padding-inline: 0 !important;
+  }
+  .fc-header-account > .fc-header-login, .flex-signout button {
+    font-size: .75rem;
+    min-height: 38px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .fc-site-header .fc-header-account > a.fc-header-login {
+    min-height: 38px;
+    padding-inline: 8px;
+    white-space: normal;
+  }
+  .fc-header-account .flex-signout button { padding: 6px 8px; }
+  html:has(.flex-signout:not([hidden])) { scroll-padding-top: 158px; }
+  .fc-site-header:has(.flex-signout:not([hidden])) :is(.fc-mega, .fc-support-menu .dropdown, .flex-language-panel) { top: 148px; }
+}
