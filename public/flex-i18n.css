@@ -1,0 +1,17 @@
+.flex-language{position:relative;display:flex;align-items:center;font-family:inherit}
+.flex-language-trigger{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:8px 10px;border:1px solid #ddd;border-radius:4px;background:#fff;color:#111;font-family:inherit;font-size:.8125rem;font-weight:650;line-height:1.4;cursor:pointer;white-space:nowrap}
+.flex-language-trigger svg{display:block;flex:none;width:18px;height:18px}
+.flex-language-trigger:hover{border-color:#111}
+.flex-language-panel{position:absolute;top:calc(100% + 10px);right:0;z-index:100;width:230px;padding:8px;background:#fff;border:1px solid #ddd;border-radius:8px;box-shadow:0 12px 34px #0002;max-height:65dvh;overflow-y:auto}
+.flex-language-panel[hidden]{display:none!important}
+.flex-language-panel>button{display:flex;align-items:center;justify-content:space-between;min-height:42px;width:100%;padding:9px 13px;border:0;border-radius:4px;background:white;color:#222;font:inherit;font-size:.9375rem;cursor:pointer;text-align:left}
+.flex-language-panel>button:hover{background:#f3f3f3}
+.flex-language-panel>button.is-current{background:#111;color:white;font-weight:700}
+.flex-language-panel>button.is-current:after{content:'✓'}
+.flex-language button:focus-visible{outline:2px solid #111;outline-offset:3px}
+.flex-language-status{position:absolute;top:100%;right:0;max-width:260px;background:white;color:#a00;font-size:.8125rem}
+html:not([lang="ko"]) .fc-site-header .fc-header-account{gap:10px}
+html:not([lang="ko"]) .fc-mega a{font-size:.9375rem}
+html:not([lang="ko"]) p,html:not([lang="ko"]) li,html:not([lang="ko"]) h2,html:not([lang="ko"]) h3{word-break:normal;overflow-wrap:anywhere}
+html:not([lang="ko"]) .fc-questions summary{line-height:1.7}
+@media(max-width:630px){.flex-language-trigger{min-height:38px;padding:7px 8px;gap:4px}.flex-language-panel{position:fixed;top:104px;right:15px;width:230px;max-width:calc(100vw - 30px)}.fc-site-header .fc-header-account{gap:8px!important}html:not([lang="ko"]) .fc-header-account>a{font-size:.75rem!important;padding-inline:8px!important}}
