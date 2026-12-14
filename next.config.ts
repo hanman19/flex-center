@@ -1,15 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  async redirects() {
-    return [
-      {
-        source: "/join",
-        destination: "https://flex-operations.onrender.com/join",
-        permanent: false,
-      },
-    ];
-  },
+  // Signup forwarding runs in src/proxy.ts after the prelaunch access check.
   async rewrites() {
     return {
       beforeFiles: [
