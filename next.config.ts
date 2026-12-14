@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/join",
+        destination: "https://flex-operations.onrender.com/join",
+        permanent: false,
+      },
+    ];
+  },
   async rewrites() {
     return {
       beforeFiles: [
@@ -8,7 +17,6 @@ const nextConfig: NextConfig = {
         { source: "/business", destination: "/flex-platform-home.html" },
         { source: "/personal", destination: "/flex-platform-home.html" },
         { source: "/personal/support", destination: "/flex-personal-support.html" },
-        { source: "/join", destination: "/flex-join-preview.html" },
       ],
       afterFiles: [],
       fallback: [],
