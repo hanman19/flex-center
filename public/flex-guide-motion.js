@@ -151,8 +151,7 @@
     const copy = labels[document.documentElement.lang] || labels.en;
     toggle.hidden = reduced.matches;
     toggle.dataset.paused = String(paused);
-    toggle.title = copy[paused ? 1 : 0];
-    toggle.setAttribute('aria-label', toggle.title);
+    toggle.setAttribute('aria-label', copy[paused ? 1 : 0]);
   }
   toggle.addEventListener('click',()=>{
     paused = !paused;
