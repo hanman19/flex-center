@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>이용가이드 | FLEX CENTER</title>
+  <link rel="stylesheet" href="flex-guide.css">
+  <script defer src="flex-guide-languages.js"></script>
+  <script defer src="flex-guide-cases.js"></script>
+  <script defer src="flex-guide-read.js"></script>
+  <script defer src="flex-guide-export.js"></script>
+  <script defer src="flex-guide-motion.js"></script>
+  <script defer src="flex-guide-express.js"></script>
+  <script defer src="flex-guide.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="FLEX CENTER"><strong>FLEX</strong><small aria-hidden="true"><span>C</span><span>E</span><span>N</span><span>T</span><span>E</span><span>R</span></small></a>
+      <span class="guide-label" id="brand-title">이용가이드</span>
+      <button id="search" class="text-button"><i class="loupe" aria-hidden="true"></i><span>가이드 검색</span></button>
+      <select id="lang" class="locale" aria-label="언어"><option lang="ko" value="ko">한국어</option><option lang="en" value="en">English</option><option lang="ja" value="ja">日本語</option><option lang="zh-CN" value="zh-CN">简体中文</option><option lang="zh-TW" value="zh-TW">繁體中文</option><option lang="de" value="de">Deutsch</option><option lang="fr" value="fr">Français</option><option lang="es" value="es">Español</option><option lang="ru" value="ru">Русский</option></select>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="service-strip" id="services" aria-label="서비스 선택"></div>
+    <section class="hero" aria-labelledby="name">
+      <canvas id="art" aria-hidden="true"></canvas>
+      <div class="intro">
+        <h1 id="name">FLEX E-SHIPPING</h1>
+        <p id="short"></p>
+        <button class="film" id="film"><i class="triangle" aria-hidden="true"></i><span></span></button>
+      </div>
+    </section>
+    <div class="walkthrough" id="tour">
+      <aside class="steps">
+        <div class="row"><h2 id="index-heading"></h2><span class="fraction" id="fraction"></span></div>
+        <div class="meter"><div id="progress"></div></div>
+        <nav id="rail"></nav>
+        <div class="mobile-steps"><select id="jump"></select></div>
+        <button id="reset" class="text-button subtle"></button>
+      </aside>
+      <div class="desk">
+        <div class="toolbar">
+          <div class="who"><span id="actor"></span><span id="path"></span></div>
+          <button class="watch" id="autoplay"></button>
+        </div>
+        <h2 id="lesson" tabindex="-1"></h2>
+        <p id="description"></p>
+        <div id="simulation"></div>
+        <p id="feedback" role="status" hidden></p>
+        <div class="controls">
+          <button id="prev" class="btn"></button>
+          <button id="next" class="btn primary"></button>
+        </div>
+        <p id="safe"></p>
+      </div>
+    </div>
+    <section id="manual" aria-labelledby="manual-title">
+      <h2 id="manual-title"></h2>
+      <div id="topics"></div>
+    </section>
+  </main>
+  <footer class="wrap"><strong>FLEX CENTER</strong><button id="top" class="text-button"></button></footer>
+  <dialog id="viewer" aria-labelledby="video-name">
+    <div class="row"><h2 id="video-name"></h2><button class="x" data-close>×</button></div>
+    <video controls playsinline preload="none"></video>
+    <p id="video-note"></p>
+  </dialog>
+  <dialog id="finder" aria-labelledby="find-title">
+    <div class="row"><h2 id="find-title"></h2><button class="x" data-close>×</button></div>
+    <input type="search" id="query" autocomplete="off" aria-labelledby="find-title">
+    <div id="matches"></div>
+  </dialog>
+  <dialog id="restart" aria-labelledby="reset-title">
+    <h2 id="reset-title"></h2>
+    <p id="reset-message"></p>
+    <div class="controls"><button class="btn" id="cancel" data-close></button><button id="confirm" class="btn primary"></button></div>
+  </dialog>
+</body>
+</html>
