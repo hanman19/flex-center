@@ -5,7 +5,7 @@ const OPERATIONS = "https://app.flexcentersync.com";
 const prelaunch = process.env.FLEX_WEBSITE_LAUNCHED !== "true";
 
 // Do not put customer credentials, account lists or a sign-in secret in this repository.
-// The operations server verifies the login and the prelaunch password. This grant
+// The operations server verifies the existing approved login. This grant
 // authorizes the marketing site only. It never replaces the operations session.
 function privateResponse(response: NextResponse) {
   response.headers.set("Cache-Control", "private, no-store, max-age=0, must-revalidate");
@@ -14,6 +14,10 @@ function privateResponse(response: NextResponse) {
   response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
   return response;
 }
+
+// Restore a pre-existing operations login without exposing any account data in the page.
+// The browser hint only starts the redirect. Operations still verifies the user server-side.
+const restoreLogin = `(async()=>{try{const k="flex-preview-return";if(Date.now()-Number(sessionStorage.getItem(k))<30000)return;const r=await fetch("https://app.flexcentersync.com/auth/session-status",{credentials:"include",cache:"no-store",redirect:"error"});if(r.ok&&(await r.json()).authenticated===true){sessionStorage.setItem(k,String(Date.now()));location.replace(document.getElementById("approved-signin").href)}}catch{}})()`;
 
 function entry(req: NextRequest, unavailable = false) {
   const url = req.nextUrl;
@@ -30,13 +34,13 @@ function entry(req: NextRequest, unavailable = false) {
     : (useKo ? "정식 오픈 준비 중입니다" : "Private preview");
   const message = unavailable
     ? (useKo ? "잠시 후 다시 시도해 주세요." : "Please try again shortly.")
-    : (useKo ? "기존에 승인된 계정만 접속할 수 있습니다. 로그인 후 임시 비밀번호를 입력해 주세요."
-             : "Sign in with an approved account and enter the temporary password to continue.");
+    : (useKo ? "정식 오픈 전까지 기존에 승인된 계정으로만 로그인할 수 있습니다."
+             : "Access is limited to previously approved FLEX accounts.");
   const action = useKo ? "승인 계정으로 로그인" : "Sign in to continue";
   const status = unavailable ? 503 : 403;
   const headers = {
     "Content-Type": "text/html; charset=utf-8",
-    "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+    "Content-Security-Policy": "default-src 'none'; script-src 'sha256-cbT0+moVNH0D6lMVa0N/XKYF0sbBSTVTieh1Y3wH8pA='; connect-src https://app.flexcentersync.com; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
     "Referrer-Policy": "no-referrer",
     "X-Content-Type-Options": "nosniff",
   };
@@ -50,7 +54,7 @@ h1{margin:40px 0 14px;font-size:clamp(24px,4vw,32px);line-height:1.3;letter-spac
 a{display:block;text-align:center;background:#141414;color:#fff;font-weight:700;font-size:15px;margin-top:28px;padding:14px 12px;text-decoration:none;border-radius:5px}
 a:focus-visible{outline:3px solid #bc902e;outline-offset:4px}</style></head>
 <body><main><strong aria-label="FLEX CENTER">FLEX<small><span>C</span><span>E</span><span>N</span><span>T</span><span>E</span><span>R</span></small></strong>
-<h1>${headline}</h1><p>${message}</p><a href="${OPERATIONS}/auth/website-preview?next=${next}">${action} →</a></main></body></html>`;
+<h1>${headline}</h1><p>${message}</p><a href="${OPERATIONS}/auth/website-preview?next=${next}" id="approved-signin">${action} →</a></main>${unavailable ? "" : `<script>${restoreLogin}</script>`}</body></html>`;
   return privateResponse(new NextResponse(req.method === "HEAD" ? null : page,{status, headers}));
 }
 
