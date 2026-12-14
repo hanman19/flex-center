@@ -3,7 +3,8 @@ const t=value=>window.flexSignupText?.(value)||value;
 const form=document.querySelector('#signup'),country=document.querySelector('#country'),services=document.querySelector('#services');
 let step=0;
 const countries=new Intl.DisplayNames([document.documentElement.lang||'ko'],{type:'region'});
-const regions=[];for(let a=65;a<=90;a++)for(let b=65;b<=90;b++){const code=String.fromCharCode(a,b),name=countries.of(code);if(name!==code&&!['ZZ','XA','XB','EU','UN','EZ'].includes(code))regions.push([code,name]);}
+const countryCodes='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' ');
+const regions=countryCodes.map(code=>[code,countries.of(code)]);
 regions.sort((a,b)=>a[0]==='KR'?-1:b[0]==='KR'?1:a[1].localeCompare(b[1],'ko'));
 for(const [code,name] of regions){const option=document.createElement('option');option.value=code;option.textContent=name;country.append(option);}
 const catalog={shipping:['FLEX E-SHIPPING','한국 출발지 수출 물류 현장 운영'],prep:['FLEX PREP','플랫폼 입고 전 검수·라벨·포장'],recommerce:['FLEX RECOMMERCE','반품 검수·재상품화'],sourcing:['FLEX SOURCING','해외 상품 소싱·고객사 명의 수입'],import:['FLEX IMPORT','제휴 수입업체를 통한 국내 납품'],myship:['FLEX MY SHIP','한국에서 받은 상품의 해외 배송'],mybuy:['FLEX MY BUY','한국 상품 구매대행']};

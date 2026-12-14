@@ -17,7 +17,7 @@
  function render(){
   const walker=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);while(walker.nextNode())updateText(walker.currentNode);
   for(const el of document.querySelectorAll('[placeholder],[aria-label]')){if(el.closest('[translate="no"]'))continue;const record=attrs.get(el)||{};for(const key of ['placeholder','aria-label'])if(el.hasAttribute(key)){record[key]??=el.getAttribute(key);const text=window.flexSignupText(record[key]);if(el.getAttribute(key)!==text)el.setAttribute(key,text);}attrs.set(el,record);}
-  const names=new Intl.DisplayNames([lang],{type:'region'});for(const opt of document.querySelectorAll('#country option[value]'))if(opt.value)opt.textContent=names.of(opt.value);
+  const names=new Intl.DisplayNames([lang],{type:'region'});for(const opt of document.querySelectorAll('#country option[value]')){if(opt.value)opt.textContent=names.of(opt.value);else opt.textContent=window.flexSignupText('국가를 선택하세요');}
   for(const a of document.querySelectorAll('a[href]')){const u=new URL(a.getAttribute('href'),location.href);if(u.hostname==='flex-center.vercel.app'&&!/terms|privacy/.test(u.pathname)){u.searchParams.set('lang',lang);a.href=u.href;}else if(/terms|privacy/.test(u.pathname)){a.hreflang='ko';}}
  }
  let queued=false;const observer=new MutationObserver(mutations=>{if(!mutations.some(m=>m.type==='childList'||m.type==='characterData'&&seen.get(m.target)?.last!==m.target.nodeValue))return;if(!queued){queued=true;queueMicrotask(()=>{queued=false;observer.disconnect();render();observer.observe(document.documentElement,{subtree:true,childList:true,characterData:true});});}});
