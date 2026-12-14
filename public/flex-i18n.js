@@ -22,7 +22,82 @@
   const originals = new WeakMap();
   const originalAttrs = new WeakMap();
   const attrs = ['aria-label', 'placeholder', 'title', 'alt', 'data-summary', 'data-invalid'];
-  let activeMap = {}, generation = 0, renderedLocale = 'ko';
+  let activeMap = {}, generation = 0, renderedLocale = 'ko';
+
+  const operations = new URL('https://app.flexcentersync.com');
+  const accountOrigins = new Set(['https://www.flexcentersync.com', 'https://flexcentersync.com']);
+  const accountLabels = {
+    ko: ['운영공간', '최고관리자', '작업자'],
+    en: ['Workspace', 'Owner', 'Staff'],
+    ja: ['運用画面', '最高管理者', 'スタッフ'],
+    'zh-CN': ['运营工作台', '超级管理员', '操作员'],
+    'zh-TW': ['營運工作台', '最高管理員', '操作員'],
+    de: ['Arbeitsbereich', 'Hauptadministrator', 'Mitarbeiter'],
+    fr: ['Espace de travail', 'Administrateur principal', 'Opérateur'],
+    es: ['Espacio de trabajo', 'Administrador principal', 'Operador'],
+    ru: ['Рабочая область', 'Главный администратор', 'Оператор'],
+  };
+
+  function setupAccountHeader() {
+    const login = document.querySelector('.fc-header-account > .fc-header-login');
+    if (!login) return;
+    const loginPath = new URL(login.href);
+    login.href = new URL(loginPath.pathname + loginPath.search, operations).href;
+    if (!accountOrigins.has(location.origin)) return;
+
+    const guestLinks = [login, ...login.parentElement.querySelectorAll('a[href^="/join"]')];
+    const profile = document.createElement('a');
+    profile.href = new URL('/workspace/profile', operations).href;
+    profile.className = 'flex-account-link';
+    profile.translate = false;
+    const email = document.createElement('span');
+    const role = document.createElement('small');
+    profile.append(email, role);
+
+    const workspace = document.createElement('a');
+    workspace.href = new URL('/workspace', operations).href;
+    workspace.className = 'fc-header-login';
+    workspace.translate = false;
+    profile.hidden = workspace.hidden = true;
+    login.after(profile, workspace);
+
+    let account = null;
+    let checking = false;
+    function render() {
+      const [workspaceLabel, ownerLabel, staffLabel] = accountLabels[document.documentElement.lang] || accountLabels.en;
+      workspace.textContent = workspaceLabel;
+      email.textContent = account?.email || '';
+      role.textContent = account?.role === 'owner' ? ownerLabel : account?.role === 'staff' ? staffLabel : '';
+      role.hidden = !role.textContent;
+      profile.hidden = workspace.hidden = !account;
+      guestLinks.forEach(link => { link.hidden = checking || Boolean(account); });
+    }
+
+    async function refresh() {
+      if (checking) return;
+      checking = true;
+      render();
+      try {
+        const response = await fetch(new URL('/auth/session-status', operations), {
+          credentials: 'include', cache: 'no-store', signal: AbortSignal.timeout(6000),
+        });
+        if (!response.ok) throw new Error('Session unavailable');
+        const result = await response.json();
+        account = result.authenticated === true && typeof result.account?.email === 'string' && result.account.email.trim()
+          ? result.account : null;
+      } catch (_) {
+        account = null;
+      } finally {
+        checking = false;
+        render();
+      }
+    }
+
+    document.addEventListener('flex:languagechanged', render);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) void refresh(); });
+    window.addEventListener('pageshow', event => { if (event.persisted) void refresh(); });
+    void refresh();
+  }
   const excluded = el => !el || el.closest('script,style,svg,[data-flex-language],[translate="no"],.brand,.fc-unified-word') ||
     (el.closest('h1') && !/[가-힣]/.test(el.closest('h1').textContent));
   function setLinks() {
@@ -136,6 +211,7 @@
       const status = document.createElement('span'); status.dataset.languageStatus = ''; status.className = 'flex-language-status'; status.setAttribute('role','status');
       wrapper.append(button, panel, status); old.replaceWith(wrapper);
     });
+    setupAccountHeader();
     apply(locale);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
