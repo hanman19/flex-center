@@ -149,3 +149,27 @@ html .fc-site-header .fc-header-menu.nav .fc-mega {
     justify-content: center;
   }
 }
+/* Guest actions share the first row with the brand and back button on phones. */
+@media (max-width: 440px) {
+  .fc-site-header .fc-header-account:not(:has(.flex-signout:not([hidden]))) {
+    flex-wrap: nowrap;
+    gap: 6px !important;
+  }
+  html .fc-site-header .fc-header-account > a[href^="/join"] {
+    min-width: min-content;
+    text-align: center;
+    white-space: normal;
+    padding-inline: 0 !important;
+    justify-content: center;
+  }
+  html .fc-site-header .fc-header-account > a.fc-header-login {
+    min-width: min-content;
+    text-align: center;
+    justify-content: center;
+    padding-inline: 6px !important;
+    overflow-wrap: normal;
+  }
+  html:is(:lang(fr),:lang(es)) .fc-site-header .flex-language-trigger svg {
+    display: none;
+  }
+}
