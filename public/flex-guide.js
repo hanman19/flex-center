@@ -26,7 +26,7 @@
     recommerce:['RECOMMERCE','회수한 상품의 상태를 확인하고 재판매할 수량을 결정하세요.','Review returned goods and decide which units can go back on sale.'],
     import:['IMPORT','제휴사가 수입하는 상품의 공급 조건과 국내 분할 납품 결과를 확인하세요.','Review supply terms and split deliveries in Korea with a partner importer.']
   };
-  const keys=Object.keys(services);
+  const keys=['e-shipping','prep','recommerce','sourcing','import','my-buy','my-ship'];
   let code=keys.includes(q.get('service'))?q.get('service'):keys[0];
   const personal=k=>['my-ship','my-buy'].includes(k);
   const korean=k=>['sourcing','import'].includes(k);
@@ -180,20 +180,15 @@
     document.title=title(code)+' | '+t('이용가이드','User guide')+' | FLEX CENTER';
     const labels={'brand-title':['이용가이드','User guide'],'index-heading':['이용 순서','Walkthrough'],reset:['↻  다시 시작','↻  Restart'],prev:['←  이전','←  Back'],safe:['연습 화면입니다. 실제 가입·주문·결제는 진행되지 않습니다.','Practice only. No real accounts, orders or payments are created.'],'manual-title':['자주 묻는 질문','Frequently asked questions'],top:['맨 위로  ↑','Back to top ↑'],'find-title':['가이드 검색','Search guides'],'reset-title':['이 서비스의 연습을 다시 시작할까요?','Restart this practice session?'],'reset-message':['현재 서비스의 예시 주문과 연습 기록만 초기화됩니다.','Only the sample data and progress for this service will be cleared.'],cancel:['취소','Cancel'],confirm:['다시 시작','Restart']};
     Object.entries(labels).forEach(([id,p])=>$(id).textContent=pick(p));
-    $('lang').value=locale;
-    $('lang').setAttribute('aria-label',t('언어','Language'));
-    const home=document.querySelector('.brand');
-    home.href=(offline?location.pathname:'/')+'?lang='+locale;
-    home.setAttribute('aria-label','FLEX CENTER · '+t('홈','Home'));
+    $('guide-home').textContent=t('홈','Home');
+    $('guide-home').href='/?lang='+locale;
     $('search').querySelector('span').textContent=t('가이드 검색','Search guides');
     $('search').setAttribute('aria-label',t('가이드 검색','Search guides'));
     $('query').placeholder=t('예) 입고 라벨, 정산, 합배송','Try “labels”, “quote” or “delivery”');
     $('jump').setAttribute('aria-label',t('이용 단계 선택','Select a step'));
     $('services').setAttribute('aria-label',t('서비스 선택','Select a service'));
     document.querySelectorAll('.x').forEach(el=>el.setAttribute('aria-label',t('닫기','Close')));
-    $('services').innerHTML=keys.map(k=>`<button data-service="${k}" aria-pressed="${k===code}">${title(k)}</button>`).join('');
-    const sel=$('services').querySelector('[aria-pressed=true]');
-    $('services').scrollLeft=Math.max(0,sel.offsetLeft-$('services').offsetLeft-20);
+    $('services').innerHTML=keys.map(k=>`<button data-service="${k}" aria-pressed="${k===code}" lang="en">${services[k][0]}</button>`).join('');
     $('name').textContent=title(code);
     $('short').textContent=t(services[code][1],services[code][2]);
     $('film').querySelector('span').textContent=t('서비스 영상 보기','Watch overview')+' · '+filmInfo().lang;
@@ -219,11 +214,14 @@
     pause();showAnswer=false;code=target.dataset.service;drawPage();
     $('services').querySelector('[aria-pressed=true]').focus({preventScroll:true});
   };
-  $('lang').onchange=()=>{
-    pause();locale=normalize($('lang').value)||'ko';
-    try{localStorage.setItem('flex.language',locale)}catch{}
+  // Keep one language control for the account menu, links and walkthrough.
+  document.addEventListener('flex:languagechanged',event=>{
+    const next=normalize(event.detail?.locale);
+    if(!next||next===locale)return;
+    pause();
+    locale=next;
     drawPage();
-  };
+  });
   $('film').onclick=()=>{
     pause();const info=filmInfo(),video=document.querySelector('video');
     $('video-name').textContent=title(code)+' · '+info.lang;
