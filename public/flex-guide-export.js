@@ -32,60 +32,74 @@
   }
 
   async function label(order) {
-    const {PDFDocument, StandardFonts, rgb} = await loadPdf();
+    const {PDFDocument, StandardFonts, rgb, pushGraphicsState, popGraphicsState, setCharacterSpacing} = await loadPdf();
     const pdf = await PDFDocument.create();
     pdf.setTitle('FLEX E-SHIPPING | DEMO inbound label - Do not ship');
     const page = pdf.addPage([288, 420]);
     const regular = await pdf.embedFont(StandardFonts.Helvetica);
     const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
-    const ink = rgb(.08,.09,.10), white = rgb(1,1,1), gray = rgb(.32,.35,.38);
-    const gold = rgb(.99,.80,.32), pale = rgb(.96,.96,.95);
-    // Keep static captions and the generated inbound identifier selectable.
-    function write(value, x, y, size, color = ink, font = bold) {
-      let text = String(value || '-').replace(/[^ -~]/g, '?');
-      while (text.length && font.widthOfTextAtSize(text, size) > 268 - x) text = text.slice(0,-1);
-      page.drawText(text, {x, y, size, color, font});
+    const ink = rgb(0,0,0);
+    const width = page.getWidth(), margin = 18, right = width-margin;
+    const measure = (value,size) => bold.widthOfTextAtSize(value,size);
+    const fit = (value,max,space) => Math.min(max, space/measure(value,1));
+    function text(value, x, y, size, align = 'left', spacing = 0, font = bold) {
+      const span = font.widthOfTextAtSize(value,size) + (value.length-1)*spacing;
+      const left = align === 'left' ? x : align === 'center' ? x-span/2 : x-span;
+      page.pushOperators(pushGraphicsState(),setCharacterSpacing(spacing));
+      page.drawText(value, {x:left, y, size, font, color:ink});
+      page.pushOperators(popGraphicsState());
     }
-    page.drawRectangle({x:0, y:362, width:288, height:58, color:ink});
-    write('FLEX E-SHIPPING', 20, 385, 15, white);
-    write('DEMO', 223, 385, 12, gold);
-    write('INBOUND LABEL', 20, 331, 10, gray);
-    write(order.label, 20, 304, 17);
-    write('DESTINATION', 20, 261, 9, gray);
-    write(order.country, 20, 227, 27);
-    write('CUSTOMER ORDER', 115, 261, 9, gray);
+    const rule = (y, thickness) => page.drawLine({start:{x:margin,y},end:{x:right,y},thickness,color:ink});
+
+    text('FLEX', margin, 378, 32);
+    text('CENTER', margin, 359, 16, 'left', (measure('FLEX',32)-measure('CENTER',16))/5);
+    text('E-SHIPPING', right, 382, 11, 'right', 1.4);
+    text('INBOUND LABEL', right, 359, 16, 'right');
+    rule(339, 3);
+    text('DESTINATION', width/2, 312, 10, 'center', 1.8);
+    text(order.country, width/2, 224, 98, 'center');
+    if (order.country === 'US') text('UNITED STATES', width/2, 198, 17, 'center');
+    rule(178, 1);
+    text('ORDER NO.', margin, 152, 10);
     const reference = String(order.number || '-').replace(/[\r\n\t]/g,' ');
-    if (/^[ -~]+$/.test(reference) && bold.widthOfTextAtSize(reference, 13) <= 153) {
-      write(reference, 115, 230, 13);
+    if (/^[ -~]+$/.test(reference)) {
+      const lines = Math.min(3, Math.ceil(measure(reference,11)/188));
+      const length = Math.ceil(reference.length/lines);
+      const parts = Array.from({length:lines},(_,i)=>reference.slice(i*length,(i+1)*length));
+      const size = Math.min(...parts.map(part=>fit(part,lines===1?16:10,188)));
+      parts.forEach((part,i)=>text(part,right,155-size*.35+((lines-1)/2-i)*12,size,'right'));
     } else {
       // Local system fonts cover Korean order numbers without an external font request.
       const canvas = document.createElement('canvas');
-      canvas.width = 612;
-      canvas.height = 172;
+      canvas.width = 736;
+      canvas.height = 136;
       const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#14171a';
-      ctx.font = 'bold 42px system-ui, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      const fonts = '"Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif';
+      ctx.font = 'bold 40px ' + fonts;
       const characters = Array.from(reference);
-      const lineLength = Math.max(1, Math.ceil(characters.length / 3));
-      const lines = ctx.measureText(reference).width <= canvas.width ? [reference] :
-        [0,1,2].map(i => characters.slice(i*lineLength,(i+1)*lineLength).join(''));
-      lines.forEach((text, i) => ctx.fillText(text, 0, 40 + i * 55, canvas.width));
+      const rows = Math.max(1, Math.min(3, Math.ceil(ctx.measureText(reference).width / (canvas.width-8))));
+      ctx.font = 'bold ' + [0,52,46,38][rows] + 'px ' + fonts;
+      const lineLength = Math.ceil(characters.length / rows);
+      for (let i=0; i<rows; i++) {
+        const line = characters.slice(i*lineLength,(i+1)*lineLength).join('');
+        ctx.fillText(line, canvas.width-4, canvas.height*(i+.5)/rows, canvas.width-8);
+      }
       const image = await pdf.embedPng(canvas.toDataURL('image/png'));
-      page.drawImage(image, {x:115,y:209,width:153,height:43});
+      page.drawImage(image, {x:86,y:137,width:184,height:34});
     }
-    // No machine-readable graphic or real shipping address in the guide.
-    page.drawRectangle({x:20, y:98, width:248, height:100, color:pale});
-    write('DEMO', 67, 132, 51);
-    write('NON-SCANNABLE SAMPLE', 86, 112, 9, gray, regular);
-    page.drawRectangle({x:20, y:70, width:248, height:2, color:gold});
-    write('DO NOT SHIP', 20, 45, 12);
-    write('For the FLEX CENTER walkthrough only.', 20, 27, 10, gray, regular);
+    // Replace the live barcode with a non-scannable warning in the walkthrough.
+    page.drawRectangle({x:19, y:55, width:250, height:74, borderColor:ink, borderWidth:2});
+    text('DEMO', width/2, 88, 40, 'center');
+    text('NON-SCANNABLE SAMPLE   /   DO NOT SHIP', width/2, 68, 10, 'center', 0, regular);
+    text(order.label, width/2, 23, fit(order.label,18,width-2*margin), 'center');
     return download(await pdf.save(), 'application/pdf', 'FLEX-DEMO-inbound-label.pdf');
   }
 
   // Column order matches the operational DraftManifest and OrderItems exports.
   const summaryHeaders = [
-    'HubnetLabel','OrderNo','LastMile','Recipient','Country','City','State','ZIP','Item','Qty',
+    'InboundLabel','OrderNo','LastMile','Recipient','Country','City','State','ZIP','Item','Qty',
     'DeclaredUSD','WeightG','Bag','MAWB','Status','ActualWeightKG','LengthCM','WidthCM',
     'HeightCM','VolumeWeightKG','ChargeableWeightKG','DeclaredAmount','CurrencyCode'
   ];
@@ -117,7 +131,7 @@
       cell.alignment = {vertical:'middle', indent:1};
       const header = headers[index-1];
       const column = sheet.getColumn(index);
-      column.width = ['Item','InboundLabel','HubnetLabel','Recipient'].includes(header) ? 28 : Math.max(16, header.length+7);
+      column.width = ['Item','InboundLabel','Recipient'].includes(header) ? 28 : Math.max(16, header.length+7);
       if (header.endsWith('KG')) column.numFmt = '0.000';
     });
     return sheet;

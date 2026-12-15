@@ -31,7 +31,7 @@ window.createExpressGuide = ({t,esc,mock,pairs,btn,option,field,select,redraw,sa
   ];
   const steps = list.map(([key,ko,en,path,ep,desc,ed])=>({key,title:[ko,en],path:[path,ep],text:[desc,ed],staff:['receive','bag','pickup'].includes(key)}));
   const presets=()=>[1,2].map((n,i)=>({number:'DEMO-100'+n,country:'US',currency:'USD',items:[{name:'Cotton cap',quantity:1,price:18,origin:'KR'},...(i?[{name:'Canvas pouch',quantity:2,price:6,origin:'KR'}]:[])]}));
-  const createOrder=(row,i)=>({...row,label:'HN019AF91BC43D'+String(i+1).padStart(4,'0'),recipient:'Alex Demo',city:'Los Angeles',region:'CA',postal:'90001',bag:'DMUS01',tracking:'',weight:1.4,length:30,width:20,height:12});
+  const createOrder=(row,i)=>({...row,label:'FLEX019AF91BC43D'+String(i+1).padStart(4,'0'),recipient:'Alex Demo',city:'Los Angeles',region:'CA',postal:'90001',bag:'DMUS01',tracking:'',weight:1.4,length:30,width:20,height:12});
   const state=()=>{
     const orders=presets().map(createOrder);
     return {orders:[orders[1]],draft:structuredClone(orders[1]),index:0,excel:false,flight:{mawb:'123-12345675',date:'2027-01-12'},monthly:1200,partner:0,work:0,quote:0,last:true,mismatch:false,closed:false,received:0,picked:false,settled:false,attached:[],batch:false};

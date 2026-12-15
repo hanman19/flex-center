@@ -2,6 +2,9 @@
   'use strict';
   const $=id=>document.getElementById(id);
   const q=new URLSearchParams(location.search);
+  // The approved workspace already has its own navigation and service picker.
+  const embedded=q.get('embed')==='workspace' && window.parent!==window;
+  if(embedded)document.documentElement.dataset.guideLayout='workspace';
   const languageNames=window.flexGuideLanguages.names;
   const normalize=value=>{
     const tag=String(value||'').toLowerCase();
@@ -109,14 +112,13 @@
     $('prev').disabled=s.index===0;
     $('next').textContent=step.key==='finish'?t('처음으로 ↑','Start ↑'):t('다음 단계  →','Next step  →');
     let body=step.key==='signup'?signUp():step.key==='verify'?verification():step.key==='finish'?recap():step.choices?decision(step):express.render(step.key);
-    if(step.key==='signup'&&personal(code))body=`<p class="notice">${t('서비스 오픈 전 가상 체험입니다. 이용 가능 상태와 창고 주소를 확인한 뒤 실제 상품을 보내세요.','Preview only. Wait for service activation and a confirmed warehouse address before shipping.')}</p>`+body;
     if(step.key==='signup'&&code==='recommerce')body=`<p class="notice">${t('고객은 담당자와 기준을 협의하고 결과 보고서를 받습니다. 창고 작업은 FLEX가 진행합니다.','Agree on criteria with your contact and review the report. FLEX handles all warehouse actions.')}</p>`+body;
     $('simulation').innerHTML=body;
     if(step.choices){
       const chosen=showAnswer?step.answer:s.choices[step.key];
       if(chosen!=null)say(pick(chosen===step.answer?step.feedback:step.hint),chosen===step.answer);
     }
-    try{history.replaceState(null,'','?service='+code+'&lang='+locale+'&step='+(s.index+1))}catch{}
+    try{history.replaceState(null,'','?service='+code+'&lang='+locale+'&step='+(s.index+1)+(embedded?'&embed=workspace':''))}catch{}
     if(move){
       const target=matchMedia('(max-width:800px)').matches?document.querySelector('.desk'):$('tour');
       target.scrollIntoView({block:'start'});
@@ -199,7 +201,7 @@
     const normalize=s=>String(s).toLowerCase().replace(/[\s-]/g,'');
     const keyword=normalize($('query').value);
     const result=[];
-    for(const k of [code,...keys.filter(x=>x!==code)]){
+    for(const k of (embedded?[code]:[code,...keys.filter(x=>x!==code)])){
       guides[k].forEach((step,i)=>{
         if(step.key==='finish')return;
         const searchText=JSON.stringify(step,(_,v)=>typeof v==='string'?v+' '+t(v,v):v);
@@ -210,6 +212,7 @@
     $('matches').innerHTML=result.join('')||`<p>${t('검색 결과가 없습니다. 다른 단어를 입력해 보세요.','No results. Try another keyword.')}</p>`;
   }
   $('services').onclick=e=>{
+    if(embedded)return;
     const target=e.target.closest('[data-service]');if(!target)return;
     pause();showAnswer=false;code=target.dataset.service;drawPage();
     $('services').querySelector('[aria-pressed=true]').focus({preventScroll:true});

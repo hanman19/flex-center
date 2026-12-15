@@ -6,6 +6,11 @@
 :where(.practice,dialog) button:not(:disabled):hover,.fc-guide-page .text-button:hover{color:#79560f}
 :where(.practice,dialog) :is(input,select,button,a):focus-visible,#services button:focus-visible{outline:2px solid #79560f;outline-offset:3px}
 .fc-guide-page .support-trail{gap:10px}
+html[data-guide-layout="workspace"] :is(.fc-site-header,.support-trail,#services,.footer){display:none!important}
+html[data-guide-layout="workspace"] .fc-guide-page .support-hero{padding-block:clamp(16px,2vw,32px)!important}
+html[data-guide-layout="workspace"] .fc-guide-page .support-hero-grid{margin-block:0;padding-block:0}
+html[data-guide-layout="workspace"] .fc-guide-page .practice{padding-block:clamp(16px,2vw,32px)!important}
+html[data-guide-layout="workspace"] .fc-guide-page :is(.desk,.walkthrough){scroll-margin-top:12px}
 .fc-guide-page .support-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.08fr);gap:clamp(18px,2.4vw,54px);align-items:center}
 .guide-heading{container-type:inline-size}
 .guide-heading #guide-title{font-size:min(clamp(2.2rem,4.5vw,5rem),15.5cqi);overflow-wrap:anywhere}
