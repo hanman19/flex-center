@@ -31,6 +31,38 @@
     }
     return area;
   }
+  const sampleUrl='https://app.flexcentersync.com/auth/partnership-test';
+  function sampleDetail(sample){
+    const area=element('div',undefined,'bi-detail');
+    const pst=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(sample.example_at))+' PST';
+    area.append(element('h3',sample.subject),element('p','내부 예시 · FLEX MY SHIP · '+sample.ref),
+      element('p','예시 접수: '+pst+'\n실제 기록: '+day(sample.recorded_at)),
+      element('p','회사명: '+sample.company+'\n회신 이메일: '+sample.reply_email),element('p',sample.body,'bi-detail'));
+    const remove=element('button','예시 문의 삭제');remove.type='button';
+    const note=element('p','','bi-notice');note.setAttribute('role','status');
+    remove.addEventListener('click',async()=>{
+      if(!confirm('이 예시 문의를 관리자 목록에서 삭제하시겠습니까? 실제 문의는 변경되지 않습니다.'))return;
+      remove.disabled=true;
+      try{
+        const r=await fetch(sampleUrl,{method:'DELETE',credentials:'include',cache:'no-store'});
+        if(r.status!==204)throw Error('삭제하지 못했습니다. 관리자 로그인 상태를 확인해 주세요.');
+        await reload();
+      }catch(e){note.textContent=e.message;remove.disabled=false}
+    });
+    area.append(remove,note);return area;
+  }
+  async function appendSample(stamp,body){
+    try{
+      const r=await fetch(sampleUrl,{credentials:'include',cache:'no-store'});
+      if(r.status!==200)return;
+      const sample=await r.json();
+      if(stamp!==gen||category!=='service'||admin.hidden||!sample.subject)return;
+      const tr=element('tr'),td=element('td'),btn=element('button',sample.subject);
+      btn.type='button';btn.addEventListener('click',()=>{$('bi-admin-detail').replaceChildren(sampleDetail(sample))});td.append(btn);
+      tr.append(element('td',sample.ref),td,element('td','FLEX MY SHIP'),element('td','내부 예시'),element('td',day(sample.example_at)));body.append(tr);
+      $('bi-count').textContent+=' · 내부 예시 1건';
+    }catch{}
+  }
   async function reload(){
     const stamp=++gen;admin.hidden=true;$('bi-rows').replaceChildren();$('bi-admin-detail').replaceChildren();
     try{
@@ -45,6 +77,7 @@
       }
       if(!result.rows.length){const tr=element('tr'),td=element('td','등록된 문의가 없습니다.');td.colSpan=5;tr.append(td);body.append(tr)}
       $('bi-prev').disabled=offset===0;$('bi-next').disabled=!result.more;
+      if(category==='service'&&offset===0)await appendSample(stamp,body);
     }catch{if(stamp===gen)clearAdmin()}
   }
   function select(value,updateHash=false){
