@@ -35,7 +35,7 @@
   function sampleDetail(sample){
     const area=element('div',undefined,'bi-detail');
     const pst=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(sample.example_at))+' PST';
-    area.append(element('h3',sample.subject),element('p','내부 예시 · FLEX MY SHIP · '+sample.ref),
+    area.append(element('h3',sample.subject),element('p','QA · FLEX MY SHIP · '+sample.ref),
       element('p','예시 접수: '+pst+'\n실제 기록: '+day(sample.recorded_at)),
       element('p','회사명: '+sample.company+'\n회신 이메일: '+sample.reply_email),element('p',sample.body,'bi-detail'));
     const remove=element('button','예시 문의 삭제');remove.type='button';
@@ -51,7 +51,7 @@
     });
     area.append(remove,note);return area;
   }
-  async function appendSample(stamp,body){
+  async function appendSample(stamp,body,actualCount){
     try{
       const r=await fetch(sampleUrl,{credentials:'include',cache:'no-store'});
       if(r.status!==200)return;
@@ -59,8 +59,8 @@
       if(stamp!==gen||category!=='service'||admin.hidden||!sample.subject)return;
       const tr=element('tr'),td=element('td'),btn=element('button',sample.subject);
       btn.type='button';btn.addEventListener('click',()=>{$('bi-admin-detail').replaceChildren(sampleDetail(sample))});td.append(btn);
-      tr.append(element('td',sample.ref),td,element('td','FLEX MY SHIP'),element('td','내부 예시'),element('td',day(sample.example_at)));body.append(tr);
-      $('bi-count').textContent+=' · 내부 예시 1건';
+      tr.append(element('td',sample.ref),td,element('td','FLEX MY SHIP'),element('td','QA'),element('td',day(sample.example_at)));body.append(tr);
+      $('bi-count').textContent=categories[category]+': '+(actualCount+1)+'건 (QA 포함)';
     }catch{}
   }
   async function reload(){
@@ -77,7 +77,7 @@
       }
       if(!result.rows.length){const tr=element('tr'),td=element('td','등록된 문의가 없습니다.');td.colSpan=5;tr.append(td);body.append(tr)}
       $('bi-prev').disabled=offset===0;$('bi-next').disabled=!result.more;
-      if(category==='service'&&offset===0)await appendSample(stamp,body);
+      if(category==='service'&&offset===0)await appendSample(stamp,body,result.counts.filter(x=>x.category===category).reduce((a,x)=>a+x.n,0));
     }catch{if(stamp===gen)clearAdmin()}
   }
   function select(value,updateHash=false){
@@ -103,4 +103,5 @@
   window.addEventListener('pagehide',()=>{clearAdmin();clearOwn();create.elements.password.value=''});document.addEventListener('visibilitychange',()=>{if(document.hidden){clearAdmin();clearOwn();create.elements.password.value=''}else reload()});
   enabled=true;select(category);create.querySelector('button[type=submit]').disabled=false;lookup.querySelector('button[type=submit]').disabled=false;
 })();
+
 
