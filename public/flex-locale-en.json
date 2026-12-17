@@ -638,7 +638,7 @@
   "FLEX와 함께하세요.": "Connect with FLEX.",
   "서비스 도입, 제휴·투자 및 기타 문의를 남겨 주세요.": "Contact us about services, partnerships and investment, or other questions.",
   "문의 유형": "Inquiry type",
-  "서비스 도입 문의": "Service inquiries",
+  "서비스 문의": "Service inquiries",
   "제휴·투자 문의": "Partnership & investment",
   "기타 문의": "Other inquiries",
   "문의 작성": "Submit an inquiry",
@@ -663,5 +663,6 @@
   "서비스": "Service",
   "상태": "Status",
   "접수일": "Received",
-  "다음": "Next"
+  "다음": "Next",
+  "서비스 이용, 제휴·투자 및 기타 문의를 남겨 주세요.": "Contact us about services, partnerships and investment, or other questions."
 }

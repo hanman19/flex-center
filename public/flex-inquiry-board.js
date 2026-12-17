@@ -3,7 +3,7 @@
   const root=document.getElementById('business-board');if(!root)return;
   const $=id=>document.getElementById(id);
   const create=$('bi-create'),lookup=$('bi-lookup'),admin=$('bi-admin');
-  const categories={service:'서비스 도입 문의',partnership:'제휴·투자 문의',other:'기타 문의'};
+  const categories={service:'서비스 문의',partnership:'제휴·투자 문의',other:'기타 문의'};
   const states={pending:'접수 대기',reviewing:'검토 중',answered:'답변 완료'};
   const categoryUrl={'#service-inquiry':'service','#partnership':'partnership','#investment':'partnership','#other':'other'};
   const serviceLabel=$('bi-service-label'),serviceField=create.elements.service;
@@ -103,3 +103,4 @@
   window.addEventListener('pagehide',()=>{clearAdmin();clearOwn();create.elements.password.value=''});document.addEventListener('visibilitychange',()=>{if(document.hidden){clearAdmin();clearOwn();create.elements.password.value=''}else reload()});
   enabled=true;select(category);create.querySelector('button[type=submit]').disabled=false;lookup.querySelector('button[type=submit]').disabled=false;
 })();
+
