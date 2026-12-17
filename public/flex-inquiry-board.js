@@ -36,20 +36,32 @@
     const area=element('div',undefined,'bi-detail');
     const pst=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(sample.example_at))+' PST';
     area.append(element('h3',sample.subject),element('p','QA · FLEX MY SHIP · '+sample.ref),
-      element('p','예시 접수: '+pst+'\n실제 기록: '+day(sample.recorded_at)),
+      element('p','QA 시각: '+pst),
       element('p','회사명: '+sample.company+'\n회신 이메일: '+sample.reply_email),element('p',sample.body,'bi-detail'));
-    const remove=element('button','예시 문의 삭제');remove.type='button';
+    if(sample.qa_reply){
+      area.append(element('h3','회신'),element('p',sample.qa_reply,'bi-detail'));
+      if(sample.qa_replied_at)area.append(element('p',day(sample.qa_replied_at),'bi-help'));
+    }
+    const replyButton=element('button','회신','bi-primary');replyButton.type='button';
+    const editor=element('form');editor.method='post';editor.hidden=true;
+    const label=element('label','회신 내용'),ta=element('textarea');
+    ta.required=true;ta.maxLength=12000;ta.value=sample.qa_reply||'';label.append(ta);
+    const save=element('button','저장','bi-primary');save.type='submit';
     const note=element('p','','bi-notice');note.setAttribute('role','status');
-    remove.addEventListener('click',async()=>{
-      if(!confirm('이 예시 문의를 관리자 목록에서 삭제하시겠습니까? 실제 문의는 변경되지 않습니다.'))return;
-      remove.disabled=true;
+    editor.append(label,element('p','QA 회신 기록으로 저장됩니다. 이메일은 발송되지 않습니다.','bi-help'),save,note);
+    replyButton.addEventListener('click',()=>{editor.hidden=!editor.hidden;if(!editor.hidden)ta.focus();});
+    editor.addEventListener('submit',async ev=>{
+      ev.preventDefault();save.disabled=true;const turn=gen;
       try{
-        const r=await fetch(sampleUrl,{method:'DELETE',credentials:'include',cache:'no-store'});
-        if(r.status!==204)throw Error('삭제하지 못했습니다. 관리자 로그인 상태를 확인해 주세요.');
-        await reload();
-      }catch(e){note.textContent=e.message;remove.disabled=false}
+        const r=await fetch(sampleUrl,{method:'POST',credentials:'include',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({reply:ta.value})});
+        if(r.status!==204)throw Error('회신을 저장하지 못했습니다. 관리자 로그인 상태를 확인해 주세요.');
+        const refreshed=await fetch(sampleUrl,{credentials:'include',cache:'no-store'});
+        if(refreshed.status!==200)throw Error('회신을 다시 조회하지 못했습니다.');
+        const next=await refreshed.json();
+        if(turn===gen&&!admin.hidden&&area.isConnected){$('bi-admin-detail').replaceChildren(sampleDetail(next));}
+      }catch(e){note.textContent=e.message;}finally{save.disabled=false}
     });
-    area.append(remove,note);return area;
+    area.append(replyButton,editor);return area;
   }
   async function appendSample(stamp,body,actualCount){
     try{
@@ -103,5 +115,6 @@
   window.addEventListener('pagehide',()=>{clearAdmin();clearOwn();create.elements.password.value=''});document.addEventListener('visibilitychange',()=>{if(document.hidden){clearAdmin();clearOwn();create.elements.password.value=''}else reload()});
   enabled=true;select(category);create.querySelector('button[type=submit]').disabled=false;lookup.querySelector('button[type=submit]').disabled=false;
 })();
+
 
 
