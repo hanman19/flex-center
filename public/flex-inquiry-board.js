@@ -17,7 +17,7 @@
     const res=await fetch('https://app.flexcentersync.com/auth/business-inquiries',{method:'POST',credentials:'include',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...data})});
     const json=await res.json().catch(()=>({}));if(!res.ok)throw Error(json.error||'문의 서버에 연결할 수 없습니다.');return json;
   }
-  function detail(row,forAdmin){
+  function detail(row,forAdmin,canReply=false){
     const area=element('div',undefined,'bi-detail');
     area.append(element('h3',row.subject),element('p',row.ref+' · '+categories[row.category]+' · '+states[row.status]),element('p','접수일: '+day(row.created_at)+(row.service?'\n서비스: '+row.service:'')),element('p','회사명: '+(row.company||'-')+'\n작성자: '+row.contact+'\n회신 이메일: '+row.email),element('p',row.body,'bi-detail'));
     area.append(element('h3','관리자 답변'),element('p',row.reply||'아직 답변이 등록되지 않았습니다.'));
@@ -26,8 +26,8 @@
       const f=element('form');f.method='post';const l=element('label','처리 상태');const sel=element('select');
       Object.entries(states).forEach(([value,label])=>{let o=element('option',label);o.value=value;sel.append(o)});sel.value=row.status;l.append(sel);
       const r=element('label','답변 내용');const ta=element('textarea');ta.maxLength=12000;ta.value=row.reply;r.append(ta);
-      const btn=element('button','저장','bi-primary');btn.type='submit';const note=element('p','','bi-notice');note.setAttribute('role','status');
-      f.append(l,r,btn,note);f.addEventListener('submit',async ev=>{ev.preventDefault();btn.disabled=true;const stamp=gen;try{const result=await call('reply',{ref:row.ref,status:sel.value,reply:ta.value});if(stamp!==gen)return;await reload();if(!admin.hidden){$('bi-admin-detail').replaceChildren(detail(result.row,true));}}catch(e){note.textContent=e.message}finally{btn.disabled=false}});area.append(f);
+      const btn=element('button',canReply?'저장':'상태 저장','bi-primary');btn.type='submit';const note=element('p','','bi-notice');note.setAttribute('role','status');
+      f.append(l);if(canReply)f.append(r);f.append(btn,note);f.addEventListener('submit',async ev=>{ev.preventDefault();btn.disabled=true;const stamp=gen;try{const result=await call(canReply?'reply':'status',{ref:row.ref,status:sel.value,...(canReply?{reply:ta.value}:{})});if(stamp!==gen)return;await reload();if(!admin.hidden){$('bi-admin-detail').replaceChildren(detail(result.row,true,result.canReply===true));}}catch(e){note.textContent=e.message}finally{btn.disabled=false}});area.append(f);
     }
     return area;
   }
@@ -42,6 +42,7 @@
       area.append(element('h3','회신'),element('p',sample.qa_reply,'bi-detail'));
       if(sample.qa_replied_at)area.append(element('p',day(sample.qa_replied_at),'bi-help'));
     }
+    if(sample.can_reply!==true)return area;
     const replyButton=element('button','회신','bi-primary');replyButton.type='button';
     const editor=element('form');editor.method='post';editor.hidden=true;
     const label=element('label','회신 내용'),ta=element('textarea');
@@ -84,7 +85,7 @@
       $('bi-count').textContent=categories[category]+': '+result.counts.filter(x=>x.category===category).reduce((a,x)=>a+x.n,0)+'건';
       for(const row of result.rows){
         const tr=element('tr'),td=element('td'),b=element('button',row.subject);b.type='button';td.append(b);
-        b.addEventListener('click',async()=>{const turn=gen;try{const current=await call('read',{ref:row.ref});if(turn===gen&&current.admin){$('bi-admin-detail').replaceChildren(detail(current.row,true));}}catch(e){if(turn===gen)$('bi-admin-detail').textContent=e.message;}});
+        b.addEventListener('click',async()=>{const turn=gen;try{const current=await call('read',{ref:row.ref});if(turn===gen&&current.admin){$('bi-admin-detail').replaceChildren(detail(current.row,true,current.canReply===true));}}catch(e){if(turn===gen)$('bi-admin-detail').textContent=e.message;}});
         tr.append(element('td',row.ref),td,element('td',row.service||'-'),element('td',states[row.status]),element('td',day(row.created_at)));body.append(tr);
       }
       if(!result.rows.length){const tr=element('tr'),td=element('td','등록된 문의가 없습니다.');td.colSpan=5;tr.append(td);body.append(tr)}
@@ -115,6 +116,7 @@
   window.addEventListener('pagehide',()=>{clearAdmin();clearOwn();create.elements.password.value=''});document.addEventListener('visibilitychange',()=>{if(document.hidden){clearAdmin();clearOwn();create.elements.password.value=''}else reload()});
   enabled=true;select(category);create.querySelector('button[type=submit]').disabled=false;lookup.querySelector('button[type=submit]').disabled=false;
 })();
+
 
 
 
