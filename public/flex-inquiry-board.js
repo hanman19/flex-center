@@ -36,7 +36,7 @@
     const area=element('div',undefined,'bi-detail');
     const pst=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(sample.example_at))+' PST';
     area.append(element('h3',sample.subject),element('p','QA · FLEX MY SHIP · '+sample.ref),
-      element('p','QA 시각: '+pst),
+      element('p','접수일: '+pst),
       element('p','회사명: '+sample.company+'\n회신 이메일: '+sample.reply_email),element('p',sample.body,'bi-detail'));
     if(sample.qa_reply){
       area.append(element('h3','회신'),element('p',sample.qa_reply,'bi-detail'));
