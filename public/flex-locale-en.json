@@ -665,4 +665,4 @@
   "접수일": "Received",
   "다음": "Next",
   "서비스 이용, 제휴·투자 및 기타 문의를 남겨 주세요.": "Contact us about services, partnerships and investment, or other questions."
-}
+,"포워더 전용 화이트라벨 포털":"White-label portal for freight forwarders","포워더의 이름과 로고를 담은 전용 포털을 제공합니다. 하위 고객사는 주문을 단건 또는 엑셀로 등록하고, 자기 회사 주문의 최신 진행 상태를 조회할 수 있습니다.":"Give your customers an order portal under your own name and logo. They can submit orders individually or via Excel and check the latest status of their company’s shipments.","주문번호·송장번호 빠른 조회, 등록 기간·국가·상태별 상세 조회":"Find orders by order or tracking number, or filter by registration date, destination country and status.","발송 준비 완료 후 Commercial Invoice와 Packing List 생성":"Generate a commercial invoice and packing list once the order is ready for dispatch.","포워더는 기존 FLEX 운영공간에서 하위 고객사의 주문·정정 요청·문의 확인":"Review your customers’ orders, amendment requests and inquiries from your existing FLEX workspace.","시범 도입을 준비 중입니다. 적용 범위는 상담 시 협의합니다.":"Pilot rollout is in preparation. Contact us to discuss the scope."}
