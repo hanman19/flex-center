@@ -70,6 +70,9 @@ html .fc-site-header .fc-header-menu.nav .fc-mega {
   overflow: auto;
   width: min(270px,calc(100vw - 30px));
 }
+@media (min-width:1181px) {
+  html .fc-site-header .fc-header-menu.nav { column-gap: clamp(44px, 4vw, 60px); }
+}
 @media (min-width:901px) {
   .fc-site-header .fc-header-menu.nav .fc-support-menu .dropdown {
     position: absolute;
@@ -78,7 +81,7 @@ html .fc-site-header .fc-header-menu.nav .fc-mega {
   }
 }
 @media (min-width:901px) and (max-width:1180px) {
-  .fc-site-header .fc-header-menu.nav { column-gap: 22px; }
+  html .fc-site-header .fc-header-menu.nav { column-gap: 36px; }
   .fc-site-header .fc-header-inner { gap: 12px; }
   .fc-site-header .fc-home-tools { gap: 10px; }
   .fc-site-header .fc-header-inner:has(.flex-signout:not([hidden])) {
@@ -95,7 +98,7 @@ html .fc-site-header .fc-header-menu.nav .fc-mega {
   }
 }
 @media (max-width:900px) {
-  .fc-site-header .fc-header-menu.nav { gap: 0 24px; }
+  .fc-site-header .fc-header-menu.nav { gap: 0 32px; }
   .fc-site-header .fc-header-inner { grid-template-columns: max-content minmax(0,1fr); }
   .fc-home-tools { gap: 8px; }
   .fc-site-header .fc-header-account { max-width: 100%; min-width: 0; }

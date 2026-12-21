@@ -65,7 +65,7 @@ html[data-guide-layout="workspace"] .fc-guide-page :is(.desk,.walkthrough){scrol
 .watch{flex-shrink:0;font-size:13px;padding:6px 12px;min-height:36px}
 .watch[aria-pressed=true]{background:#ffedb7;border-color:#ffcf6a}
 #lesson{font-size:clamp(25px,2.1vw,35px);margin:20px 0 10px;outline:none}
-#description{font-size:16px;color:#555961;max-width:52em;line-height:1.7}
+#description{font-size:16px;color:#555961;line-height:1.7}
 #simulation{margin:23px 0 0}
 .mock{border:1px solid #ddd;border-radius:5px;overflow:hidden;background:#fff}
 .mock-bar{display:flex;align-items:center;gap:9px;justify-content:space-between;background:#f4f5f6;padding:12px 21px;font-size:14px;font-weight:730;border-bottom:1px solid #e3e4e7}
@@ -106,7 +106,7 @@ input:read-only{background:#f6f7f9}
 #manual summary::-webkit-details-marker{display:none}
 #manual summary::after{content:'+';font-size:1.2rem}
 #manual details[open] summary::after{content:'−'}
-#manual details p{max-width:74ch;color:#555}
+#manual details p{color:#555}
 #top{margin-top:24px}
 dialog{border:0;border-radius:16px;padding:24px;width:min(600px,94%);max-width:94%;max-height:88dvh;color:var(--ink);box-shadow:0 35px 100px #0003}
 dialog::backdrop{background:#0d1016aa;backdrop-filter:blur(4px)}
