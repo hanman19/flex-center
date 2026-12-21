@@ -69,24 +69,36 @@
   .fc-hero-motion > button > span { transition: none; }
 }
 
-/* Service workflows occupy their own column so the art has space on phones. */
-@media (min-width: 761px) {
-  .es-hero .es-hero-grid:has(> .fc-workflow-visual) {
-    grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr);
-  }
-  .es-hero .es-hero-grid:has(> .fc-workflow-visual) > :first-child {
-    align-self: start;
-    padding-top: clamp(26px, 4vw, 64px);
-  }
-  .fc-workflow-visual > .es-diagram { width: 100%; max-width: none; }
-}
-.fc-workflow-visual { min-width: 0; width: 100%; }
-.fc-workflow-visual > .fc-hero-motion {
+/* Keep the artwork next to the service copy, with a short flow table on the right. */
+.fc-workflow-copy { min-width: 0; }
+.fc-workflow-copy > .fc-hero-motion {
   position: relative;
-  width: 100%;
-  margin-bottom: 8px;
+  width: min(100%, 375px);
+  margin: 4px auto 0;
 }
-.fc-workflow-visual .es-diagram-row { padding-block: 11px; }
+.es-hero-grid:has(> .fc-workflow-copy) > .es-diagram .es-diagram-row { padding-block: 11px; }
+@media (min-width: 761px) {
+  .es-hero .es-hero-grid:has(> .fc-workflow-copy) {
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 28%);
+    column-gap: clamp(28px, 4vw, 64px);
+    padding-block: clamp(36px, 4.6vw, 68px) 40px;
+  }
+  .fc-workflow-copy > .fc-hero-motion { margin-inline: auto 0; }
+}
+@media (min-width: 1120px) {
+  .fc-workflow-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(175px, .85fr);
+    column-gap: clamp(12px, 1.7vw, 30px);
+  }
+  .fc-workflow-copy > :is(.es-eyebrow, h1) { grid-column: 1 / -1; }
+  .fc-workflow-copy > :is(.es-korean, .es-intro, .actions) { grid-column: 1; }
+  .fc-workflow-copy > .fc-hero-motion {
+    grid-area: 3 / 2 / 6 / 3;
+    align-self: center;
+    margin: 18px 0 0;
+  }
+}
 @media (hover: none) {
-  .fc-workflow-visual .fc-hero-motion > button > span { opacity: 1; }
+  .fc-workflow-copy .fc-hero-motion > button > span { opacity: 1; }
 }
