@@ -74,6 +74,11 @@
   .es-hero .es-hero-grid:has(> .fc-workflow-visual) {
     grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr);
   }
+  .es-hero .es-hero-grid:has(> .fc-workflow-visual) > :first-child {
+    align-self: start;
+    padding-top: clamp(26px, 4vw, 64px);
+  }
+  .fc-workflow-visual > .es-diagram { width: 100%; max-width: none; }
 }
 .fc-workflow-visual { min-width: 0; width: 100%; }
 .fc-workflow-visual > .fc-hero-motion {
