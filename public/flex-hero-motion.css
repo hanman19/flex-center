@@ -68,3 +68,20 @@
 @media (prefers-reduced-motion: reduce) {
   .fc-hero-motion > button > span { transition: none; }
 }
+
+/* Service workflows occupy their own column so the art has space on phones. */
+@media (min-width: 761px) {
+  .es-hero .es-hero-grid:has(> .fc-workflow-visual) {
+    grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr);
+  }
+}
+.fc-workflow-visual { min-width: 0; width: 100%; }
+.fc-workflow-visual > .fc-hero-motion {
+  position: relative;
+  width: 100%;
+  margin-bottom: 8px;
+}
+.fc-workflow-visual .es-diagram-row { padding-block: 11px; }
+@media (hover: none) {
+  .fc-workflow-visual .fc-hero-motion > button > span { opacity: 1; }
+}

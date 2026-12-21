@@ -80,7 +80,8 @@
     const stage = document.querySelector(selector);
     if (!stage) return;
     const parent = stage.parentElement;
-    const diagram = parent.querySelector('.es-diagram');
+    const inline = stage.hasAttribute('data-flex-workflow');
+    const diagram = inline ? null : parent.querySelector('.es-diagram');
     const copy = diagram ? parent.firstElementChild : parent;
     const poster = stage.querySelector('img');
     const canvas = stage.querySelector('canvas');
@@ -109,8 +110,8 @@
       const labels = controls[document.documentElement.lang] || controls.en;
       button.setAttribute('aria-label', labels[paused ? 1 : 0]);
       button.dataset.paused = String(paused);
-      if (stage.hidden || reduce.matches || !supported) {
-        poster.hidden = false;
+      if (stage.hidden || !supported || (reduce.matches && !inline)) {
+        if (poster) poster.hidden = false;
         canvas.hidden = button.hidden = true;
         return;
       }
@@ -124,14 +125,20 @@
         canvas.height = height;
       }
       paint();
-      poster.hidden = true;
-      canvas.hidden = button.hidden = false;
-      if (!paused) {
+      if (poster) poster.hidden = true;
+      canvas.hidden = false;
+      button.hidden = reduce.matches;
+      if (!paused && !reduce.matches) {
         previous = performance.now();
         frame = requestAnimationFrame(tick);
       }
     }
     function layout() {
+      if (inline) {
+        stage.hidden = !supported;
+        sync();
+        return;
+      }
       const space = availableSpace(parent, copy, diagram);
       stage.hidden = !space;
       if (space) {
