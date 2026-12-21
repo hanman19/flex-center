@@ -177,6 +177,110 @@
     const type=code==='e-shipping'?'origin-flow':'workflow';
     return {src:'FLEX-'+code.toUpperCase()+'-'+type+'-'+language+'.mp4',lang:language==='en'?t('영어','English'):t('한국어','Korean')};
   }
+  const serviceNotes = {
+  "e-shipping": [
+    [
+      "운영대행형과 시스템 이용형",
+      "Managed operations and software access",
+      "운영대행형은 합의한 범위에서 FLEX가 한국 출발지 입고·계측·라벨·분류·포장과 운송사 인계를 맡습니다. 시스템 이용형은 자체 센터와 작업 인력을 보유한 물류사가 직접 운영하는 방식입니다. 별도 도입 상담과 계약을 거치며 권한·연동·이용료는 협의합니다.",
+      "With managed operations, FLEX performs agreed origin tasks in Korea, from receiving and measurement through labeling, sorting, packing and carrier handover. With software access, logistics providers run their own facilities with their own staff. A separate consultation and contract cover permissions, integrations and fees."
+    ],
+    [
+      "주문 등록부터 운송사 인계까지",
+      "From order entry to carrier handover",
+      "직접 등록은 품목 추가, 엑셀 일괄 등록은 같은 주문번호로 품목별 행을 사용하세요. 같은 주문의 수취인·배송지·통화는 동일하게 유지하고 수량·개당 신고금액·원산지는 품목별로 입력합니다. WMS에서 입고 대조, 계측, 라벨 확인, BAG·MAWB 연결, 포장과 운송사 인계를 확인하세요.",
+      "Use Add item for manual entry or one Excel row per item under the same order number. Keep the recipient, address and currency consistent. Enter quantity, declared unit value and origin per item. Check receiving, measurement, labels, BAG and MAWB linkage, packing and carrier handover in the WMS."
+    ],
+    [
+      "수출신고 데이터 지원",
+      "Export declaration data",
+      "수출신고와 항공 적하목록에 필요한 주문·품목·운송 데이터를 준비할 수 있습니다. 신고 제출 주체와 대행 범위는 도입 상담에서 확인하세요.",
+      "Prepare order, item and transport data for export declarations and air cargo manifests. Confirm the filing party and scope of assistance during onboarding."
+    ]
+  ],
+  "my-ship": [
+    [
+      "바로배송·모아배송·보관 후 결정",
+      "Direct, consolidated or stored shipping",
+      "서비스가 열리고 대시보드에 창고 주소와 사서함 번호가 모두 표시된 뒤 상품을 보내세요. 국내 운송장과 품목을 등록합니다. 바로배송은 한 택배, 모아배송은 여러 택배를 함께 보냅니다. 보관 후 결정은 입고 후 내 보관함에서 신청합니다.",
+      "Wait until service is available and both the warehouse address and mailbox number appear before sending goods. Register domestic tracking and item details. Direct shipping sends one parcel, consolidation combines parcels, and you can also decide after storage."
+    ],
+    [
+      "입고·검수·포장",
+      "Receiving, inspection and packing",
+      "바로배송은 입고와 작업 조건이 맞으면 단건 출고 요청을 준비합니다. 모아배송은 전량 입고·검수가 끝나면 접수됩니다. 원박스 합포장, 개봉 합포장, 단독 재포장과 기본 사진 등 요청한 작업은 주문관리에서 확인하세요.",
+      "Direct shipping prepares one shipment once receiving and work conditions are met. Consolidation is queued after all registered parcels arrive and pass inspection. Check the requested packaging and photos in Orders."
+    ],
+    [
+      "창고 작업료와 국제 운임",
+      "Warehouse fees and international freight",
+      "보관은 45일 무료이며 이후 박스당 하루 $0.90입니다. 원박스 합포장 $1.80, 개봉 합포장·단독 재포장 각 $2.70, 기본 사진 $1.35가 박스당 적용됩니다. 포장·계측 후 운송사와 최종 견적을 확인하세요. UPS 유류할증료 실비는 선결제 견적에 포함됩니다. 도착지에서 별도로 부과되는 관세·세금은 수취인 부담입니다.",
+      "Storage is free for 45 days, then $0.90 per box per day. Per box, original-box consolidation is $1.80, unboxed consolidation or individual repacking is $2.70, and basic photos are $1.35. Review carriers and the final quote after packing and measurement. UPS fuel surcharge at cost is included before payment. The recipient pays duties and taxes billed separately at destination."
+    ]
+  ],
+  "my-buy": [
+    [
+      "구매 요청·견적 승인·결제",
+      "Purchase request, quote and payment",
+      "한국 상품 링크, 옵션, 수량을 입력합니다. 상품대금·국내배송비·구매대행료 견적을 확인해 승인하세요. 실제 이용 시 FLEX가 결제를 확인한 뒤 구매합니다. 준비 중 안내와 가상 테스트 화면에서는 실제 결제나 발주가 진행되지 않습니다.",
+      "Enter the Korean product link, options and quantity. Review and approve the product cost, domestic delivery and service fee. For live orders, FLEX purchases after confirming payment. Preparation and simulation screens do not take payments or place purchases."
+    ],
+    [
+      "MY SHIP 연결과 결합 할인",
+      "MY SHIP linking and combined discount",
+      "구매 완료 후 국내 운송장이 연결되면 MY SHIP에서 입고와 배송을 확인할 수 있습니다. 표준 구매대행료는 $2.99 + 상품대금의 5.5%입니다. MY BUY 연계 박스가 포함된 배송 견적에는 $1.00 이상 할인 또는 조건에 따른 개봉 합포장비 할인(연계 박스 최대 3개)이 적용됩니다. 실제 할인과 국제 운임은 배송 견적에서 확인하세요.",
+      "After purchase, domestic tracking links the parcel to MY SHIP. The standard purchase fee is $2.99 plus 5.5% of the product value. A MY SHIP quote with linked MY BUY boxes includes at least $1.00 off or eligible unboxed consolidation savings for up to three linked boxes. Check the shipping quote for the actual discount and freight."
+    ]
+  ],
+  "sourcing": [
+    [
+      "기업 소싱부터 발주까지",
+      "From business sourcing to purchase order",
+      "상품 사양·목표 수량·납기·희망 조건을 전달합니다. 해외 공급처의 단가·최소 주문 수량·납기와 구매대행 범위를 확인한 뒤 발주를 진행합니다. 국내 기업 고객은 자사 명의로 수입에 필요한 서류와 업무 담당자를 사전에 확인하세요.",
+      "Share specifications, quantities, timeline and requirements. Agree on supplier pricing, minimum order quantities, lead time and purchasing support before ordering. Korean business customers should confirm documents and responsibilities for importing under their own name."
+    ]
+  ],
+  "prep": [
+    [
+      "플랫폼 입고 준비와 출고 확인",
+      "Platform inbound preparation and dispatch",
+      "입고 예정 상품·수량을 등록하고 아마존 등 플랫폼의 입고 계획과 상품 라벨을 전달하세요. 센터는 실입고·검수 수량을 대조하고 합의한 라벨·포장 기준으로 작업합니다. 출고 후 운송사 인계와 작업 내역을 확인하세요.",
+      "Register expected products and quantities and provide the platform inbound plan and item labels, such as Amazon FBA labels. The warehouse reconciles counts and follows agreed labeling and packing instructions. Review carrier handover and work records after dispatch."
+    ]
+  ],
+  "import": [
+    [
+      "제휴 수입과 국내 납품",
+      "Partner importing and domestic delivery",
+      "상품·수량·국내 납품지·희망 일정을 알려주세요. 제휴 수입업체와 수입자 명의, 필요한 인증·서류, 비용·결제·납품 조건을 견적과 계약에서 확인합니다. 분할 납품은 합의한 일정과 수량별로 대조하세요.",
+      "Share goods, quantities, delivery addresses and dates in Korea. Confirm the partner importer of record, certifications, documentation, charges, payment and delivery terms in the quote and contract. Reconcile split deliveries with the agreed dates and quantities."
+    ]
+  ],
+  "recommerce": [
+    [
+      "반품 검수와 후속 처리",
+      "Return inspection and follow-up",
+      "반품 예정 수량과 판정 기준을 전달합니다. 실입고 수량과 상품 상태를 확인한 뒤 재입고 가능·재포장 필요·보류로 분류합니다. 보류 사유와 고객 지시를 확인하고 재포장 작업 및 결과를 기록합니다.",
+      "Supply expected return quantities and inspection criteria. Reconcile receipt counts and condition, then classify items as restockable, needing repacking or on hold. Review hold reasons and customer instructions before recording repacking results."
+    ]
+  ]
+};
+  const serviceNoteHeading = {"ko":"서비스 이용 안내","en":"How the service works","ja":"ご利用案内","zh-CN":"服务使用说明","zh-TW":"服務使用說明","de":"So funktioniert der Service","fr":"Utiliser le service","es":"Cómo funciona el servicio","ru":"Как пользоваться услугой"};
+  function drawServiceNotes() {
+    let section = $('current-service-guide');
+    if (!section) {
+      section = document.createElement('section');
+      section.id = 'current-service-guide';
+      section.setAttribute('aria-labelledby','current-service-guide-heading');
+      section.style.cssText = 'margin-block:2rem;padding:clamp(16px,3vw,30px);border:1px solid var(--line);border-radius:12px;background:var(--white)';
+      document.querySelector('.practice').before(section);
+    }
+    const language = locale === 'ko' ? 'ko' : 'en';
+    const heading = '<h2 id="current-service-guide-heading" style="font-size:1.25rem;margin-bottom:12px">'+esc(serviceNoteHeading[locale] || serviceNoteHeading.en)+'</h2>';
+    section.innerHTML = heading + serviceNotes[code].map(([koTitle,enTitle,koText,enText],i) =>
+      '<details '+(i===0?'open ':'')+'lang="'+language+'" style="border-top:1px solid var(--line);padding:12px 0"><summary style="font-weight:700">'+esc(pick([koTitle,enTitle]))+'</summary><p style="margin-top:8px;line-height:1.7">'+esc(pick([koText,enText]))+'</p></details>'
+    ).join('');
+  }
   function drawPage(){
     document.documentElement.lang=locale;
     document.title=title(code)+' | '+t('이용가이드','User guide')+' | FLEX CENTER';
@@ -194,6 +298,7 @@
     $('name').textContent=title(code);
     $('short').textContent=t(services[code][1],services[code][2]);
     $('film').querySelector('span').textContent=t('서비스 영상 보기','Watch overview')+' · '+filmInfo().lang;
+    drawServiceNotes();
     manual();
     render(false);
   }
