@@ -790,14 +790,56 @@
     locale=next;
     drawPage();
   });
-  $('film').onclick=()=>{
-    pause();const info=filmInfo(),video=document.querySelector('video');
-    $('video-name').textContent=title(code)+' · '+info.lang;
-    $('video-note').textContent=t('서비스 흐름을 소개하는 영상입니다. 단계별 연습은 영상을 닫고 진행하세요.','This is an overview. Close the player to practise each step.');
-    $('viewer').showModal();video.src=info.src;
-    video.play().catch(()=>{$('video-note').textContent=t('재생 버튼을 누르거나 MP4 재생을 지원하는 브라우저에서 열어 주세요.','Open the video in a browser that supports MP4 playback.')});
+  const videoCopy={
+    ko:['서비스 영상을 불러오는 중입니다.','영상이 열리지 않았습니다. 새 탭에서 재생해 보세요.','영상의 재생 버튼을 눌러 주세요.','새 탭에서 영상 열기'],
+    en:['Loading the service video…','The video could not load. Try opening it in a new tab.','Press play to watch the video.','Open video in a new tab'],
+    ja:['サービス動画を読み込んでいます。','動画を読み込めませんでした。新しいタブで開いてください。','再生ボタンを押してください。','動画を新しいタブで開く'],
+    'zh-CN':['正在加载服务视频。','无法加载视频，请在新标签页中打开。','请点击播放按钮。','在新标签页中打开视频'],
+    'zh-TW':['正在載入服務影片。','無法載入影片，請在新分頁開啟。','請按播放按鈕。','在新分頁開啟影片'],
+    de:['Das Servicevideo wird geladen.','Das Video konnte nicht geladen werden. Öffnen Sie es in einem neuen Tab.','Drücken Sie auf Wiedergabe.','Video in neuem Tab öffnen'],
+    fr:['Chargement de la vidéo de présentation.','La vidéo n’a pas pu se charger. Ouvrez-la dans un nouvel onglet.','Appuyez sur Lecture pour lancer la vidéo.','Ouvrir la vidéo dans un nouvel onglet'],
+    es:['Cargando el vídeo del servicio.','No se pudo cargar el vídeo. Ábrelo en una pestaña nueva.','Pulsa reproducir para ver el vídeo.','Abrir el vídeo en una pestaña nueva'],
+    ru:['Загрузка видео о сервисе.','Не удалось загрузить видео. Откройте его в новой вкладке.','Нажмите кнопку воспроизведения.','Открыть видео в новой вкладке'],
   };
-  $('viewer').onclose=()=>{const v=document.querySelector('video');v.pause();v.removeAttribute('src');v.load()};
+  const viewer=$('viewer');
+  const video=viewer.querySelector('video');
+  let videoAttempt=0;
+  $('film').onclick=()=>{
+    pause();
+    const attempt=++videoAttempt;
+    const info=filmInfo();
+    const [loading,failed,manual,openInTab]=videoCopy[locale]||videoCopy.en;
+    const source=(offline?'':'/')+info.src;
+    const message=document.createElement('span');
+    message.setAttribute('role','status');
+    message.textContent=loading;
+    const link=document.createElement('a');
+    link.href=source;
+    link.target='_blank';
+    link.rel='noopener';
+    link.textContent=openInTab;
+    link.style.textDecoration='underline';
+    $('video-name').textContent=title(code)+' · '+info.lang;
+    $('video-note').replaceChildren(message,document.createElement('br'),link);
+    video.onplaying=()=>{
+      message.textContent=t('서비스 흐름을 소개하는 영상입니다. 단계별 연습은 영상을 닫고 진행하세요.','This is an overview. Close the player to practise each step.');
+    };
+    video.onerror=()=>{message.textContent=failed};
+    viewer.showModal();
+    video.src=source;
+    video.play().catch(error=>{
+      if(attempt!==videoAttempt||error.name==='AbortError')return;
+      message.textContent=error.name==='NotAllowedError'?manual:failed;
+    });
+  };
+  viewer.onclose=()=>{
+    videoAttempt++;
+    video.onplaying=null;
+    video.onerror=null;
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  };
   $('top').onclick=()=>window.scrollTo(0,0);
   $('search').onclick=()=>{pause();$('query').value='';find();$('finder').showModal();$('query').focus()};
   $('query').oninput=find;
