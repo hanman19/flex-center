@@ -20,6 +20,44 @@
   const t=(ko,english)=>locale==='ko'?ko:window.flexGuideLanguages.text[english]?.[locale]??english;
   const pick=p=>t(p[0],p[1]);
   const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+  const rentalUsageNotes = {
+  "ko": [
+    "시스템 대여 월 사용량",
+    "시스템 대여 월 사용량은 한국시간 기준 출고 완료 건수로 집계합니다. 고객 대시보드에서 사용 건수, 잔여 건수, 초과요금을 확인할 수 있습니다."
+  ],
+  "en": [
+    "Monthly WMS rental usage",
+    "Monthly WMS rental usage counts shipments marked as dispatched, using Korea Standard Time (KST). Check your used and remaining shipment allowance and any overage charges in the customer dashboard."
+  ],
+  "ja": [
+    "WMSレンタルの月間利用件数",
+    "WMSレンタルの月間利用件数は、韓国標準時（KST）で出荷が完了した荷物を集計します。利用済み件数、残り件数、超過料金はお客様のダッシュボードで確認できます。"
+  ],
+  "zh-CN": [
+    "WMS 租用月度用量",
+    "WMS 租用的月度用量按韩国标准时间（KST）统计已完成出库的货件数。您可在客户控制台查看已用件数、剩余件数和超额费用。"
+  ],
+  "zh-TW": [
+    "WMS 租用每月用量",
+    "WMS 租用的每月用量以韓國標準時間（KST）統計已完成出貨的貨件數。您可在客戶儀表板查看已使用件數、剩餘件數和超額費用。"
+  ],
+  "de": [
+    "Monatliche Nutzung der WMS-Miete",
+    "Für die monatliche Nutzung der WMS-Miete zählen Sendungen mit abgeschlossenem Versand. Maßgeblich ist die koreanische Standardzeit (KST). Im Kunden-Dashboard sehen Sie, wie viele Sendungen Sie genutzt haben, wie viele noch enthalten sind und welche Mehrkosten anfallen."
+  ],
+  "fr": [
+    "Utilisation mensuelle du WMS",
+    "L’utilisation mensuelle du WMS correspond au nombre d’envois dont l’expédition est terminée, selon l’heure normale de Corée (KST). Le tableau de bord client indique le nombre d’envois utilisés, le solde et les frais de dépassement."
+  ],
+  "es": [
+    "Uso mensual del WMS",
+    "El uso mensual del WMS se calcula según el número de envíos marcados como despachados, en horario estándar de Corea (KST). En el panel de cliente puedes consultar los envíos utilizados, los que quedan y los cargos por exceso."
+  ],
+  "ru": [
+    "Ежемесячное использование WMS",
+    "Ежемесячное использование WMS рассчитывается по числу отправлений, отгрузка которых завершена, по корейскому стандартному времени (KST). В личном кабинете видны использованный и оставшийся лимит, а также доплата за превышение."
+  ]
+};
   const services={
     'e-shipping':['E-SHIPPING','주문 한 건이 한국 센터에 입고되어 운송사에 인계되는 과정을 따라가세요.','Follow an order from registration to carrier handover in Korea.'],
     'my-ship':['MY SHIP','한국 쇼핑몰 두 곳에서 직접 산 상품을 한 상자로 받아보세요.','Combine purchases from two Korean stores into one shipment to Paris.'],
@@ -173,7 +211,7 @@
     if(code==='e-shipping'){
       rows.push([t('한 주문에 여러 상품이 있으면 어떻게 등록하나요?','How do I register multiple items in one order?'),t('직접 입력에서는 품목 추가를 누릅니다. 엑셀은 주문번호, 수취인, 배송지와 통화를 동일하게 유지하고 품목마다 한 행씩 입력하세요. 수량과 개당 신고금액, 원산지는 품목별로 구분합니다.','Use Add item. For Excel, keep order number, recipient, address and currency identical across rows. Enter quantity, unit value and origin for each item separately.')],
         [t('입고 라벨과 LAST MILE 송장은 어떻게 다른가요?','How do inbound and last-mile labels differ?'),t('입고 라벨은 한국 센터에서 주문과 실물을 대조할 때 씁니다. LAST MILE 송장은 도착지 배송용으로, 계약상 필요한 경우에만 매칭합니다. 불일치하면 오류 확인에서 주문과 사유를 조회하세요.','Inbound labels identify parcels at the Korean warehouse. Last-mile labels are for destination delivery when required by your agreement. Look up mismatches in Exceptions.')],
-        [t('적하목록과 정산서에서 무엇을 확인하나요?','What should I check on the manifest and statement?'),t('BAG 마감 또는 출고 기록이 있는 주문은 적하목록 초안에서 BAG·MAWB와 품목을 대조합니다. 정산서는 계약 단가, 집계 기간, 실제 인계 건수와 추가 작업을 확인하세요.','Once the BAG is closed or the order dispatched, compare BAG, MAWB and items with your draft. Match the billing period, agreed rates, handovers and extra work to the statement.')]);
+        [t('적하목록과 정산서에서 무엇을 확인하나요?','What should I check on the manifest and statement?'),(t('BAG 마감 또는 출고 기록이 있는 주문은 적하목록 초안에서 BAG·MAWB와 품목을 대조합니다. 정산서는 계약 단가, 집계 기간, 실제 인계 건수와 추가 작업을 확인하세요.','Once the BAG is closed or the order dispatched, compare BAG, MAWB and items with your draft. Match the billing period, agreed rates, handovers and extra work to the statement.')+' '+(rentalUsageNotes[locale]??rentalUsageNotes.en)[1])]);
     }else for(const step of window.flexGuideCases[code])rows.push([pick(step.question),pick(step.choices[step.answer])+' — '+pick(step.feedback)]);
     $('topics').innerHTML=rows.map(([a,b])=>`<details><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join('');
   }
@@ -722,8 +760,10 @@
   }
 };
   function visibleServiceNotes(){
-    return localizedServiceNotes[locale]?.[code] ?? serviceNotes[code].map(([koTitle,enTitle,koText,enText])=>
+    const notes = localizedServiceNotes[locale]?.[code] ?? serviceNotes[code].map(([koTitle,enTitle,koText,enText])=>
       locale==='ko'?[koTitle,koText]:[enTitle,enText]);
+    if(code!=='e-shipping')return notes;
+    return [notes[0],rentalUsageNotes[locale]??rentalUsageNotes.en,...notes.slice(1)];
   }
   function drawServiceNotes() {
     let section = $('current-service-guide');
