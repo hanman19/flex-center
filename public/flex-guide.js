@@ -59,18 +59,19 @@
   curr().index=Math.min(Math.max(0,(parseInt(q.get('step'),10)||1)-1),guides[code].length-1);
   const current=()=>guides[code][curr().index];
   let playing=false,timer,showAnswer=false;
-  const profiles=()=>[t('기업·기관 · 한국','Business · Korea'),t('기업·기관 · 미국','Business · USA'),t('개인 · 프랑스','Individual · France')];
-  const eligible=i=>i===0||(i===1&&!korean(code))||(i===2&&personal(code));
+  const domesticIndividual={'ko':'개인 · 한국','en':'Individual · Korea','ja':'個人 · 韓国','zh-CN':'个人 · 韩国','zh-TW':'個人 · 韓國','de':'Privat · Korea','fr':'Particulier · Corée','es':'Particular · Corea','ru':'Частное лицо · Корея'};
+  const profiles=()=>[t('기업·기관 · 한국','Business · Korea'),t('기업·기관 · 미국','Business · USA'),t('개인 · 프랑스','Individual · France'),domesticIndividual[locale]??domesticIndividual.en];
+  const eligible=i=>i===0||(i===1&&!korean(code))||(i===2&&personal(code))||(i===3&&(personal(code)||code==='sourcing'));
   function signUp(){
     const p=curr().profile;
     return mock(t('회원가입','Create an account'),
-      `<h3>${t('어떤 계정으로 이용하시나요?','Which profile will you use?')}</h3><div class="options three">${profiles().map((x,i)=>option('profile'+i,x,p===i)).join('')}</div>`+
-      pairs([[p===2?t('거주 국가','Country of residence'):t('소재 국가','Business location'),['KR','US','FR'][p]],[t('선택 서비스','Selected service'),title(code)]])+
+      `<h3>${t('어떤 계정으로 이용하시나요?','Which profile will you use?')}</h3><div class="options" style="grid-template-columns:repeat(2,minmax(0,1fr))">${profiles().map((x,i)=>option('profile'+i,x,p===i)).join('')}</div>`+
+      pairs([[p>=2?t('거주 국가','Country of residence'):t('소재 국가','Business location'),['KR','US','FR','KR'][p]],[t('선택 서비스','Selected service'),title(code)]])+
       (eligible(p)?`<div class="actions">${btn('join',t('이 계정으로 가입 연습','Use this sample account'),'primary')}</div>`:
-       `<p class="notice">${korean(code)?t('이 서비스는 한국 소재 기업·기관 계정으로 연습하세요.','Choose a Korea-based business for this service.'):t('개인 계정은 MY SHIP과 MY BUY를 이용할 수 있습니다. 이 서비스에는 기업·기관을 선택하세요.','Individuals can use MY SHIP or MY BUY. Choose a business for this service.')}</p>`));
+       `<p class="notice">${t('먼저 이 서비스에 맞는 계정을 선택하세요.','Select an eligible account first.')}</p>`));
   }
   function verification(){
-    const personalAccount=curr().profile===2;
+    const personalAccount=curr().profile>=2;
     const v=showAnswer?3:curr().joined;
     const labels=[t('가입하고 인증 메일 받기','Sign up and get email'),t('인증 링크 열기','Open verification link'),t('로그인하고 운영공간 열기','Sign in to the workspace'),t('✓ 로그인 완료','✓ Signed in')];
     return mock(t('초대 계정 예시','Invited account example'),
@@ -106,12 +107,16 @@
     const step=current(),s=curr();
     drawSteps();drawPlay();say('');
     $('actor').textContent=step.staff?t('FLEX 현장','Warehouse'):step.key==='finish'?t('복습','Review'):step.choices?t('고객 사례','Scenario'):t('고객','Customer');
-    $('path').textContent=pick(step.path);
+    $('path').textContent=step.key==='flight'?'E-SHIPPING WMS  ›  '+pick(step.title):pick(step.path);
     $('lesson').textContent=pick(step.title);
     $('description').textContent=pick(step.text);
     $('prev').disabled=s.index===0;
     $('next').textContent=step.key==='finish'?t('처음으로 ↑','Start ↑'):t('다음 단계  →','Next step  →');
     let body=step.key==='signup'?signUp():step.key==='verify'?verification():step.key==='finish'?recap():step.choices?decision(step):express.render(step.key);
+    if(code==='e-shipping'&&step.key==='verify'&&s.joined===3){
+      const [label,text]=visibleServiceNotes()[0];
+      body+='<div class="notice" style="margin-top:12px"><strong>'+esc(label)+'</strong><p>'+esc(text)+'</p></div>';
+    }
     if(step.key==='signup'&&code==='recommerce')body=`<p class="notice">${t('고객은 담당자와 기준을 협의하고 결과 보고서를 받습니다. 창고 작업은 FLEX가 진행합니다.','Agree on criteria with your contact and review the report. FLEX handles all warehouse actions.')}</p>`+body;
     $('simulation').innerHTML=body;
     if(step.choices){
@@ -180,30 +185,30 @@
   const serviceNotes = {
   "e-shipping": [
     [
-      "운영대행형과 시스템 이용형",
-      "Managed operations and software access",
-      "운영대행형은 합의한 범위에서 FLEX가 한국 출발지 입고·계측·라벨·분류·포장과 운송사 인계를 맡습니다. 시스템 이용형은 자체 센터와 작업 인력을 보유한 물류사가 직접 운영하는 방식입니다. 별도 도입 상담과 계약을 거치며 권한·연동·이용료는 협의합니다.",
-      "With managed operations, FLEX performs agreed origin tasks in Korea, from receiving and measurement through labeling, sorting, packing and carrier handover. With software access, logistics providers run their own facilities with their own staff. A separate consultation and contract cover permissions, integrations and fees."
+      "이용승인과 두 가지 운영 방식",
+      "Approval and operating models",
+      "국내·해외 기업은 이용승인 신청에서 현장 운영대행 또는 시스템 대여를 선택하세요. 운영대행은 계약 범위의 한국 현장 작업을 FLEX가 맡습니다. 대여는 승인 후 자사 인력이 자사 화물의 입고·중량 계측·라벨·국가별 분류를 처리합니다.",
+      "Businesses in Korea and abroad choose managed operations or WMS rental when applying. FLEX handles agreed origin operations in Korea for managed customers. After rental approval, your team handles receiving, weighing, labeling and destination sorting for your own shipments."
     ],
     [
-      "주문 등록부터 운송사 인계까지",
-      "From order entry to carrier handover",
-      "직접 등록은 품목 추가, 엑셀 일괄 등록은 같은 주문번호로 품목별 행을 사용하세요. 같은 주문의 수취인·배송지·통화는 동일하게 유지하고 수량·개당 신고금액·원산지는 품목별로 입력합니다. WMS에서 입고 대조, 계측, 라벨 확인, BAG·MAWB 연결, 포장과 운송사 인계를 확인하세요.",
-      "Use Add item for manual entry or one Excel row per item under the same order number. Keep the recipient, address and currency consistent. Enter quantity, declared unit value and origin per item. Check receiving, measurement, labels, BAG and MAWB linkage, packing and carrier handover in the WMS."
+      "MAWB·수출 서류와 현장 작업",
+      "MAWB, export documents and warehouse tasks",
+      "승인 후 E-SHIPPING WMS에서 MAWB 등록·관리와 수출신고·운송 서류 준비를 할 수 있습니다. 기관으로 실제 전송하는 기능은 아직 연결되지 않았습니다. 현장 작업 메뉴는 시스템 대여 고객에게 표시됩니다. 주문에 품목이 여러 개면 직접 등록에서 품목을 추가하거나 엑셀에서 같은 주문번호로 품목별 한 줄씩 입력하세요.",
+      "After approval, use E-SHIPPING WMS to manage MAWB and prepare export and transport documents. Direct submission to authorities is not connected yet. Warehouse tasks are available to rental customers. Add line items manually or use one Excel row per item with the same order number."
     ],
     [
-      "수출신고 데이터 지원",
-      "Export declaration data",
-      "수출신고와 항공 적하목록에 필요한 주문·품목·운송 데이터를 준비할 수 있습니다. 신고 제출 주체와 대행 범위는 도입 상담에서 확인하세요.",
-      "Prepare order, item and transport data for export declarations and air cargo manifests. Confirm the filing party and scope of assistance during onboarding."
+      "화이트라벨과 하위 고객사 관리",
+      "White-label portals and client management",
+      "화이트라벨은 이용승인 신청 때 선택하거나, 승인 후 WMS의 화이트라벨 전용 포털 메뉴에서 별도로 요청할 수 있습니다. FLEX가 포털을 개설하고 관리자를 지정하면 그 계정에 하위 고객사 관리가 표시됩니다. 초대받은 하위 고객사는 전용 포털에서 자기 주문과 서류를 확인합니다.",
+      "Request a white-label portal with your application or later from WMS. Client management opens for the account FLEX assigns as administrator after creating the portal. Invited clients use it to register and track their own orders and documents."
     ]
   ],
   "my-ship": [
     [
-      "바로배송·모아배송·보관 후 결정",
-      "Direct, consolidated or stored shipping",
-      "서비스가 열리고 대시보드에 창고 주소와 사서함 번호가 모두 표시된 뒤 상품을 보내세요. 국내 운송장과 품목을 등록합니다. 바로배송은 한 택배, 모아배송은 여러 택배를 함께 보냅니다. 보관 후 결정은 입고 후 내 보관함에서 신청합니다.",
-      "Wait until service is available and both the warehouse address and mailbox number appear before sending goods. Register domestic tracking and item details. Direct shipping sends one parcel, consolidation combines parcels, and you can also decide after storage."
+      "한국에서 산 상품 등록",
+      "Register goods bought in Korea",
+      "한국 창고 주소와 사서함 번호가 대시보드에 나온 뒤 판매처 배송지로 사용하세요. 주문등록에서 국내 운송장과 품목을 직접 입력하거나 주문 캡처에서 읽어온 내용을 확인해 등록합니다. 바로배송은 한 택배를 별도로 보내고, 모아배송은 여러 택배를 묶어 보냅니다. 보관 후 결정은 입고 뒤 내 보관함에서 신청하세요.",
+      "Wait for the Korean warehouse address and your mailbox number to appear. Enter domestic tracking and products manually or review the details read from an order screenshot. Choose direct shipping for one parcel, consolidation for several parcels, or request shipping from My storage after arrival."
     ],
     [
       "입고·검수·포장",
@@ -220,10 +225,10 @@
   ],
   "my-buy": [
     [
-      "구매 요청·견적 승인·결제",
-      "Purchase request, quote and payment",
-      "한국 상품 링크, 옵션, 수량을 입력합니다. 상품대금·국내배송비·구매대행료 견적을 확인해 승인하세요. 실제 이용 시 FLEX가 결제를 확인한 뒤 구매합니다. 준비 중 안내와 가상 테스트 화면에서는 실제 결제나 발주가 진행되지 않습니다.",
-      "Enter the Korean product link, options and quantity. Review and approve the product cost, domestic delivery and service fee. For live orders, FLEX purchases after confirming payment. Preparation and simulation screens do not take payments or place purchases."
+      "한국 상품 구매 요청",
+      "Request a purchase from Korea",
+      "한국 상품 링크·옵션·수량을 제출하고 상품대금, 국내배송비, 구매대행료가 포함된 견적을 확인하세요. 실제 이용 시 FLEX가 결제를 확인한 뒤 구매합니다. 해외배송이 필요하면 내 정보에서 MY SHIP도 선택하세요. 구매 후 국내 운송장이 등록되면 MY SHIP에 연결해 입고와 해외배송을 진행할 수 있습니다.",
+      "Submit a Korean product link, options and quantity, then review the quote for the item, local delivery and purchase service. FLEX purchases after payment is confirmed for live orders. Enable MY SHIP in your profile for international delivery. Once domestic tracking is entered, the purchase can move to MY SHIP for receiving and overseas delivery."
     ],
     [
       "MY SHIP 연결과 결합 할인",
@@ -234,488 +239,492 @@
   ],
   "sourcing": [
     [
-      "기업 소싱부터 발주까지",
-      "From business sourcing to purchase order",
-      "상품 사양·목표 수량·납기·희망 조건을 전달합니다. 해외 공급처의 단가·최소 주문 수량·납기와 구매대행 범위를 확인한 뒤 발주를 진행합니다. 국내 기업 고객은 자사 명의로 수입에 필요한 서류와 업무 담당자를 사전에 확인하세요.",
-      "Share specifications, quantities, timeline and requirements. Agree on supplier pricing, minimum order quantities, lead time and purchasing support before ordering. Korean business customers should confirm documents and responsibilities for importing under their own name."
+      "해외 상품 소싱·구매 견적",
+      "Quote for sourcing or buying overseas goods",
+      "국내 기업과 국내 개인은 운영공간에서 견적을 요청할 수 있습니다. 상품 링크가 있으면 주소와 수량을, 찾고 싶은 상품이면 모델·규격과 참고 자료를 보내세요. 국내 기업은 자사 명의 수입 조건을, 개인은 개인 구매와 수령 조건을 견적에서 확인합니다.",
+      "Businesses and individuals in Korea can request quotes in the workspace. Send a product link and quantity, or share the model, specifications and references for a product you want sourced. Business customers review import terms under their own name. Individuals review the terms for personal purchase and delivery."
     ]
   ],
   "prep": [
     [
-      "플랫폼 입고 준비와 출고 확인",
-      "Platform inbound preparation and dispatch",
-      "입고 예정 상품·수량을 등록하고 아마존 등 플랫폼의 입고 계획과 상품 라벨을 전달하세요. 센터는 실입고·검수 수량을 대조하고 합의한 라벨·포장 기준으로 작업합니다. 출고 후 운송사 인계와 작업 내역을 확인하세요.",
-      "Register expected products and quantities and provide the platform inbound plan and item labels, such as Amazon FBA labels. The warehouse reconciles counts and follows agreed labeling and packing instructions. Review carrier handover and work records after dispatch."
+      "입고 예정 등록과 작업 확인",
+      "Register inbound goods and review work",
+      "운영공간의 입고 예정 등록에서 플랫폼·SKU·수량·도착 예정일을 입력하세요. 접수 뒤 박스별 입고 라벨을 출력하고 필요한 상품 라벨을 첨부합니다. 입고·작업 현황에서 검수, 라벨·포장, 출고 진행을 확인하고 이용 내역·정산에서 완료 수량을 대조합니다.",
+      "In the workspace, register expected inbound goods by platform, SKU, quantity and arrival date. Print a receiving label per box and attach any required item labels. Check inspection, labeling, packing and dispatch under Receiving and work status, and reconcile completed quantities in Usage and billing."
     ]
   ],
   "import": [
     [
-      "제휴 수입과 국내 납품",
-      "Partner importing and domestic delivery",
-      "상품·수량·국내 납품지·희망 일정을 알려주세요. 제휴 수입업체와 수입자 명의, 필요한 인증·서류, 비용·결제·납품 조건을 견적과 계약에서 확인합니다. 분할 납품은 합의한 일정과 수량별로 대조하세요.",
-      "Share goods, quantities, delivery addresses and dates in Korea. Confirm the partner importer of record, certifications, documentation, charges, payment and delivery terms in the quote and contract. Reconcile split deliveries with the agreed dates and quantities."
+      "제휴 수입 견적과 국내 납품",
+      "Partner import quote and delivery in Korea",
+      "국내 기업이 운영공간에서 상품·수량·납품지·희망 일정을 보내 견적을 요청합니다. 견적과 계약에서 제휴 수입업체, 수입자 명의, 필요한 서류와 납품 조건을 확인하고 진행 내역을 조회하세요. 분할 납품은 건별 일정과 수량을 대조합니다.",
+      "Korean businesses request a quote in the workspace with the goods, quantities, delivery location and dates. Confirm the partner importer, importer of record, documents and delivery terms in the quote and agreement, then follow progress. For split deliveries, reconcile dates and quantities per delivery."
     ]
   ],
   "recommerce": [
     [
-      "반품 검수와 후속 처리",
-      "Return inspection and follow-up",
-      "반품 예정 수량과 판정 기준을 전달합니다. 실입고 수량과 상품 상태를 확인한 뒤 재입고 가능·재포장 필요·보류로 분류합니다. 보류 사유와 고객 지시를 확인하고 재포장 작업 및 결과를 기록합니다.",
-      "Supply expected return quantities and inspection criteria. Reconcile receipt counts and condition, then classify items as restockable, needing repacking or on hold. Review hold reasons and customer instructions before recording repacking results."
+      "FLEX 반품 검수와 결과 확인",
+      "FLEX return inspection and reporting",
+      "예상 반품 수량과 판정 기준을 담당자에게 전달합니다. FLEX가 WMS에서 반품을 입고하고 상태·사진을 확인해 재입고 가능, 재포장 필요, 보류로 분류합니다. 고객은 담당자를 통해 결과와 후속 작업을 확인합니다. 고객 운영공간의 RECOMMERCE 메뉴는 아직 제공하지 않습니다.",
+      "Share expected returns and inspection rules with your contact. FLEX receives returns in its WMS, records condition and photos, and classifies items for restocking, repacking or hold. Your contact shares the results and next steps. A customer RECOMMERCE workspace is not yet available."
     ]
   ]
 };
   const serviceNoteHeading = {"ko":"서비스 이용 안내","en":"How the service works","ja":"ご利用案内","zh-CN":"服务使用说明","zh-TW":"服務使用說明","de":"So funktioniert der Service","fr":"Utiliser le service","es":"Cómo funciona el servicio","ru":"Как пользоваться услугой"};
   const localizedServiceNotes = {
-    "ja": {
-      "e-shipping": [
-        [
-          "運用代行とシステム利用",
-          "運用代行では、合意した範囲でFLEXが韓国の出荷拠点で入庫、計測、ラベル貼付、仕分け、梱包、運送会社への引き渡しを行います。システム利用では、物流会社が自社の拠点とスタッフで作業します。導入には個別の相談と契約が必要です。権限、連携、利用料は個別に協議します。"
-        ],
-        [
-          "注文登録から運送会社への引き渡しまで",
-          "手入力では「商品を追加」を選びます。Excelで一括登録する場合は、同じ注文番号で商品ごとに1行ずつ入力します。受取人、配送先、通貨は注文内で統一し、数量、1点あたりの申告価格、原産国は商品ごとに入力してください。WMSで入庫照合、計測、ラベル確認、BAGとMAWBの紐付け、梱包、引き渡しを確認できます。"
-        ],
-        [
-          "輸出申告用データの準備",
-          "輸出申告や航空貨物の積荷目録に必要な注文、商品、輸送データを準備できます。申告を提出する主体と代行の範囲は導入相談時にご確認ください。"
-        ]
+  "ja": {
+    "e-shipping": [
+      [
+        "利用承認と運用方式",
+        "国内外の企業は利用申請時に現場運用代行またはWMSレンタルを選びます。代行ではFLEXが契約範囲内の韓国での作業を担当します。レンタル承認後は自社の荷物の入庫、計量、ラベル、仕分けを自社で行います。"
       ],
-      "my-ship": [
-        [
-          "個別発送・まとめ発送・保管後に決定",
-          "サービスの利用開始後、ダッシュボードに倉庫住所と専用ボックス番号の両方が表示されてから商品をお送りください。韓国内の追跡番号と商品情報を登録します。個別発送では荷物を1個ずつ、まとめ発送では複数を一緒に送ります。保管後に決める場合は、入庫後に保管一覧から申請します。"
-        ],
-        [
-          "入庫確認・検品・梱包",
-          "個別発送は、入庫と作業条件が整い次第、1個口の出荷手続きを準備します。まとめ発送は、すべての荷物の入庫と検品が完了してから受け付けます。元の箱を残す同梱、開梱しての同梱、個別の詰め替え、基本写真などの依頼内容は注文管理で確認できます。"
-        ],
-        [
-          "倉庫作業料と国際送料",
-          "保管は45日間無料で、以降は1箱1日あたり0.90米ドルです。元の箱を残す同梱は1箱1.80米ドル、開梱しての同梱と個別の詰め替えは各2.70米ドル、基本写真は1.35米ドルです。梱包・計測後に運送会社と最終見積もりをご確認ください。UPSの燃油サーチャージは実費で前払いの見積もりに含まれます。配送先で別途請求される関税や税金は受取人負担です。"
-        ]
+      [
+        "MAWB・輸出書類と現場作業",
+        "承認後はE-SHIPPING WMSでMAWBを管理し、輸出・輸送書類を作成できます。官公庁への直接送信は未接続です。現場作業はレンタル利用者に表示されます。複数商品は個別に追加するか、Excelで同じ注文番号の行に商品ごとに分けて入力します。"
       ],
-      "my-buy": [
-        [
-          "購入依頼・見積もり承認・お支払い",
-          "韓国商品のリンク、オプション、数量を入力します。商品代、韓国内送料、購入代行手数料を確認して見積もりを承認してください。実際のサービスでは、FLEXが入金確認後に購入します。準備中やシミュレーションの画面では、決済や発注は行われません。"
-        ],
-        [
-          "MY SHIPとの連携と併用割引",
-          "購入後、韓国内の追跡番号が登録されると、MY SHIPで入庫と配送状況を確認できます。標準の購入代行手数料は2.99米ドル＋商品代の5.5％です。MY BUY連携の箱が含まれる送料見積もりには、1.00米ドル以上の割引、または条件に応じて開梱しての同梱作業料の割引（連携箱は最大3箱）が適用されます。割引額と国際送料は配送見積もりをご確認ください。"
-        ]
-      ],
-      "sourcing": [
-        [
-          "法人向け調達から発注まで",
-          "商品仕様、希望数量、納期、取引条件をお知らせください。海外仕入先の単価、最低発注数量、納期、購入代行の範囲を確認してから発注します。韓国の法人のお客様は、自社名義で輸入する際の必要書類と担当者を事前にご確認ください。"
-        ]
-      ],
-      "prep": [
-        [
-          "販売先への入庫準備と出荷確認",
-          "入庫予定の商品と数量を登録し、Amazonなどの入庫計画と商品ラベルをお送りください。倉庫で実際の入庫数と検品数を照合し、合意した基準でラベル貼付と梱包を行います。出荷後は運送会社への引き渡しと作業履歴をご確認ください。"
-        ]
-      ],
-      "import": [
-        [
-          "提携先による輸入と韓国内納品",
-          "商品、数量、韓国内の納品先と希望日程をお知らせください。見積もり・契約時に提携輸入業者と輸入者名義、必要な認証と書類、費用、支払い、納品条件を確認します。分納の場合は、合意した日程と数量を照合してください。"
-        ]
-      ],
-      "recommerce": [
-        [
-          "返品の検品とその後の処理",
-          "返品予定数と判定基準をお知らせください。入庫数と商品の状態を確認し、再入庫可、再梱包が必要、保留に分類します。保留理由とお客様からの指示を確認し、再梱包の作業と結果を記録します。"
-        ]
+      [
+        "ホワイトラベルと配下顧客管理",
+        "ホワイトラベルは利用申請時または承認後にWMSから申請できます。FLEXが開設した後、指定管理者に顧客管理が表示されます。招待された顧客は専用ポータルで自社の注文と書類を管理します。"
       ]
-    },
-    "zh-CN": {
-      "e-shipping": [
-        [
-          "运营代管与系统使用",
-          "运营代管由 FLEX 按约定范围在韩国始发地处理入库、称重测量、贴标、分拣、打包和承运商交接。系统使用由物流企业在自有仓库安排人员操作，需单独咨询并签订合同，账号权限、对接方式和使用费另行商定。"
-        ],
-        [
-          "从订单登记到承运商交接",
-          "手动填写时可添加商品。通过 Excel 批量登记时，同一订单号下每种商品占一行，收件人、收货地址和币种保持一致，数量、单件申报价值和原产地按商品填写。可在 WMS 核对入库、测量、标签、BAG 与 MAWB 关联、打包和交接。"
-        ],
-        [
-          "出口申报数据支持",
-          "可整理出口申报及航空货运舱单所需的订单、商品和运输数据。请在咨询时确认申报提交方和代办范围。"
-        ]
+    ],
+    "my-ship": [
+      [
+        "韓国で購入した商品の登録",
+        "倉庫住所と専用ボックス番号が表示されたら、購入先の配送先に指定します。韓国内の追跡番号と商品を手入力するか、注文画面の画像から読み取った情報を確認して登録します。個別発送、まとめ発送、入庫後に保管一覧からの発送申請が選べます。"
       ],
-      "my-ship": [
-        [
-          "单件直发、合并发货或入库后决定",
-          "服务开通且控制台同时显示仓库地址和专属收件编号后，再寄送商品。登记韩国境内运单和商品信息。单件直发适用于一个包裹，合并发货可将多个包裹一起寄出。如需入库后再决定，可在仓储清单中申请。"
-        ],
-        [
-          "入库、验货与打包",
-          "满足入库和作业条件后，系统为单件直发准备出库申请。合并发货在所有包裹入库并完成验货后受理。保留原箱合箱、拆箱合箱、单件重新包装和基础拍照等项目可在订单管理中查看。"
-        ],
-        [
-          "仓库作业费与国际运费",
-          "仓储前45天免费，此后每箱每天0.90美元。每箱保留原箱合箱1.80美元，拆箱合箱和单件重新包装各2.70美元，基础拍照1.35美元。打包和测量后请确认承运商和最终报价。UPS 燃油附加费按实际成本计入预付报价。目的地另行征收的关税和税费由收件人承担。"
-        ]
+      [
+        "入庫確認・検品・梱包",
+        "個別発送は、入庫と作業条件が整い次第、1個口の出荷手続きを準備します。まとめ発送は、すべての荷物の入庫と検品が完了してから受け付けます。元の箱を残す同梱、開梱しての同梱、個別の詰め替え、基本写真などの依頼内容は注文管理で確認できます。"
       ],
-      "my-buy": [
-        [
-          "提交代购、确认报价与付款",
-          "填写韩国商品链接、规格选项和数量。核对商品金额、韩国境内运费和代购服务费后批准报价。正式服务中，FLEX 确认收款后才会购买。服务筹备页和模拟页不会实际扣款或下单。"
-        ],
-        [
-          "关联 MY SHIP 与组合优惠",
-          "采购完成并关联韩国境内运单后，可在 MY SHIP 查询入库和配送。标准代购费为2.99美元加商品金额的5.5%。含 MY BUY 关联箱的配送报价可享至少1.00美元优惠，或按条件减免拆箱合箱费，最多适用3个关联箱。实际优惠和国际运费以配送报价为准。"
-        ]
-      ],
-      "sourcing": [
-        [
-          "企业采购寻源与下单",
-          "请提供产品规格、目标数量、交期和采购条件。确认海外供应商的单价、最低订购量、交期与代购范围后安排下单。韩国企业客户应提前确认以本公司名义进口所需的文件和经办人。"
-        ]
-      ],
-      "prep": [
-        [
-          "平台入库准备与发货确认",
-          "登记预计入库的商品及数量，并提供亚马逊等平台的入库计划和商品标签。仓库核对实收和验货数量，按约定要求贴标和打包。发货后可核对承运商交接和作业记录。"
-        ]
-      ],
-      "import": [
-        [
-          "合作方进口与韩国境内交付",
-          "请提供商品、数量、韩国境内交货地址和期望日期。在报价和合同阶段，与合作进口商确认进口主体、认证和文件、费用、付款及交货条件。分批交货时请按约定日期和数量核对。"
-        ]
-      ],
-      "recommerce": [
-        [
-          "退货验货与后续处理",
-          "请提供预计退货数量和判定标准。核对实际入库数量并检查商品状态后，分为可重新入库、需重新包装和暂缓处理。确认暂缓原因与客户指示后，记录重新包装工作及结果。"
-        ]
+      [
+        "倉庫作業料と国際送料",
+        "保管は45日間無料で、以降は1箱1日あたり0.90米ドルです。元の箱を残す同梱は1箱1.80米ドル、開梱しての同梱と個別の詰め替えは各2.70米ドル、基本写真は1.35米ドルです。梱包・計測後に運送会社と最終見積もりをご確認ください。UPSの燃油サーチャージは実費で前払いの見積もりに含まれます。配送先で別途請求される関税や税金は受取人負担です。"
       ]
-    },
-    "zh-TW": {
-      "e-shipping": [
-        [
-          "營運代管與系統使用",
-          "營運代管由 FLEX 依約定範圍在韓國出貨端處理入庫、秤重測量、貼標、分揀、包裝及交接給承運商。系統使用是由物流業者安排自有倉庫和人員操作，須另行諮詢及簽約，帳號權限、串接方式和使用費依個別協議確認。"
-        ],
-        [
-          "從訂單登錄到承運商交接",
-          "手動登錄時可新增品項。使用 Excel 批次登錄時，同一訂單編號下每個品項各填一列，收件人、地址與幣別須一致，數量、單件申報價值及原產地依品項填寫。可在 WMS 核對入庫、計量、標籤、BAG 與 MAWB 的關聯、包裝和交接。"
-        ],
-        [
-          "出口申報資料協助",
-          "可整理出口申報及航空貨物艙單所需的訂單、品項和運輸資料。請於導入諮詢時確認負責申報的單位與代辦範圍。"
-        ]
+    ],
+    "my-buy": [
+      [
+        "韓国商品の購入依頼",
+        "韓国商品のリンク、選択肢、数量を送り、商品代・韓国内送料・代行料の見積もりを確認します。実取引では入金確認後にFLEXが購入します。海外配送にはプロフィールでMY SHIPも選びます。韓国内追跡番号の登録後、MY SHIPで入庫と配送に進めます。"
       ],
-      "my-ship": [
-        [
-          "單件直寄、集運或入庫後決定",
-          "服務開放且儀表板同時顯示韓國倉庫地址和專屬收件編號後，再寄送商品。請登錄韓國境內運單與品項。單件直寄寄送一件包裹，集運可合寄多件。入庫後再決定時，可從倉儲清單申請。"
-        ],
-        [
-          "入庫、驗貨與包裝",
-          "入庫及作業條件齊備後，單件直寄會準備出貨申請。集運則在所有包裹入庫並完成驗貨後受理。保留原箱合箱、拆箱合箱、單件重新包裝及基本拍照等項目，可在訂單管理查看。"
-        ],
-        [
-          "倉儲作業費與國際運費",
-          "寄存前45天免費，之後每箱每天0.90美元。每箱保留原箱合箱1.80美元，拆箱合箱及單件重新包裝各2.70美元，基本拍照1.35美元。包裝計量後請確認承運商及最終報價。UPS 燃油附加費按實際成本列入預付報價。目的地另收的關稅及稅費由收件人負擔。"
-        ]
-      ],
-      "my-buy": [
-        [
-          "申請代購、確認報價及付款",
-          "填寫韓國商品連結、規格選項和數量。確認商品款、韓國境內運費及代購服務費後核准報價。正式服務中，FLEX 確認收款後才會採購。籌備或模擬畫面不會實際扣款或下單。"
-        ],
-        [
-          "連結 MY SHIP 與組合優惠",
-          "採購完成並連結韓國境內運單後，可在 MY SHIP 查看入庫及配送。標準代購費為2.99美元加商品款的5.5%。含 MY BUY 連結箱的配送報價可享至少1.00美元優惠，或依條件減免拆箱合箱費，最多適用3個連結箱。實際優惠及國際運費以配送報價為準。"
-        ]
-      ],
-      "sourcing": [
-        [
-          "企業尋源到下單",
-          "請提供商品規格、目標數量、交期及採購條件。確認海外供應商的單價、最低訂購量、交期和代購範圍後再下單。韓國企業客戶應先確認以自己公司名義進口所需的文件和經辦人。"
-        ]
-      ],
-      "prep": [
-        [
-          "平台入庫準備與出貨確認",
-          "請登錄預計入庫的商品和數量，並提供亞馬遜等平台的入庫計畫及商品標籤。倉庫核對實收和驗貨數量，按約定要求貼標與包裝。出貨後可確認承運商交接及作業紀錄。"
-        ]
-      ],
-      "import": [
-        [
-          "合作方進口與韓國境內交貨",
-          "請提供商品、數量、韓國境內交貨地址和希望日期。在報價與簽約階段，和合作進口商確認進口人、所需認證和文件、費用、付款及交貨條件。分批交貨時，請核對約定日期與數量。"
-        ]
-      ],
-      "recommerce": [
-        [
-          "退貨驗收與後續處理",
-          "請提供預計退貨數量和判定標準。核對實際入庫量及商品狀態後，分類為可重新入庫、需要重新包裝或暫緩處理。確認暫緩原因和客戶指示後，記錄重新包裝的作業與結果。"
-        ]
+      [
+        "MY SHIPとの連携と併用割引",
+        "購入後、韓国内の追跡番号が登録されると、MY SHIPで入庫と配送状況を確認できます。標準の購入代行手数料は2.99米ドル＋商品代の5.5％です。MY BUY連携の箱が含まれる送料見積もりには、1.00米ドル以上の割引、または条件に応じて開梱しての同梱作業料の割引（連携箱は最大3箱）が適用されます。割引額と国際送料は配送見積もりをご確認ください。"
       ]
-    },
-    "de": {
-      "e-shipping": [
-        [
-          "Operative Abwicklung und Softwarenutzung",
-          "Bei der operativen Abwicklung übernimmt FLEX die vereinbarten Arbeiten am Versandstandort in Korea: Warenannahme, Vermessung, Etikettierung, Sortierung, Verpackung und Übergabe an den Frachtführer. Bei der Softwarenutzung arbeiten Logistikunternehmen mit ihrem eigenen Lager und Personal. Zugriffsrechte, Schnittstellen und Gebühren werden nach einer separaten Beratung vertraglich vereinbart."
-        ],
-        [
-          "Von der Auftragserfassung bis zur Übergabe",
-          "Fügen Sie bei manueller Eingabe weitere Artikel hinzu. Erfassen Sie beim Excel-Import pro Artikel eine Zeile mit derselben Auftragsnummer. Empfänger, Lieferadresse und Währung bleiben je Auftrag gleich. Stückzahl, Zollwert pro Stück und Ursprung geben Sie je Artikel an. Im WMS prüfen Sie Wareneingang, Maße, Etiketten, BAG- und MAWB-Zuordnung, Verpackung und Übergabe."
-        ],
-        [
-          "Daten für die Ausfuhranmeldung",
-          "Sie können Bestell-, Artikel- und Transportdaten für die Ausfuhranmeldung und das Luftfrachtmanifest vorbereiten. Klären Sie bei der Einführung, wer die Anmeldung einreicht und welche Unterstützung vereinbart wird."
-        ]
-      ],
-      "my-ship": [
-        [
-          "Einzelversand, Sammelversand oder später entscheiden",
-          "Versenden Sie Waren erst, wenn der Dienst verfügbar ist und im Dashboard sowohl die Lageradresse als auch Ihre persönliche Empfangsnummer stehen. Erfassen Sie die koreanische Sendungsnummer und die Artikel. Beim Einzelversand geht ein Paket auf den Weg, beim Sammelversand mehrere zusammen. Wenn Sie später entscheiden möchten, stellen Sie den Antrag nach Wareneingang in der Lagerübersicht."
-        ],
-        [
-          "Wareneingang, Prüfung und Verpackung",
-          "Sobald die Ware eingegangen ist und die Arbeitsbedingungen erfüllt sind, wird der Einzelversand vorbereitet. Sammelversand wird angenommen, sobald alle Pakete eingegangen und geprüft sind. In der Auftragsverwaltung sehen Sie die gewählten Leistungen wie Bündelung mit oder ohne Originalkartons, Neuverpackung einzelner Pakete und einfache Fotos."
-        ],
-        [
-          "Lagergebühren und internationale Frachtkosten",
-          "Die ersten 45 Lagertage sind kostenlos, danach kostet die Lagerung 0,90 USD pro Karton und Tag. Pro Karton kosten Sammelversand mit Originalkarton 1,80 USD, Sammelversand nach Auspacken und Einzel-Neuverpackung jeweils 2,70 USD sowie einfache Fotos 1,35 USD. Prüfen Sie nach Verpackung und Vermessung den Frachtführer und das endgültige Angebot. Der UPS-Treibstoffzuschlag ist zum tatsächlichen Betrag im Vorauszahlungsangebot enthalten. Gesondert berechnete Zölle und Steuern am Zielort trägt der Empfänger."
-        ]
-      ],
-      "my-buy": [
-        [
-          "Einkauf anfragen, Angebot annehmen und bezahlen",
-          "Geben Sie den Link zum koreanischen Produkt, die Variante und die Menge ein. Prüfen und genehmigen Sie das Angebot mit Warenpreis, Versand innerhalb Koreas und Servicegebühr. Bei regulären Aufträgen kauft FLEX nach bestätigtem Zahlungseingang. In der Vorbereitung und Simulation erfolgt keine Zahlung oder Bestellung."
-        ],
-        [
-          "Verknüpfung mit MY SHIP und Kombirabatt",
-          "Sobald der Einkauf abgeschlossen und die koreanische Sendungsnummer verknüpft ist, sehen Sie Wareneingang und Versand in MY SHIP. Die Standardgebühr beträgt 2,99 USD plus 5,5 % des Warenwerts. Versandangebote mit verknüpften MY BUY-Kartons enthalten mindestens 1,00 USD Rabatt oder einen Nachlass für das Zusammenpacken nach dem Auspacken, sofern die Bedingungen erfüllt sind. Der Nachlass gilt für bis zu drei verknüpfte Kartons. Die tatsächlichen Beträge stehen im Versandangebot."
-        ]
-      ],
-      "sourcing": [
-        [
-          "Unternehmensbeschaffung bis zur Bestellung",
-          "Teilen Sie Produktspezifikationen, Zielmenge, gewünschten Liefertermin und Konditionen mit. Prüfen Sie Stückpreis, Mindestbestellmenge und Lieferzeit des ausländischen Anbieters sowie den vereinbarten Einkaufsservice vor der Bestellung. Unternehmen in Korea klären vorab, welche Unterlagen und Zuständigkeiten für die Einfuhr im eigenen Namen erforderlich sind."
-        ]
-      ],
-      "prep": [
-        [
-          "Plattformgerechte Vorbereitung und Versand",
-          "Erfassen Sie die erwarteten Artikel und Mengen und übermitteln Sie den Wareneingangsplan und die Produktetiketten für Amazon oder die jeweilige Plattform. Das Lager gleicht die tatsächlich eingegangenen und geprüften Mengen ab und etikettiert und verpackt nach den vereinbarten Vorgaben. Prüfen Sie nach dem Versand die Übergabe und das Arbeitsprotokoll."
-        ]
-      ],
-      "import": [
-        [
-          "Einfuhr über einen Partner und Lieferung in Korea",
-          "Nennen Sie Ware, Menge, Lieferadressen in Korea und Wunschtermin. Klären Sie bei Angebot und Vertrag mit dem Importpartner, wer als Einführer auftritt, welche Nachweise und Unterlagen nötig sind und welche Kosten, Zahlungs- und Lieferbedingungen gelten. Prüfen Sie Teillieferungen anhand der vereinbarten Termine und Mengen."
-        ]
-      ],
-      "recommerce": [
-        [
-          "Retourenprüfung und weitere Bearbeitung",
-          "Teilen Sie die erwartete Retourenmenge und die Prüfkriterien mit. Nach dem Mengen- und Zustandsabgleich werden Artikel als wiedereinlagerungsfähig, neu zu verpacken oder zurückgestellt eingestuft. Prüfen Sie die Gründe für zurückgestellte Artikel und die Kundenanweisungen und protokollieren Sie die Neuverpackung und das Ergebnis."
-        ]
+    ],
+    "sourcing": [
+      [
+        "海外商品の調達・購入見積もり",
+        "韓国の企業・個人は運用画面から見積もりを依頼できます。商品リンクと数量、または探したい品の型番・仕様・参考資料を送ります。企業は自社名義の輸入条件、個人は購入・受け取り条件を確認します。"
       ]
-    },
-    "fr": {
-      "e-shipping": [
-        [
-          "Gestion des opérations et accès au logiciel",
-          "En gestion déléguée, FLEX réalise en Corée les tâches convenues, de la réception et de la mesure des colis jusqu’à l’étiquetage, au tri, à l’emballage et à la remise au transporteur. Avec l’accès au logiciel, le prestataire logistique opère dans son propre entrepôt avec ses équipes. La mise en place fait l’objet d’une consultation et d’un contrat distincts précisant les droits d’accès, les intégrations et les tarifs."
-        ],
-        [
-          "De la saisie de la commande à la remise au transporteur",
-          "En saisie manuelle, ajoutez les articles un par un. Dans Excel, utilisez une ligne par article avec le même numéro de commande. Le destinataire, l’adresse et la devise restent identiques pour la commande. Renseignez la quantité, la valeur déclarée unitaire et l’origine pour chaque article. Dans le WMS, contrôlez la réception, les mesures, les étiquettes, l’association BAG–MAWB, l’emballage et la remise."
-        ],
-        [
-          "Données pour la déclaration d’exportation",
-          "Vous pouvez préparer les données de commande, d’article et de transport nécessaires à la déclaration d’exportation et au manifeste de fret aérien. Confirmez lors de la mise en place qui dépose la déclaration et quelles démarches sont prises en charge."
-        ]
-      ],
-      "my-ship": [
-        [
-          "Envoi individuel, groupage ou choix après réception",
-          "Attendez que le service soit disponible et que l’adresse de l’entrepôt et votre numéro de réception personnel apparaissent dans le tableau de bord avant d’envoyer des articles. Enregistrez le suivi du colis en Corée et son contenu. L’envoi individuel concerne un seul colis, le groupage en réunit plusieurs. Vous pouvez aussi faire votre choix depuis l’espace de stockage après réception."
-        ],
-        [
-          "Réception, contrôle et emballage",
-          "L’envoi individuel est préparé dès réception et lorsque les conditions de traitement sont réunies. Le groupage est pris en charge une fois tous les colis reçus et contrôlés. Retrouvez dans la gestion des commandes les options choisies, comme le groupage avec ou sans cartons d’origine, le réemballage individuel et les photos de base."
-        ],
-        [
-          "Frais d’entrepôt et de transport international",
-          "Le stockage est gratuit pendant 45 jours, puis coûte 0,90 USD par carton et par jour. Par carton, le groupage avec carton d’origine coûte 1,80 USD, le groupage après déballage et le réemballage individuel coûtent chacun 2,70 USD, et les photos de base coûtent 1,35 USD. Après emballage et mesure, vérifiez le transporteur et le devis final. Le supplément carburant UPS est inclus au coût réel dans le devis à régler d’avance. Les droits et taxes facturés séparément à destination sont à la charge du destinataire."
-        ]
-      ],
-      "my-buy": [
-        [
-          "Demande d’achat, validation du devis et paiement",
-          "Indiquez le lien de l’article coréen, les options et la quantité. Vérifiez le prix des articles, la livraison en Corée et les frais de service avant de valider le devis. Pour une commande réelle, FLEX achète après confirmation du paiement. Les écrans de préparation et de simulation ne déclenchent ni paiement ni achat."
-        ],
-        [
-          "Lien avec MY SHIP et remise combinée",
-          "Une fois l’achat effectué et le suivi en Corée associé, la réception et l’expédition sont visibles dans MY SHIP. Les frais standard sont de 2,99 USD plus 5,5 % du prix des articles. Un devis d’expédition comprenant des cartons liés à MY BUY donne droit à une remise d’au moins 1,00 USD ou, selon les conditions, à une réduction des frais de groupage après déballage pour trois cartons liés au maximum. Vérifiez la remise et le transport international dans le devis d’expédition."
-        ]
-      ],
-      "sourcing": [
-        [
-          "De la recherche de fournisseurs à la commande",
-          "Indiquez les caractéristiques du produit, la quantité visée, l’échéance et les conditions souhaitées. Vérifiez le prix unitaire, le minimum de commande, les délais et le périmètre du service avant de commander auprès du fournisseur étranger. Les entreprises coréennes vérifient au préalable les documents et responsabilités d’une importation en leur nom."
-        ]
-      ],
-      "prep": [
-        [
-          "Préparation pour la plateforme et suivi de l’expédition",
-          "Enregistrez les produits et quantités attendus, puis transmettez le plan de réception et les étiquettes d’Amazon ou de la plateforme concernée. L’entrepôt rapproche les quantités reçues et contrôlées, puis étiquette et emballe selon les consignes convenues. Après expédition, vérifiez la remise au transporteur et le relevé des opérations."
-        ]
-      ],
-      "import": [
-        [
-          "Importation par un partenaire et livraison en Corée",
-          "Communiquez les articles, les quantités, les adresses de livraison en Corée et les dates souhaitées. Au stade du devis et du contrat, confirmez avec le partenaire qui est l’importateur, les certifications et documents requis, les coûts, le paiement et les modalités de livraison. Pour les livraisons échelonnées, rapprochez dates et quantités des conditions convenues."
-        ]
-      ],
-      "recommerce": [
-        [
-          "Contrôle des retours et suites à donner",
-          "Indiquez les quantités de retour prévues et les critères de contrôle. Après vérification des quantités et de l’état des articles, classez-les en trois catégories : remise en stock possible, réemballage requis ou mise en attente. Vérifiez les motifs de mise en attente et les instructions du client, puis consignez les opérations de réemballage et leurs résultats."
-        ]
+    ],
+    "prep": [
+      [
+        "入庫予定の登録と作業確認",
+        "運用画面でプラットフォーム、SKU、数量、到着予定日を登録します。受付後、箱ごとの入庫ラベルを印刷し、必要な商品ラベルを添付します。入庫・作業状況で検品、ラベル、梱包、出荷を追跡し、利用履歴・精算で完了数量を照合します。"
       ]
-    },
-    "es": {
-      "e-shipping": [
-        [
-          "Gestión operativa y acceso al software",
-          "En la modalidad de gestión operativa, FLEX realiza en Corea las tareas acordadas de recepción, medición, etiquetado, clasificación, embalaje y entrega al transportista. Con el acceso al software, la empresa logística trabaja en sus propias instalaciones y con su personal. Se requiere una consulta y un contrato aparte para acordar permisos, integraciones y tarifas."
-        ],
-        [
-          "Del registro del pedido a la entrega al transportista",
-          "En el registro manual, añade los artículos uno por uno. En Excel, usa una fila por artículo con el mismo número de pedido. Mantén el destinatario, la dirección y la moneda en todo el pedido. Indica la cantidad, el valor unitario declarado y el origen de cada artículo. Revisa en el WMS la recepción, las medidas, las etiquetas, la vinculación de BAG y MAWB, el embalaje y la entrega."
-        ],
-        [
-          "Datos para la declaración de exportación",
-          "Puedes preparar los datos del pedido, los artículos y el transporte necesarios para la declaración de exportación y el manifiesto de carga aérea. Confirma durante la consulta quién presenta la declaración y qué gestiones se incluyen."
-        ]
-      ],
-      "my-ship": [
-        [
-          "Envío individual, agrupado o decisión tras la recepción",
-          "Espera a que el servicio esté disponible y aparezcan la dirección del almacén y el número de casillero en el panel antes de enviar mercancía. Registra el número de seguimiento en Corea y los artículos. El envío individual comprende un paquete y el agrupado reúne varios. Si prefieres decidir después, solicita el envío desde el inventario una vez recibido el paquete."
-        ],
-        [
-          "Recepción, inspección y embalaje",
-          "El envío individual se prepara cuando el paquete se recibe y reúne las condiciones de trabajo. El agrupado se tramita una vez recibidos e inspeccionados todos los paquetes. En Gestión de pedidos puedes consultar la agrupación con o sin las cajas originales, el reembalaje individual y las fotos básicas solicitadas."
-        ],
-        [
-          "Tarifas de almacén y transporte internacional",
-          "El almacenamiento es gratuito durante 45 días y luego cuesta 0,90 USD por caja y día. Por caja, la agrupación con caja original cuesta 1,80 USD, la agrupación tras desembalar y el reembalaje individual cuestan 2,70 USD cada uno, y las fotos básicas cuestan 1,35 USD. Tras el embalaje y la medición, revisa el transportista y el presupuesto final. El recargo de combustible de UPS se incluye a coste real en el presupuesto de pago anticipado. Los aranceles e impuestos que se cobren por separado en destino corren a cargo del destinatario."
-        ]
-      ],
-      "my-buy": [
-        [
-          "Solicitud de compra, aprobación y pago",
-          "Introduce el enlace del producto coreano, las opciones y la cantidad. Revisa el precio, el envío dentro de Corea y la comisión antes de aprobar el presupuesto. Para pedidos reales, FLEX compra tras confirmar el pago. Las pantallas de preparación y simulación no realizan cobros ni compras."
-        ],
-        [
-          "Vinculación con MY SHIP y descuento combinado",
-          "Después de la compra y de vincular el seguimiento en Corea, puedes ver en MY SHIP la recepción y el envío. La tarifa estándar es de 2,99 USD más el 5,5 % del precio de los productos. Un presupuesto de envío con cajas vinculadas a MY BUY incluye un descuento mínimo de 1,00 USD o, si se cumplen las condiciones, una rebaja en la agrupación tras desembalar hasta tres cajas vinculadas. Consulta el presupuesto de envío para ver el descuento aplicado y el flete internacional."
-        ]
-      ],
-      "sourcing": [
-        [
-          "Del aprovisionamiento empresarial al pedido",
-          "Indica las especificaciones, cantidad prevista, plazo y condiciones deseadas. Revisa el precio unitario, el pedido mínimo, los plazos del proveedor extranjero y el alcance del servicio antes de cursar el pedido. Las empresas coreanas deben comprobar de antemano los documentos y las responsabilidades para importar a su nombre."
-        ]
-      ],
-      "prep": [
-        [
-          "Preparación para la plataforma y salida",
-          "Registra los productos y cantidades previstos y envía el plan de entrada y las etiquetas de Amazon o de la plataforma correspondiente. El almacén coteja las cantidades recibidas e inspeccionadas y etiqueta y embala según lo acordado. Una vez expedido el pedido, revisa la entrega al transportista y el registro de trabajos."
-        ]
-      ],
-      "import": [
-        [
-          "Importación mediante un socio y entrega en Corea",
-          "Indica los productos, cantidades, direcciones de entrega en Corea y fechas deseadas. Al revisar el presupuesto y el contrato, confirma con el socio quién figura como importador, las certificaciones y documentos necesarios, los costes, el pago y las condiciones de entrega. Contrasta las entregas parciales con las fechas y cantidades acordadas."
-        ]
-      ],
-      "recommerce": [
-        [
-          "Inspección de devoluciones y tratamiento posterior",
-          "Indica las cantidades previstas y los criterios de inspección. Tras cotejar las unidades recibidas y su estado, clasifícalas para reincorporación al inventario, reembalaje o tratamiento pendiente. Revisa el motivo de los casos pendientes y las instrucciones del cliente, y registra el trabajo de reembalaje y su resultado."
-        ]
+    ],
+    "import": [
+      [
+        "提携輸入の見積もりと韓国内納品",
+        "韓国企業は運用画面に商品・数量・納品先・希望日を入力して見積もりを依頼します。提携輸入業者、輸入者名義、書類・納品条件を見積もりと契約で確認し、進捗と分割納品ごとの日程・数量を確認します。"
       ]
-    },
-    "ru": {
-      "e-shipping": [
-        [
-          "Операционное сопровождение и доступ к системе",
-          "При операционном сопровождении FLEX выполняет в Корее согласованные работы: приёмку, измерение, маркировку, сортировку, упаковку и передачу перевозчику. При доступе к системе логистическая компания использует собственный склад и персонал. Подключение требует отдельной консультации и договора, в котором согласуются права доступа, интеграции и стоимость."
-        ],
-        [
-          "От регистрации заказа до передачи перевозчику",
-          "При ручном вводе добавляйте товары отдельными позициями. В Excel указывайте каждую позицию отдельной строкой с тем же номером заказа. Получатель, адрес и валюта должны совпадать в пределах заказа. Количество, заявленную стоимость за единицу и страну происхождения указывайте по каждой позиции. В WMS можно проверить приёмку, измерения, этикетки, привязку BAG и MAWB, упаковку и передачу."
-        ],
-        [
-          "Данные для экспортного декларирования",
-          "Можно подготовить данные о заказах, товарах и перевозке для экспортной декларации и авиационного грузового манифеста. На консультации уточните, кто подаёт декларацию и какие действия входят в сопровождение."
-        ]
-      ],
-      "my-ship": [
-        [
-          "Отдельная отправка, объединение или выбор после приёмки",
-          "Отправляйте товары только после открытия сервиса и появления адреса склада и персонального номера получателя в личном кабинете. Зарегистрируйте корейский трек-номер и данные о товарах. Отдельная отправка предназначена для одной посылки, объединение — для нескольких. Если решение отложено, оформите отправку из списка складских остатков после приёмки."
-        ],
-        [
-          "Приёмка, проверка и упаковка",
-          "Отдельную отправку готовят после приёмки посылки и выполнения условий обработки. Объединённую отправку принимают в работу после приёмки и проверки всех зарегистрированных посылок. Объединение с сохранением коробок или после распаковки, перепаковку одной посылки и базовые фото можно проверить в управлении заказами."
-        ],
-        [
-          "Складские услуги и международная доставка",
-          "Первые 45 дней хранения бесплатны, далее — 0,90 USD за коробку в день. За коробку: объединение с сохранением оригинальной упаковки — 1,80 USD, объединение после распаковки и отдельная перепаковка — по 2,70 USD, базовые фото — 1,35 USD. После упаковки и измерения проверьте перевозчика и окончательный расчёт. Топливная надбавка UPS включается в предложение к предоплате по фактической стоимости. Отдельно начисленные в стране назначения пошлины и налоги оплачивает получатель."
-        ]
-      ],
-      "my-buy": [
-        [
-          "Заявка на покупку, согласование и оплата",
-          "Укажите ссылку на корейский товар, параметры и количество. Перед согласованием проверьте стоимость товара, доставку по Корее и комиссию. Для реальных заказов FLEX приступает к покупке после подтверждения оплаты. Экраны подготовки и учебного режима не принимают платежи и не размещают заказы."
-        ],
-        [
-          "Связь с MY SHIP и скидка",
-          "Когда товар куплен и корейский трек-номер привязан, приёмка и доставка отображаются в MY SHIP. Стандартная комиссия — 2,99 USD плюс 5,5 % стоимости товаров. В расчёте доставки с коробками из MY BUY предусмотрена скидка не менее 1,00 USD либо, при соблюдении условий, скидка на объединение после распаковки для не более чем трёх связанных коробок. Фактическую скидку и стоимость международной доставки смотрите в расчёте."
-        ]
-      ],
-      "sourcing": [
-        [
-          "От подбора поставщика до заказа",
-          "Укажите характеристики товара, желаемый объём, срок и условия. До размещения заказа согласуйте цену за единицу, минимальную партию, сроки иностранного поставщика и объём услуг по закупке. Корейским компаниям следует заранее выяснить, какие документы нужны для ввоза от своего имени и кто за них отвечает."
-        ]
-      ],
-      "prep": [
-        [
-          "Подготовка к приёмке на платформе и отгрузка",
-          "Зарегистрируйте ожидаемые товары и количество, передайте план поставки и товарные этикетки Amazon или другой платформы. Склад сверит принятое и проверенное количество и выполнит маркировку и упаковку по согласованным требованиям. После отгрузки проверьте передачу перевозчику и журнал работ."
-        ]
-      ],
-      "import": [
-        [
-          "Импорт через партнёра и доставка по Корее",
-          "Сообщите перечень товаров, количество, адреса доставки в Корее и желаемые даты. На этапе расчёта и договора уточните у партнёра, кто является импортёром, какие документы и сертификаты нужны, а также стоимость, порядок оплаты и условия доставки. Частичные поставки сверяйте с согласованными датами и количеством."
-        ]
-      ],
-      "recommerce": [
-        [
-          "Проверка возвратов и дальнейшая обработка",
-          "Сообщите ожидаемое количество возвратов и критерии проверки. После сверки количества и состояния разделите товары на пригодные к возврату на склад, требующие перепаковки и отложенные. Уточните причины приостановки и указания клиента, затем зафиксируйте работы по перепаковке и их результат."
-        ]
+    ],
+    "recommerce": [
+      [
+        "FLEXによる返品検品と結果確認",
+        "返品予定数と判定基準を担当者へ伝えます。FLEXがWMSで入庫と状態・写真を確認し、再入庫可、再梱包、保留に分類します。結果と次の対応は担当者から案内します。顧客用RECOMMERCE画面は未提供です。"
       ]
-    }
-  };
+    ]
+  },
+  "zh-CN": {
+    "e-shipping": [
+      [
+        "使用审批与运营模式",
+        "韩国及海外企业可在申请时选择现场运营代办或WMS租用。代办由FLEX按约定处理韩国始发地作业。租用获批后，可自行处理本公司货物的收货、称重、标签和按目的国分拣。"
+      ],
+      [
+        "MAWB、出口文件与现场作业",
+        "获批后可在E-SHIPPING WMS管理MAWB并准备出口及运输文件。尚未接入向主管机构直接申报。现场作业菜单仅供租用客户。多件商品可逐项添加，或在Excel中使用相同订单号、每种商品一行。"
+      ],
+      [
+        "白标门户与下级客户管理",
+        "可在使用申请时或获批后从WMS单独申请白标门户。FLEX开通并指定管理员后，该账号才显示下级客户管理。受邀客户在专属门户登记并查看自己的订单和文件。"
+      ]
+    ],
+    "my-ship": [
+      [
+        "登记在韩国购买的商品",
+        "显示韩国仓库地址和专属邮箱号后，将其设为卖家配送地址。手动填写韩国国内运单号和商品，或核对订单截图识别的信息后登记。可选择单件直发、合箱发货，或入库后从我的仓储申请。"
+      ],
+      [
+        "入库、验货与打包",
+        "满足入库和作业条件后，系统为单件直发准备出库申请。合并发货在所有包裹入库并完成验货后受理。保留原箱合箱、拆箱合箱、单件重新包装和基础拍照等项目可在订单管理中查看。"
+      ],
+      [
+        "仓库作业费与国际运费",
+        "仓储前45天免费，此后每箱每天0.90美元。每箱保留原箱合箱1.80美元，拆箱合箱和单件重新包装各2.70美元，基础拍照1.35美元。打包和测量后请确认承运商和最终报价。UPS 燃油附加费按实际成本计入预付报价。目的地另行征收的关税和税费由收件人承担。"
+      ]
+    ],
+    "my-buy": [
+      [
+        "申请代购韩国商品",
+        "提交韩国商品链接、规格和数量，确认商品、韩国境内运费及代购服务报价。正式订单在确认付款后由FLEX购买。需要国际配送时，在个人资料中启用MY SHIP；登记韩国国内运单后可转入MY SHIP入库并安排海外配送。"
+      ],
+      [
+        "关联 MY SHIP 与组合优惠",
+        "采购完成并关联韩国境内运单后，可在 MY SHIP 查询入库和配送。标准代购费为2.99美元加商品金额的5.5%。含 MY BUY 关联箱的配送报价可享至少1.00美元优惠，或按条件减免拆箱合箱费，最多适用3个关联箱。实际优惠和国际运费以配送报价为准。"
+      ]
+    ],
+    "sourcing": [
+      [
+        "海外商品寻源与采购报价",
+        "韩国企业与个人可在工作区申请报价。有商品链接时填写链接及数量；需要寻源时提交型号、规格和资料。企业确认以本公司名义进口的条件，个人确认个人购买与收货条件。"
+      ]
+    ],
+    "prep": [
+      [
+        "登记来货计划并查看作业",
+        "在工作区登记平台、SKU、数量和预计到货日期。受理后打印每箱收货标签并上传所需商品标签。通过入库和作业状态查看验货、贴标、包装及出库进度，在使用和结算中核对完成数量。"
+      ]
+    ],
+    "import": [
+      [
+        "合作进口报价及韩国国内交付",
+        "韩国企业在工作区提交商品、数量、交付地址和日期以申请报价。确认合作进口商、进口主体、文件与交付条件后跟踪进度。分批交付时，按批核对日期和数量。"
+      ]
+    ],
+    "recommerce": [
+      [
+        "FLEX退货验货与结果",
+        "向联系人提供预计退货数量与判定标准。FLEX在WMS中接收入库，记录商品状态与照片，并分为可重新入库、需重新包装、暂缓处理。结果和后续由联系人告知。客户工作区暂未开放该功能。"
+      ]
+    ]
+  },
+  "zh-TW": {
+    "e-shipping": [
+      [
+        "使用審核與營運模式",
+        "韓國及海外企業可在申請時選擇現場營運代辦或WMS租用。代辦由FLEX按約定處理韓國出發地作業。租用獲准後，可自行處理自家貨物的入庫、稱重、標籤和按目的國分揀。"
+      ],
+      [
+        "MAWB、出口文件與現場作業",
+        "獲准後可在E-SHIPPING WMS管理MAWB及準備出口、運輸文件。尚未連線至主管機關直接申報。現場作業選單僅供租用客戶。多項商品可逐項新增，或在Excel以同一訂單編號分列輸入。"
+      ],
+      [
+        "白標入口與下游客戶管理",
+        "可於使用申請時或核准後從WMS另行申請白標入口。FLEX開設並指定管理員後，該帳號才會看到下游客戶管理。受邀客戶在專屬入口登記並查看自己的訂單及文件。"
+      ]
+    ],
+    "my-ship": [
+      [
+        "登錄在韓國購買的商品",
+        "顯示韓國倉庫地址及專屬信箱編號後，將其設為賣家寄送地址。可手動填寫韓國國內運單與品項，或核對訂單截圖辨識的資料後登錄。可選單箱直寄、合箱寄送，或入庫後從我的儲存空間申請。"
+      ],
+      [
+        "入庫、驗貨與包裝",
+        "入庫及作業條件齊備後，單件直寄會準備出貨申請。集運則在所有包裹入庫並完成驗貨後受理。保留原箱合箱、拆箱合箱、單件重新包裝及基本拍照等項目，可在訂單管理查看。"
+      ],
+      [
+        "倉儲作業費與國際運費",
+        "寄存前45天免費，之後每箱每天0.90美元。每箱保留原箱合箱1.80美元，拆箱合箱及單件重新包裝各2.70美元，基本拍照1.35美元。包裝計量後請確認承運商及最終報價。UPS 燃油附加費按實際成本列入預付報價。目的地另收的關稅及稅費由收件人負擔。"
+      ]
+    ],
+    "my-buy": [
+      [
+        "申請代購韓國商品",
+        "提交韓國商品連結、選項及數量，確認商品、韓國境內運費與代購報價。實際訂單經付款確認後由FLEX購買。需要海外寄送時，也請在個人資料啟用MY SHIP，登錄韓國國內運單後即可接續入庫與海外配送。"
+      ],
+      [
+        "連結 MY SHIP 與組合優惠",
+        "採購完成並連結韓國境內運單後，可在 MY SHIP 查看入庫及配送。標準代購費為2.99美元加商品款的5.5%。含 MY BUY 連結箱的配送報價可享至少1.00美元優惠，或依條件減免拆箱合箱費，最多適用3個連結箱。實際優惠及國際運費以配送報價為準。"
+      ]
+    ],
+    "sourcing": [
+      [
+        "海外商品尋源與採購報價",
+        "韓國企業與個人可在工作區申請報價。已有商品連結時填寫連結與數量；需要尋源時可提供型號、規格及參考資料。企業確認以自家名義進口的條件，個人則確認購買與收貨條件。"
+      ]
+    ],
+    "prep": [
+      [
+        "登錄進貨計畫及查看作業",
+        "在工作區登錄平台、SKU、數量與預計到貨日。受理後列印每箱入庫標籤並附上所需商品標籤。於入庫與作業狀態查看驗貨、貼標、包裝及出庫，並於使用與結算核對完成數量。"
+      ]
+    ],
+    "import": [
+      [
+        "合作進口報價與韓國國內交付",
+        "韓國企業在工作區提供商品、數量、交付地址與日期申請報價。確認合作進口商、進口人名義、文件與交付條件後追蹤進度。分批交付請逐批核對日期及數量。"
+      ]
+    ],
+    "recommerce": [
+      [
+        "FLEX退貨驗貨與結果",
+        "請向聯絡人提供預計退貨量與判定標準。FLEX在WMS入庫並記錄商品狀態與照片，分類為可重新入庫、需重新包裝或暫緩。結果與後續由聯絡人通知。目前尚未開放客戶工作區。"
+      ]
+    ]
+  },
+  "de": {
+    "e-shipping": [
+      [
+        "Freigabe und Betriebsmodelle",
+        "Unternehmen in Korea und im Ausland wählen bei der Anmeldung Lagerbetrieb durch FLEX oder WMS-Miete. FLEX übernimmt die vereinbarten Arbeiten in Korea. Nach Freigabe kann Ihr Team eigene Sendungen annehmen, wiegen, etikettieren und nach Zielland sortieren."
+      ],
+      [
+        "MAWB, Exportdokumente und Lagerarbeit",
+        "Nach der Freigabe verwalten Sie MAWB und erstellen Export- und Transportdokumente im WMS. Die direkte Übermittlung an Behörden ist noch nicht verfügbar. Lagerfunktionen sind Mietkunden vorbehalten. Erfassen Sie Artikel einzeln oder in Excel je Zeile unter derselben Auftragsnummer."
+      ],
+      [
+        "White-Label-Portal und Kundenverwaltung",
+        "Das White-Label-Portal können Sie bei der Anmeldung oder später im WMS beantragen. Erst nach Einrichtung und Zuweisung durch FLEX sieht der Administrator die Kundenverwaltung. Eingeladene Kunden verwalten dort ihre eigenen Aufträge und Dokumente."
+      ]
+    ],
+    "my-ship": [
+      [
+        "In Korea gekaufte Waren erfassen",
+        "Nutzen Sie die koreanische Lageradresse und Ihre Postfachnummer, sobald beide angezeigt werden. Geben Sie die Inlandssendungsnummer und Artikel ein oder prüfen Sie die aus einem Bestell-Screenshot gelesenen Daten. Wählen Sie Einzelversand, Sammelversand oder entscheiden Sie nach der Einlagerung."
+      ],
+      [
+        "Wareneingang, Prüfung und Verpackung",
+        "Sobald die Ware eingegangen ist und die Arbeitsbedingungen erfüllt sind, wird der Einzelversand vorbereitet. Sammelversand wird angenommen, sobald alle Pakete eingegangen und geprüft sind. In der Auftragsverwaltung sehen Sie die gewählten Leistungen wie Bündelung mit oder ohne Originalkartons, Neuverpackung einzelner Pakete und einfache Fotos."
+      ],
+      [
+        "Lagergebühren und internationale Frachtkosten",
+        "Die ersten 45 Lagertage sind kostenlos, danach kostet die Lagerung 0,90 USD pro Karton und Tag. Pro Karton kosten Sammelversand mit Originalkarton 1,80 USD, Sammelversand nach Auspacken und Einzel-Neuverpackung jeweils 2,70 USD sowie einfache Fotos 1,35 USD. Prüfen Sie nach Verpackung und Vermessung den Frachtführer und das endgültige Angebot. Der UPS-Treibstoffzuschlag ist zum tatsächlichen Betrag im Vorauszahlungsangebot enthalten. Gesondert berechnete Zölle und Steuern am Zielort trägt der Empfänger."
+      ]
+    ],
+    "my-buy": [
+      [
+        "Kauf in Korea beauftragen",
+        "Senden Sie Link, Variante und Menge und prüfen Sie das Angebot für Ware, Inlandsversand und Einkaufsservice. Bei echten Aufträgen kauft FLEX nach Zahlungseingang. Aktivieren Sie für den Auslandsversand MY SHIP im Profil, damit die Bestellung nach Erfassung der Inlandssendungsnummer übernommen werden kann."
+      ],
+      [
+        "Verknüpfung mit MY SHIP und Kombirabatt",
+        "Sobald der Einkauf abgeschlossen und die koreanische Sendungsnummer verknüpft ist, sehen Sie Wareneingang und Versand in MY SHIP. Die Standardgebühr beträgt 2,99 USD plus 5,5 % des Warenwerts. Versandangebote mit verknüpften MY BUY-Kartons enthalten mindestens 1,00 USD Rabatt oder einen Nachlass für das Zusammenpacken nach dem Auspacken, sofern die Bedingungen erfüllt sind. Der Nachlass gilt für bis zu drei verknüpfte Kartons. Die tatsächlichen Beträge stehen im Versandangebot."
+      ]
+    ],
+    "sourcing": [
+      [
+        "Angebot für Beschaffung oder Kauf im Ausland",
+        "Unternehmen und Privatpersonen in Korea können im Arbeitsbereich ein Angebot anfordern. Senden Sie Produktlink und Menge oder Modell, Spezifikationen und Referenzen. Unternehmen prüfen die Einfuhrbedingungen im eigenen Namen, Privatpersonen die Kauf- und Lieferbedingungen."
+      ]
+    ],
+    "prep": [
+      [
+        "Wareneingang anmelden und Arbeit prüfen",
+        "Melden Sie Plattform, SKU, Menge und erwartete Ankunft im Arbeitsbereich an. Drucken Sie pro Karton ein Wareneingangsetikett und fügen Sie erforderliche Artikeletiketten hinzu. Verfolgen Sie Prüfung, Etikettierung, Verpackung und Versand und prüfen Sie erledigte Mengen in der Abrechnung."
+      ]
+    ],
+    "import": [
+      [
+        "Partnerimport und Lieferung in Korea",
+        "Unternehmen in Korea fordern im Arbeitsbereich ein Angebot mit Ware, Menge, Lieferadresse und Termin an. Prüfen Sie Partner, Importeur, Unterlagen und Lieferbedingungen im Angebot und Vertrag. Vergleichen Sie bei Teillieferungen Termine und Mengen je Lieferung."
+      ]
+    ],
+    "recommerce": [
+      [
+        "Retourenprüfung und Ergebnis durch FLEX",
+        "Teilen Sie Rücksendemengen und Prüfkriterien mit. FLEX erfasst die Retouren im WMS, hält Zustand und Fotos fest und stuft sie zur Wiedereinlagerung, Neuverpackung oder Zurückstellung ein. Ergebnisse erhalten Sie von Ihrem Ansprechpartner. Ein Kundenbereich für RECOMMERCE ist noch nicht verfügbar."
+      ]
+    ]
+  },
+  "fr": {
+    "e-shipping": [
+      [
+        "Validation et modes de fonctionnement",
+        "Les entreprises en Corée ou à l’étranger choisissent la gestion des opérations ou la location du WMS. FLEX assure les opérations convenues en Corée. Après validation de la location, votre équipe réceptionne, pèse, étiquette et trie ses propres envois par destination."
+      ],
+      [
+        "MAWB, documents d’exportation et opérations",
+        "Après validation, gérez le MAWB et préparez les documents d’exportation et de transport dans le WMS. La transmission directe aux autorités n’est pas encore reliée. Les opérations d’entrepôt sont réservées aux locataires. Ajoutez chaque article séparément ou utilisez une ligne Excel par article sous le même numéro de commande."
+      ],
+      [
+        "Portail en marque blanche et gestion des clients",
+        "Demandez un portail en marque blanche avec votre dossier ou plus tard dans le WMS. La gestion des clients s’ouvre au compte désigné par FLEX après création du portail. Les clients invités y gèrent leurs propres commandes et documents."
+      ]
+    ],
+    "my-ship": [
+      [
+        "Enregistrer les achats en Corée",
+        "Lorsque l’adresse de l’entrepôt coréen et votre numéro de boîte apparaissent, utilisez-les pour la livraison du vendeur. Saisissez le suivi local et les articles ou vérifiez les données extraites d’une capture de commande. Choisissez l’envoi direct, le regroupement ou l’expédition après stockage."
+      ],
+      [
+        "Réception, contrôle et emballage",
+        "L’envoi individuel est préparé dès réception et lorsque les conditions de traitement sont réunies. Le groupage est pris en charge une fois tous les colis reçus et contrôlés. Retrouvez dans la gestion des commandes les options choisies, comme le groupage avec ou sans cartons d’origine, le réemballage individuel et les photos de base."
+      ],
+      [
+        "Frais d’entrepôt et de transport international",
+        "Le stockage est gratuit pendant 45 jours, puis coûte 0,90 USD par carton et par jour. Par carton, le groupage avec carton d’origine coûte 1,80 USD, le groupage après déballage et le réemballage individuel coûtent chacun 2,70 USD, et les photos de base coûtent 1,35 USD. Après emballage et mesure, vérifiez le transporteur et le devis final. Le supplément carburant UPS est inclus au coût réel dans le devis à régler d’avance. Les droits et taxes facturés séparément à destination sont à la charge du destinataire."
+      ]
+    ],
+    "my-buy": [
+      [
+        "Demander un achat en Corée",
+        "Envoyez le lien, la variante et la quantité, puis vérifiez le devis de l’achat, de la livraison locale et du service. Pour une commande réelle, FLEX achète après confirmation du paiement. Pour expédier à l’étranger, activez MY SHIP dans votre profil. Après saisie du suivi local, la commande peut y être réceptionnée et expédiée."
+      ],
+      [
+        "Lien avec MY SHIP et remise combinée",
+        "Une fois l’achat effectué et le suivi en Corée associé, la réception et l’expédition sont visibles dans MY SHIP. Les frais standard sont de 2,99 USD plus 5,5 % du prix des articles. Un devis d’expédition comprenant des cartons liés à MY BUY donne droit à une remise d’au moins 1,00 USD ou, selon les conditions, à une réduction des frais de groupage après déballage pour trois cartons liés au maximum. Vérifiez la remise et le transport international dans le devis d’expédition."
+      ]
+    ],
+    "sourcing": [
+      [
+        "Devis pour achat ou sourcing à l’étranger",
+        "Les entreprises et les particuliers en Corée peuvent demander un devis dans l’espace de travail. Envoyez le lien et la quantité ou indiquez le modèle, les caractéristiques et les références recherchées. Les entreprises vérifient les conditions d’importation à leur nom, les particuliers celles de l’achat et de la livraison."
+      ]
+    ],
+    "prep": [
+      [
+        "Enregistrer la réception et suivre les opérations",
+        "Enregistrez la plateforme, le SKU, la quantité et la date d’arrivée dans l’espace de travail. Imprimez une étiquette de réception par carton et joignez les étiquettes produit nécessaires. Suivez le contrôle, l’étiquetage, l’emballage et l’expédition, puis vérifiez les quantités dans la facturation."
+      ]
+    ],
+    "import": [
+      [
+        "Devis d’importation partenaire et livraison en Corée",
+        "Les entreprises en Corée demandent un devis en indiquant les produits, quantités, adresses et dates. Vérifiez le partenaire importateur, le nom de l’importateur, les documents et les modalités de livraison. Contrôlez les dates et quantités en cas de livraisons fractionnées."
+      ]
+    ],
+    "recommerce": [
+      [
+        "Contrôle des retours et résultats par FLEX",
+        "Indiquez à votre interlocuteur les volumes de retour et les critères de contrôle. FLEX réceptionne, relève l’état et prend des photos dans le WMS, puis classe les articles à remettre en stock, à reconditionner ou à mettre en attente. Votre interlocuteur vous communique les résultats. L’espace client dédié n’est pas encore disponible."
+      ]
+    ]
+  },
+  "es": {
+    "e-shipping": [
+      [
+        "Aprobación y modalidades",
+        "Las empresas de Corea y del extranjero eligen entre delegar las operaciones o alquilar el WMS. FLEX realiza las tareas acordadas en Corea. Tras aprobarse el alquiler, tu equipo recibe, pesa, etiqueta y clasifica sus propios envíos por destino."
+      ],
+      [
+        "MAWB, documentos de exportación y almacén",
+        "Tras la aprobación, usa el WMS para gestionar el MAWB y preparar documentos de exportación y transporte. El envío directo a autoridades aún no está conectado. Las operaciones de almacén están disponibles para clientes de alquiler. Añade cada artículo por separado o usa una fila de Excel por artículo con el mismo número de pedido."
+      ],
+      [
+        "Portal de marca blanca y gestión de clientes",
+        "Solicita el portal de marca blanca con tu alta o más adelante desde el WMS. FLEX crea el portal y habilita la gestión de clientes para el administrador designado. Los clientes invitados gestionan allí sus propios pedidos y documentos."
+      ]
+    ],
+    "my-ship": [
+      [
+        "Registrar compras en Corea",
+        "Cuando aparezcan la dirección del almacén coreano y tu número de buzón, úsalos como destino del vendedor. Registra el seguimiento nacional y los productos manualmente o revisa lo leído de una captura. Elige envío directo, agrupado o decide después desde tu almacén."
+      ],
+      [
+        "Recepción, inspección y embalaje",
+        "El envío individual se prepara cuando el paquete se recibe y reúne las condiciones de trabajo. El agrupado se tramita una vez recibidos e inspeccionados todos los paquetes. En Gestión de pedidos puedes consultar la agrupación con o sin las cajas originales, el reembalaje individual y las fotos básicas solicitadas."
+      ],
+      [
+        "Tarifas de almacén y transporte internacional",
+        "El almacenamiento es gratuito durante 45 días y luego cuesta 0,90 USD por caja y día. Por caja, la agrupación con caja original cuesta 1,80 USD, la agrupación tras desembalar y el reembalaje individual cuestan 2,70 USD cada uno, y las fotos básicas cuestan 1,35 USD. Tras el embalaje y la medición, revisa el transportista y el presupuesto final. El recargo de combustible de UPS se incluye a coste real en el presupuesto de pago anticipado. Los aranceles e impuestos que se cobren por separado en destino corren a cargo del destinatario."
+      ]
+    ],
+    "my-buy": [
+      [
+        "Solicitar una compra en Corea",
+        "Envía el enlace, las opciones y la cantidad. Revisa el presupuesto del producto, el envío local y el servicio de compra. En pedidos reales, FLEX compra tras confirmar el pago. Activa MY SHIP en tu perfil para recibir y enviar el pedido al extranjero cuando se registre el seguimiento nacional."
+      ],
+      [
+        "Vinculación con MY SHIP y descuento combinado",
+        "Después de la compra y de vincular el seguimiento en Corea, puedes ver en MY SHIP la recepción y el envío. La tarifa estándar es de 2,99 USD más el 5,5 % del precio de los productos. Un presupuesto de envío con cajas vinculadas a MY BUY incluye un descuento mínimo de 1,00 USD o, si se cumplen las condiciones, una rebaja en la agrupación tras desembalar hasta tres cajas vinculadas. Consulta el presupuesto de envío para ver el descuento aplicado y el flete internacional."
+      ]
+    ],
+    "sourcing": [
+      [
+        "Presupuesto de búsqueda o compra en el extranjero",
+        "Empresas y particulares en Corea pueden solicitar presupuesto. Envía el enlace y la cantidad o indica el modelo, la especificación y las referencias del producto que buscas. Las empresas revisan las condiciones de importación a su nombre y los particulares las de compra y recepción."
+      ]
+    ],
+    "prep": [
+      [
+        "Registrar la recepción y consultar el trabajo",
+        "Registra la plataforma, el SKU, la cantidad y la fecha de llegada. Imprime una etiqueta de recepción por caja y adjunta las etiquetas de producto necesarias. Consulta la inspección, el etiquetado, el embalaje y la salida, y comprueba las cantidades en el historial y la liquidación."
+      ]
+    ],
+    "import": [
+      [
+        "Presupuesto de importación y entrega en Corea",
+        "Las empresas en Corea solicitan presupuesto indicando productos, cantidades, dirección y fechas. Confirma el importador asociado, el titular de la importación, los documentos y las condiciones de entrega. Comprueba fechas y cantidades de cada entrega parcial."
+      ]
+    ],
+    "recommerce": [
+      [
+        "Inspección de devoluciones y resultados de FLEX",
+        "Indica a tu contacto el volumen y los criterios de revisión. FLEX registra los retornos en el WMS, toma nota del estado y las fotos, y clasifica los artículos para reingreso, reembalaje o espera. Tu contacto informa de los resultados y pasos siguientes. El espacio de cliente de RECOMMERCE aún no está disponible."
+      ]
+    ]
+  },
+  "ru": {
+    "e-shipping": [
+      [
+        "Одобрение и режимы работы",
+        "Компании в Корее и за рубежом при подаче заявки выбирают услуги склада FLEX или аренду WMS. FLEX выполняет оговорённые операции в Корее. После одобрения аренды ваша команда принимает, взвешивает, маркирует и сортирует собственные отправления."
+      ],
+      [
+        "MAWB, экспортные документы и склад",
+        "После одобрения в WMS можно вести MAWB и готовить экспортные и транспортные документы. Прямая подача в ведомства пока не подключена. Складские операции доступны арендаторам. Позиции добавляются отдельно, в Excel — по одной строке на позицию под общим номером заказа."
+      ],
+      [
+        "Брендированный портал и управление клиентами",
+        "Брендированный портал можно запросить при подаче заявки или позже в WMS. После создания портала FLEX назначает администратора, которому становится доступно управление клиентами. Приглашённые клиенты видят свои заказы и документы."
+      ]
+    ],
+    "my-ship": [
+      [
+        "Регистрация покупок в Корее",
+        "Когда появятся адрес корейского склада и номер ячейки, укажите их продавцу. Введите трек-номер и товары или проверьте данные, извлечённые из снимка заказа. Выберите отдельную отправку, объединение посылок или оформление после поступления на склад."
+      ],
+      [
+        "Приёмка, проверка и упаковка",
+        "Отдельную отправку готовят после приёмки посылки и выполнения условий обработки. Объединённую отправку принимают в работу после приёмки и проверки всех зарегистрированных посылок. Объединение с сохранением коробок или после распаковки, перепаковку одной посылки и базовые фото можно проверить в управлении заказами."
+      ],
+      [
+        "Складские услуги и международная доставка",
+        "Первые 45 дней хранения бесплатны, далее — 0,90 USD за коробку в день. За коробку: объединение с сохранением оригинальной упаковки — 1,80 USD, объединение после распаковки и отдельная перепаковка — по 2,70 USD, базовые фото — 1,35 USD. После упаковки и измерения проверьте перевозчика и окончательный расчёт. Топливная надбавка UPS включается в предложение к предоплате по фактической стоимости. Отдельно начисленные в стране назначения пошлины и налоги оплачивает получатель."
+      ]
+    ],
+    "my-buy": [
+      [
+        "Заявка на покупку в Корее",
+        "Отправьте ссылку, параметры и количество, затем проверьте расчёт товара, доставки по Корее и услуги покупки. Для реальных заказов FLEX покупает после подтверждения оплаты. Для отправки за рубеж включите MY SHIP в профиле. После добавления корейского трек-номера заказ можно передать в MY SHIP."
+      ],
+      [
+        "Связь с MY SHIP и скидка",
+        "Когда товар куплен и корейский трек-номер привязан, приёмка и доставка отображаются в MY SHIP. Стандартная комиссия — 2,99 USD плюс 5,5 % стоимости товаров. В расчёте доставки с коробками из MY BUY предусмотрена скидка не менее 1,00 USD либо, при соблюдении условий, скидка на объединение после распаковки для не более чем трёх связанных коробок. Фактическую скидку и стоимость международной доставки смотрите в расчёте."
+      ]
+    ],
+    "sourcing": [
+      [
+        "Расчёт поиска и покупки товаров за рубежом",
+        "Компании и частные лица в Корее могут запросить расчёт в рабочем разделе. Укажите ссылку и количество либо пришлите модель, характеристики и примеры. Компании проверяют условия импорта от своего имени, частные лица — условия личной покупки и доставки."
+      ]
+    ],
+    "prep": [
+      [
+        "Планирование приёмки и контроль работ",
+        "Укажите площадку, SKU, количество и ожидаемую дату поступления. Распечатайте этикетку приёмки для каждой коробки и приложите этикетки товаров. Следите за проверкой, маркировкой, упаковкой и отправкой и сверяйте выполненные объёмы в разделе расчётов."
+      ]
+    ],
+    "import": [
+      [
+        "Расчёт партнёрского импорта и поставка в Корее",
+        "Компании в Корее запрашивают расчёт с указанием товаров, количества, адреса и сроков. Проверьте партнёра-импортёра, имя импортёра, документы и условия поставки. При частичных поставках сверяйте даты и объёмы каждой партии."
+      ]
+    ],
+    "recommerce": [
+      [
+        "Проверка возвратов и результаты FLEX",
+        "Сообщите ожидаемое число возвратов и правила проверки. FLEX принимает товары в WMS, фиксирует состояние и фото и решает, что вернуть на склад, перепаковать или отложить. Результаты и дальнейшие действия вам сообщит менеджер FLEX. Клиентский раздел RECOMMERCE пока недоступен."
+      ]
+    ]
+  }
+};
+  function visibleServiceNotes(){
+    return localizedServiceNotes[locale]?.[code] ?? serviceNotes[code].map(([koTitle,enTitle,koText,enText])=>
+      locale==='ko'?[koTitle,koText]:[enTitle,enText]);
+  }
   function drawServiceNotes() {
     let section = $('current-service-guide');
     if (!section) {
@@ -725,11 +734,8 @@
       section.style.cssText = 'margin-block:2rem;padding:clamp(16px,3vw,30px);border:1px solid var(--line);border-radius:12px;background:var(--white)';
       document.querySelector('.practice').before(section);
     }
-    const translation = localizedServiceNotes[locale]?.[code];
-    const language = translation ? locale : locale === 'ko' ? 'ko' : 'en';
-    const rows = translation ?? serviceNotes[code].map(([koTitle, enTitle, koText, enText]) =>
-      locale === 'ko' ? [koTitle, koText] : [enTitle, enText]
-    );
+    const language = localizedServiceNotes[locale]?.[code] ? locale : locale === 'ko' ? 'ko' : 'en';
+    const rows = visibleServiceNotes();
     const heading = '<h2 id="current-service-guide-heading" style="font-size:1.25rem;margin-bottom:12px">'+esc(serviceNoteHeading[locale] || serviceNoteHeading.en)+'</h2>';
     section.innerHTML = heading + rows.map(([label, text], i) =>
       '<details '+(i===0?'open ':'')+'lang="'+language+'" style="border-top:1px solid var(--line);padding:12px 0"><summary style="font-weight:700">'+esc(label)+'</summary><p style="margin-top:8px;line-height:1.7">'+esc(text)+'</p></details>'
