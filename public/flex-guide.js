@@ -20,42 +20,80 @@
   const t=(ko,english)=>locale==='ko'?ko:window.flexGuideLanguages.text[english]?.[locale]??english;
   const pick=p=>t(p[0],p[1]);
   const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+  const managedApplicationNotes = {
+  "ko": [
+    "현장 운영대행 신청",
+    "현장 운영대행은 FLEX가 운영대행 요금표를 게시한 뒤 신청할 수 있습니다."
+  ],
+  "en": [
+    "Applying for managed operations",
+    "You can apply for managed operations once FLEX publishes its managed operations rates."
+  ],
+  "ja": [
+    "現場運営代行のお申し込み",
+    "現場運営代行は、FLEXが代行料金表を公開した後にお申し込みいただけます。"
+  ],
+  "zh-CN": [
+    "申请现场运营代办",
+    "FLEX 公布现场运营代办价目表后，您即可申请该服务。"
+  ],
+  "zh-TW": [
+    "申請現場營運代管",
+    "FLEX 公布現場營運代管價目表後，您即可申請此服務。"
+  ],
+  "de": [
+    "Operative Abwicklung beantragen",
+    "Sie können die operative Abwicklung beantragen, sobald FLEX die zugehörige Preisliste veröffentlicht hat."
+  ],
+  "fr": [
+    "Demander la prise en charge des opérations",
+    "Vous pouvez demander la prise en charge des opérations sur site dès que FLEX publie les tarifs de ce service."
+  ],
+  "es": [
+    "Solicitar la gestión de operaciones",
+    "Puedes solicitar la gestión de operaciones en almacén cuando FLEX publique las tarifas del servicio."
+  ],
+  "ru": [
+    "Заявка на складское обслуживание",
+    "Вы сможете подать заявку на складское обслуживание после того, как FLEX опубликует тарифы на эту услугу."
+  ]
+};
   const rentalUsageNotes = {
   "ko": [
     "시스템 대여 월 사용량",
-    "시스템 대여 월 사용량은 한국시간 기준 출고 완료 건수로 집계합니다. 고객 대시보드에서 사용 건수, 잔여 건수, 초과요금을 확인할 수 있습니다."
+    "시스템 대여 월 사용량은 한국시간 기준 출고 완료 건수로 집계합니다. 사용 건수는 고객 대시보드에서 확인할 수 있습니다. 시스템 대여의 잔여 건수와 초과요금은 FLEX가 요금제를 지정한 뒤 고객 대시보드에 표시됩니다."
   ],
   "en": [
     "Monthly WMS rental usage",
-    "Monthly WMS rental usage counts shipments marked as dispatched, using Korea Standard Time (KST). Check your used and remaining shipment allowance and any overage charges in the customer dashboard."
+    "Monthly WMS rental usage counts shipments marked as dispatched, using Korea Standard Time (KST). You can check the number of shipments used in the customer dashboard. Your remaining shipment allowance and any overage charges appear in the customer dashboard once FLEX assigns your WMS rental plan."
   ],
   "ja": [
     "WMSレンタルの月間利用件数",
-    "WMSレンタルの月間利用件数は、韓国標準時（KST）で出荷が完了した荷物を集計します。利用済み件数、残り件数、超過料金はお客様のダッシュボードで確認できます。"
+    "WMSレンタルの月間利用件数は、韓国標準時（KST）で出荷が完了した荷物を集計します。利用済み件数、残り件数、超過料金はお客様のダッシュボードで確認できます。 利用済み件数はダッシュボードで確認できます。 残りの出荷可能件数と超過料金は、FLEXがWMSレンタルプランを設定した後にダッシュボードに表示されます。"
   ],
   "zh-CN": [
     "WMS 租用月度用量",
-    "WMS 租用的月度用量按韩国标准时间（KST）统计已完成出库的货件数。您可在客户控制台查看已用件数、剩余件数和超额费用。"
+    "WMS 租用的月度用量按韩国标准时间（KST）统计已完成出库的货件数。您可在客户控制台查看已用件数、剩余件数和超额费用。 您可在客户控制台查看已用件数。 FLEX 为您设置 WMS 租用方案后，客户控制台将显示剩余可用件数和超额费用。"
   ],
   "zh-TW": [
     "WMS 租用每月用量",
-    "WMS 租用的每月用量以韓國標準時間（KST）統計已完成出貨的貨件數。您可在客戶儀表板查看已使用件數、剩餘件數和超額費用。"
+    "WMS 租用的每月用量以韓國標準時間（KST）統計已完成出貨的貨件數。您可在客戶儀表板查看已使用件數、剩餘件數和超額費用。 您可以在客戶儀表板查看已使用件數。 FLEX 為您設定 WMS 租用方案後，客戶儀表板會顯示剩餘可用件數和超額費用。"
   ],
   "de": [
     "Monatliche Nutzung der WMS-Miete",
-    "Für die monatliche Nutzung der WMS-Miete zählen Sendungen mit abgeschlossenem Versand. Maßgeblich ist die koreanische Standardzeit (KST). Im Kunden-Dashboard sehen Sie, wie viele Sendungen Sie genutzt haben, wie viele noch enthalten sind und welche Mehrkosten anfallen."
+    "Für die monatliche Nutzung der WMS-Miete zählen Sendungen mit abgeschlossenem Versand. Maßgeblich ist die koreanische Standardzeit (KST). Im Kunden-Dashboard sehen Sie, wie viele Sendungen Sie bereits genutzt haben. Sobald FLEX Ihnen einen WMS-Miettarif zuweist, sehen Sie im Kunden-Dashboard Ihr verbleibendes Sendungskontingent und etwaige Mehrkosten."
   ],
   "fr": [
     "Utilisation mensuelle du WMS",
-    "L’utilisation mensuelle du WMS correspond au nombre d’envois dont l’expédition est terminée, selon l’heure normale de Corée (KST). Le tableau de bord client indique le nombre d’envois utilisés, le solde et les frais de dépassement."
+    "L’utilisation mensuelle du WMS correspond au nombre d’envois dont l’expédition est terminée, selon l’heure normale de Corée (KST). Le tableau de bord client affiche le nombre d’envois utilisés. Une fois votre formule de location du WMS attribuée par FLEX, le tableau de bord client affiche le nombre d’envois restants et les éventuels frais de dépassement."
   ],
   "es": [
     "Uso mensual del WMS",
-    "El uso mensual del WMS se calcula según el número de envíos marcados como despachados, en horario estándar de Corea (KST). En el panel de cliente puedes consultar los envíos utilizados, los que quedan y los cargos por exceso."
+    "El uso mensual del WMS se calcula según el número de envíos marcados como despachados, en horario estándar de Corea (KST). Puedes consultar los envíos utilizados en el panel de cliente. Cuando FLEX te asigne un plan de alquiler del WMS, verás en tu panel cuántos envíos te quedan y si hay cargos por exceso."
   ],
   "ru": [
     "Ежемесячное использование WMS",
-    "Ежемесячное использование WMS рассчитывается по числу отправлений, отгрузка которых завершена, по корейскому стандартному времени (KST). В личном кабинете видны использованный и оставшийся лимит, а также доплата за превышение."
+    "Ежемесячное использование WMS рассчитывается по числу отправлений, отгрузка которых завершена, по корейскому стандартному времени (KST). В личном кабинете видно, сколько отправлений уже учтено. После того как FLEX назначит тариф аренды WMS, в личном кабинете будут видны остаток лимита отправлений и доплата за его превышение."
   ]
 };
   const services={
@@ -763,7 +801,8 @@
     const notes = localizedServiceNotes[locale]?.[code] ?? serviceNotes[code].map(([koTitle,enTitle,koText,enText])=>
       locale==='ko'?[koTitle,koText]:[enTitle,enText]);
     if(code!=='e-shipping')return notes;
-    return [notes[0],rentalUsageNotes[locale]??rentalUsageNotes.en,...notes.slice(1)];
+    return [notes[0],managedApplicationNotes[locale]??managedApplicationNotes.en,
+      rentalUsageNotes[locale]??rentalUsageNotes.en,...notes.slice(1)];
   }
   function drawServiceNotes() {
     let section = $('current-service-guide');
