@@ -309,8 +309,8 @@
     [
       "MY SHIP 연결과 결합 할인",
       "MY SHIP linking and combined discount",
-      "구매 완료 후 국내 운송장이 연결되면 MY SHIP에서 입고와 배송을 확인할 수 있습니다. 표준 구매대행료는 $2.99 + 상품대금의 5.5%입니다. MY BUY 연계 박스가 포함된 배송 견적에는 $1.00 이상 할인 또는 조건에 따른 개봉 합포장비 할인(연계 박스 최대 3개)이 적용됩니다. 실제 할인과 국제 운임은 배송 견적에서 확인하세요.",
-      "After purchase, domestic tracking links the parcel to MY SHIP. The standard purchase fee is $2.99 plus 5.5% of the product value. A MY SHIP quote with linked MY BUY boxes includes at least $1.00 off or eligible unboxed consolidation savings for up to three linked boxes. Check the shipping quote for the actual discount and freight."
+      "구매 완료 후 국내 운송장이 연결되면 MY SHIP에서 입고와 배송을 확인할 수 있습니다. 일반 온라인몰 기본 구매대행은 주문당 $1.45, 개봉 검수 포함은 $2.90, 검수 영상이 포함된 정밀검수는 $4.90입니다. 기본·개봉 검수 주문의 상품값이 $150 이상이고 MY SHIP으로 해외배송하면 국제배송 견적에서 구매대행료를 차감합니다. MY BUY 연계 박스가 포함된 배송 견적에는 $1.00 이상 할인 또는 조건에 따른 개봉 합포장비 할인(연계 박스 최대 3개)이 적용됩니다. 실제 할인과 국제 운임은 배송 견적에서 확인하세요.",
+      "After purchase, domestic tracking links the parcel to MY SHIP. Standard online-store orders cost $1.45 per order, $2.90 with an unboxing inspection, or $4.90 for detailed inspection with a video. For Basic or unboxing-inspection orders with $150 or more in merchandise shipped via MY SHIP, the purchase fee is credited on the international shipping quote. A MY SHIP quote with linked MY BUY boxes includes at least $1.00 off or eligible unboxed consolidation savings for up to three linked boxes. Check the shipping quote for the actual discount and freight."
     ]
   ],
   "sourcing": [
@@ -384,7 +384,7 @@
       ],
       [
         "MY SHIPとの連携と併用割引",
-        "購入後、韓国内の追跡番号が登録されると、MY SHIPで入庫と配送状況を確認できます。標準の購入代行手数料は2.99米ドル＋商品代の5.5％です。MY BUY連携の箱が含まれる送料見積もりには、1.00米ドル以上の割引、または条件に応じて開梱しての同梱作業料の割引（連携箱は最大3箱）が適用されます。割引額と国際送料は配送見積もりをご確認ください。"
+        "購入後、韓国内の追跡番号が登録されると、MY SHIPで入庫と配送状況を確認できます。一般のオンラインショップでは1件につき基本手数料は1.45米ドル、開封検品付きは2.90米ドル、動画付きの詳細検品は4.90米ドルです。基本または開封検品付きの注文で商品代が150米ドル以上でMY SHIPの海外配送を利用する場合、送料見積もりから購入代行手数料を差し引きます。MY BUY連携の箱が含まれる送料見積もりには、1.00米ドル以上の割引、または条件に応じて開梱しての同梱作業料の割引（連携箱は最大3箱）が適用されます。割引額と国際送料は配送見積もりをご確認ください。"
       ]
     ],
     "sourcing": [
@@ -448,7 +448,7 @@
       ],
       [
         "关联 MY SHIP 与组合优惠",
-        "采购完成并关联韩国境内运单后，可在 MY SHIP 查询入库和配送。标准代购费为2.99美元加商品金额的5.5%。含 MY BUY 关联箱的配送报价可享至少1.00美元优惠，或按条件减免拆箱合箱费，最多适用3个关联箱。实际优惠和国际运费以配送报价为准。"
+        "采购完成并关联韩国境内运单后，可在 MY SHIP 查询入库和配送。普通网店订单的基础代购费为每单1.45美元，含开箱验货为2.90美元，含验货视频的精细验货为4.90美元。基础代购或含开箱验货的单笔商品金额满150美元且通过 MY SHIP 寄往海外时，代购费将从国际运费报价中抵扣。含 MY BUY 关联箱的配送报价可享至少1.00美元优惠，或按条件减免拆箱合箱费，最多适用3个关联箱。实际优惠和国际运费以配送报价为准。"
       ]
     ],
     "sourcing": [
@@ -512,7 +512,7 @@
       ],
       [
         "連結 MY SHIP 與組合優惠",
-        "採購完成並連結韓國境內運單後，可在 MY SHIP 查看入庫及配送。標準代購費為2.99美元加商品款的5.5%。含 MY BUY 連結箱的配送報價可享至少1.00美元優惠，或依條件減免拆箱合箱費，最多適用3個連結箱。實際優惠及國際運費以配送報價為準。"
+        "採購完成並連結韓國境內運單後，可在 MY SHIP 查看入庫及配送。一般網店訂單的基本代購費為每單1.45美元，含開箱驗貨為2.90美元，含驗貨影片的精細驗貨為4.90美元。基本代購或含開箱驗貨的單筆商品金額滿150美元且使用 MY SHIP 寄往海外時，代購費將從國際運費報價中扣抵。含 MY BUY 連結箱的配送報價可享至少1.00美元優惠，或依條件減免拆箱合箱費，最多適用3個連結箱。實際優惠及國際運費以配送報價為準。"
       ]
     ],
     "sourcing": [
