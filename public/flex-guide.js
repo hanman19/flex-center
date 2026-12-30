@@ -307,10 +307,10 @@
       "Submit a Korean product link, options and quantity, then review the quote for the item, local delivery and purchase service. FLEX purchases after payment is confirmed for live orders. Enable MY SHIP in your profile for international delivery. Once domestic tracking is entered, the purchase can move to MY SHIP for receiving and overseas delivery."
     ],
     [
-      "MY SHIP 연결과 결합 할인",
-      "MY SHIP linking and combined discount",
-      "구매 완료 후 국내 운송장이 연결되면 MY SHIP에서 입고와 배송을 확인할 수 있습니다. 일반 온라인몰 기본 구매대행은 주문당 $1.45, 개봉 검수 포함은 $2.90, 검수 영상이 포함된 정밀검수는 $4.90입니다. 기본·개봉 검수 주문의 상품값이 $150 이상이고 MY SHIP으로 해외배송하면 국제배송 견적에서 구매대행료를 차감합니다. MY BUY 연계 박스가 포함된 배송 견적에는 $1.00 이상 할인 또는 조건에 따른 개봉 합포장비 할인(연계 박스 최대 3개)이 적용됩니다. 실제 할인과 국제 운임은 배송 견적에서 확인하세요.",
-      "After purchase, domestic tracking links the parcel to MY SHIP. Standard online-store orders cost $1.45 per order, $2.90 with an unboxing inspection, or $4.90 for detailed inspection with a video. For Basic or unboxing-inspection orders with $150 or more in merchandise shipped via MY SHIP, the purchase fee is credited on the international shipping quote. A MY SHIP quote with linked MY BUY boxes includes at least $1.00 off or eligible unboxed consolidation savings for up to three linked boxes. Check the shipping quote for the actual discount and freight."
+      "구매대행료 차감과 결합 할인",
+      "Purchase fee credit and combined-service discount",
+      "한 주문의 상품값이 $150 이상이고 MY SHIP으로 해외배송하면, 기본 구매대행료 $1.45 또는 개봉 검수료 $2.90을 배송 견적에서 차감합니다. 정밀검수는 $4.90 그대로입니다. 지정 운송사에 인계하는 주문도 구매대행료 차감 대상에서 제외됩니다. 구매대행료 차감액은 MY SHIP 견적에서 결합 할인과 별도 항목으로 표시됩니다. 결합 할인은 연계 박스 최대 3개의 개봉 합포장비 면제 또는 배송비 $1 할인 조건을 따릅니다.",
+      "If your order contains at least $150 in merchandise and ships overseas with MY SHIP, we deduct the $1.45 Basic or $2.90 unboxing inspection fee from your shipping quote. Detailed inspection remains $4.90. Orders handed over to a carrier you choose receive no purchase fee credit. The MY SHIP quote shows the purchase fee credit separately from the combined-service discount. The latter covers unboxed consolidation for up to three eligible linked boxes or $1 off shipping, depending on the shipment."
     ]
   ],
   "sourcing": [
@@ -383,8 +383,8 @@
         "韓国商品のリンク、選択肢、数量を送り、商品代・韓国内送料・代行料の見積もりを確認します。実取引では入金確認後にFLEXが購入します。海外配送にはプロフィールでMY SHIPも選びます。韓国内追跡番号の登録後、MY SHIPで入庫と配送に進めます。"
       ],
       [
-        "MY SHIPとの連携と併用割引",
-        "購入後、韓国内の追跡番号が登録されると、MY SHIPで入庫と配送状況を確認できます。一般のオンラインショップでは1件につき基本手数料は1.45米ドル、開封検品付きは2.90米ドル、動画付きの詳細検品は4.90米ドルです。基本または開封検品付きの注文で商品代が150米ドル以上でMY SHIPの海外配送を利用する場合、送料見積もりから購入代行手数料を差し引きます。MY BUY連携の箱が含まれる送料見積もりには、1.00米ドル以上の割引、または条件に応じて開梱しての同梱作業料の割引（連携箱は最大3箱）が適用されます。割引額と国際送料は配送見積もりをご確認ください。"
+        "購入代行手数料の割引と併用特典",
+        "1件の商品代が150米ドル以上でMY SHIPの海外配送を利用すると、基本手数料の1.45米ドルまたは開封検品付きの2.90米ドルを送料見積もりから差し引きます。 詳細検品は4.90米ドルのままです。指定の配送業者に引き渡す注文も手数料割引の対象外です。 MY SHIPの見積もりでは、購入代行手数料の割引と併用特典を別々に表示します。併用特典では、条件に応じて連携箱3箱までの開梱・同梱作業料の免除、または送料1米ドルの割引が適用されます。"
       ]
     ],
     "sourcing": [
@@ -447,8 +447,8 @@
         "提交韩国商品链接、规格和数量，确认商品、韩国境内运费及代购服务报价。正式订单在确认付款后由FLEX购买。需要国际配送时，在个人资料中启用MY SHIP；登记韩国国内运单后可转入MY SHIP入库并安排海外配送。"
       ],
       [
-        "关联 MY SHIP 与组合优惠",
-        "采购完成并关联韩国境内运单后，可在 MY SHIP 查询入库和配送。普通网店订单的基础代购费为每单1.45美元，含开箱验货为2.90美元，含验货视频的精细验货为4.90美元。基础代购或含开箱验货的单笔商品金额满150美元且通过 MY SHIP 寄往海外时，代购费将从国际运费报价中抵扣。含 MY BUY 关联箱的配送报价可享至少1.00美元优惠，或按条件减免拆箱合箱费，最多适用3个关联箱。实际优惠和国际运费以配送报价为准。"
+        "代购费抵扣与联用优惠",
+        "单笔商品金额满150美元且通过 MY SHIP 寄往海外时，基础代购费1.45美元或含开箱验货的代购费2.90美元将从运费报价中抵扣。 精细验货仍为4.90美元。订单交给您指定的承运商时，也不抵扣代购费。 MY SHIP 报价会分别显示代购费抵扣和联用优惠。根据包裹情况，联用优惠可减免最多3个关联箱的拆箱合箱费，或减免1美元运费。"
       ]
     ],
     "sourcing": [
@@ -511,8 +511,8 @@
         "提交韓國商品連結、選項及數量，確認商品、韓國境內運費與代購報價。實際訂單經付款確認後由FLEX購買。需要海外寄送時，也請在個人資料啟用MY SHIP，登錄韓國國內運單後即可接續入庫與海外配送。"
       ],
       [
-        "連結 MY SHIP 與組合優惠",
-        "採購完成並連結韓國境內運單後，可在 MY SHIP 查看入庫及配送。一般網店訂單的基本代購費為每單1.45美元，含開箱驗貨為2.90美元，含驗貨影片的精細驗貨為4.90美元。基本代購或含開箱驗貨的單筆商品金額滿150美元且使用 MY SHIP 寄往海外時，代購費將從國際運費報價中扣抵。含 MY BUY 連結箱的配送報價可享至少1.00美元優惠，或依條件減免拆箱合箱費，最多適用3個連結箱。實際優惠及國際運費以配送報價為準。"
+        "代購費折抵與搭配優惠",
+        "單筆商品金額滿150美元且使用 MY SHIP 寄往海外時，基本代購費1.45美元或含開箱驗貨的代購費2.90美元將從運費報價中折抵。 精細驗貨仍為4.90美元。訂單交給您指定的承運商時，也不折抵代購費。 MY SHIP 報價會分別顯示代購費折抵和搭配優惠。依包裹情況，搭配優惠可減免最多3個連結箱的拆箱合箱費，或折抵1美元運費。"
       ]
     ],
     "sourcing": [
@@ -575,8 +575,8 @@
         "Senden Sie Link, Variante und Menge und prüfen Sie das Angebot für Ware, Inlandsversand und Einkaufsservice. Bei echten Aufträgen kauft FLEX nach Zahlungseingang. Aktivieren Sie für den Auslandsversand MY SHIP im Profil, damit die Bestellung nach Erfassung der Inlandssendungsnummer übernommen werden kann."
       ],
       [
-        "Verknüpfung mit MY SHIP und Kombirabatt",
-        "Sobald der Einkauf abgeschlossen und die koreanische Sendungsnummer verknüpft ist, sehen Sie Wareneingang und Versand in MY SHIP. Die Standardgebühr beträgt 2,99 USD plus 5,5 % des Warenwerts. Versandangebote mit verknüpften MY BUY-Kartons enthalten mindestens 1,00 USD Rabatt oder einen Nachlass für das Zusammenpacken nach dem Auspacken, sofern die Bedingungen erfüllt sind. Der Nachlass gilt für bis zu drei verknüpfte Kartons. Die tatsächlichen Beträge stehen im Versandangebot."
+        "Gutschrift der Kaufservicegebühr und Kombirabatt",
+        "Ab 150 USD Warenwert pro Bestellung ziehen wir bei Auslandsversand mit MY SHIP die Basisgebühr von 1,45 USD oder die Gebühr für die Auspackkontrolle von 2,90 USD vom Versandangebot ab. Die Detailprüfung kostet weiterhin 4,90 USD. Bei Übergabe an einen von Ihnen gewählten Versanddienstleister entfällt die Gutschrift. Im MY SHIP-Angebot werden die Gutschrift und der Kombirabatt getrennt ausgewiesen. Je nach Sendung ist das Zusammenpacken nach dem Auspacken für bis zu drei verknüpfte Kartons kostenlos oder der Versand wird um 1 USD günstiger."
       ]
     ],
     "sourcing": [
@@ -639,8 +639,8 @@
         "Envoyez le lien, la variante et la quantité, puis vérifiez le devis de l’achat, de la livraison locale et du service. Pour une commande réelle, FLEX achète après confirmation du paiement. Pour expédier à l’étranger, activez MY SHIP dans votre profil. Après saisie du suivi local, la commande peut y être réceptionnée et expédiée."
       ],
       [
-        "Lien avec MY SHIP et remise combinée",
-        "Une fois l’achat effectué et le suivi en Corée associé, la réception et l’expédition sont visibles dans MY SHIP. Les frais standard sont de 2,99 USD plus 5,5 % du prix des articles. Un devis d’expédition comprenant des cartons liés à MY BUY donne droit à une remise d’au moins 1,00 USD ou, selon les conditions, à une réduction des frais de groupage après déballage pour trois cartons liés au maximum. Vérifiez la remise et le transport international dans le devis d’expédition."
+        "Déduction des frais d’achat et remise combinée",
+        "À partir de 150 USD de produits par commande expédiée à l’étranger avec MY SHIP, les frais de base (1,45 USD) ou de contrôle au déballage (2,90 USD) sont déduits du devis d’expédition. L’inspection détaillée reste à 4,90 USD. La déduction ne s’applique pas si la commande est remise à un transporteur de votre choix. Le devis MY SHIP affiche séparément la déduction et la remise combinée. Selon l’envoi, cette remise couvre le groupage après déballage de trois cartons liés au maximum ou réduit le transport de 1 USD."
       ]
     ],
     "sourcing": [
@@ -703,8 +703,8 @@
         "Envía el enlace, las opciones y la cantidad. Revisa el presupuesto del producto, el envío local y el servicio de compra. En pedidos reales, FLEX compra tras confirmar el pago. Activa MY SHIP en tu perfil para recibir y enviar el pedido al extranjero cuando se registre el seguimiento nacional."
       ],
       [
-        "Vinculación con MY SHIP y descuento combinado",
-        "Después de la compra y de vincular el seguimiento en Corea, puedes ver en MY SHIP la recepción y el envío. La tarifa estándar es de 2,99 USD más el 5,5 % del precio de los productos. Un presupuesto de envío con cajas vinculadas a MY BUY incluye un descuento mínimo de 1,00 USD o, si se cumplen las condiciones, una rebaja en la agrupación tras desembalar hasta tres cajas vinculadas. Consulta el presupuesto de envío para ver el descuento aplicado y el flete internacional."
+        "Descuento de la tarifa de compra y ventaja combinada",
+        "Si los productos de un pedido suman al menos 150 USD y lo envías al extranjero con MY SHIP, descontamos del presupuesto de envío la tarifa básica de 1,45 USD o la de inspección al abrir el paquete de 2,90 USD. La inspección detallada sigue costando 4,90 USD. No se descuenta la tarifa de compra si entregamos el pedido al transportista que elijas. El presupuesto de MY SHIP muestra ambos descuentos por separado. Según el envío, la ventaja combinada cubre la agrupación tras desembalar hasta tres cajas vinculadas o descuenta 1 USD del envío."
       ]
     ],
     "sourcing": [
@@ -767,8 +767,8 @@
         "Отправьте ссылку, параметры и количество, затем проверьте расчёт товара, доставки по Корее и услуги покупки. Для реальных заказов FLEX покупает после подтверждения оплаты. Для отправки за рубеж включите MY SHIP в профиле. После добавления корейского трек-номера заказ можно передать в MY SHIP."
       ],
       [
-        "Связь с MY SHIP и скидка",
-        "Когда товар куплен и корейский трек-номер привязан, приёмка и доставка отображаются в MY SHIP. Стандартная комиссия — 2,99 USD плюс 5,5 % стоимости товаров. В расчёте доставки с коробками из MY BUY предусмотрена скидка не менее 1,00 USD либо, при соблюдении условий, скидка на объединение после распаковки для не более чем трёх связанных коробок. Фактическую скидку и стоимость международной доставки смотрите в расчёте."
+        "Вычет комиссии за выкуп и скидка за совместное использование",
+        "При стоимости товаров от 150 долларов США в одном заказе и международной доставке через MY SHIP из расчёта доставки вычитается базовая комиссия (1,45 доллара) или комиссия за проверку после распаковки (2,90 доллара). Детальная проверка по-прежнему стоит 4,90 доллара США. При передаче заказа выбранному вами перевозчику комиссия не вычитается. В расчёте MY SHIP вычет комиссии и скидка за совместное использование указаны отдельно. В зависимости от отправления скидка покрывает объединение после распаковки до трёх связанных коробок или уменьшает стоимость доставки на 1 доллар США."
       ]
     ],
     "sourcing": [
@@ -817,7 +817,7 @@
     const rows = visibleServiceNotes();
     const heading = '<h2 id="current-service-guide-heading" style="font-size:1.25rem;margin-bottom:12px">'+esc(serviceNoteHeading[locale] || serviceNoteHeading.en)+'</h2>';
     section.innerHTML = heading + rows.map(([label, text], i) =>
-      '<details '+(i===0?'open ':'')+'lang="'+language+'" style="border-top:1px solid var(--line);padding:12px 0"><summary style="font-weight:700">'+esc(label)+'</summary><p style="margin-top:8px;line-height:1.7">'+esc(text)+'</p></details>'
+      '<details '+(i===0||(code==='my-buy'&&i===1)?'open ':'')+'lang="'+language+'" style="border-top:1px solid var(--line);padding:12px 0"><summary style="font-weight:700">'+esc(label)+'</summary><p style="margin-top:8px;line-height:1.7">'+esc(text)+'</p></details>'
     ).join('');
   }
   function drawPage(){

@@ -686,5 +686,7 @@
   "옵션·수량, 눈에 보이는 파손·오염, 구성품과 판매처가 명시한 예약 특전을 확인하고 검수 영상 1개를 제공합니다.": "We check options, quantities, visible damage, stains, included parts and advertised pre-order bonuses, and provide one inspection video.",
   "정밀검수는 일반 온라인몰 주문 1건당 상품·옵션 3종, 총 5개까지입니다. 제품 자체의 밀봉은 개봉에 동의한 경우에만 풉니다.": "For standard online-store orders, detailed inspection covers up to three item or option types and five units in total. We open factory seals only with your permission.",
   "작동 시험·정품 감정·표시되지 않은 랜덤 사은품은 검수 범위에서 제외됩니다. 대량 주문과 추가 촬영은 별도 견적입니다.": "Functional tests, authenticity checks and unlisted random gifts are outside the inspection scope. Bulk orders and additional filming are quoted separately.",
-  "기본 구매대행 또는 개봉 검수 주문의 상품값이 $150 이상이면 MY SHIP 국제배송 견적에서 구매대행료를 차감합니다.": "For Basic or unboxing-inspection orders with at least $150 in merchandise, we credit the purchase fee on the MY SHIP international shipping quote."
+  "기본 구매대행 또는 개봉 검수 주문의 상품값이 $150 이상이면 MY SHIP 국제배송 견적에서 구매대행료를 차감합니다.": "For Basic or unboxing-inspection orders with at least $150 in merchandise, we credit the purchase fee on the MY SHIP international shipping quote.",
+  "한 주문의 상품값이 $150 이상이고 MY SHIP으로 해외배송하면, 기본 구매대행료 $1.45 또는 개봉 검수료 $2.90을 배송 견적에서 차감합니다.": "If your order contains at least $150 in merchandise and ships overseas with MY SHIP, we deduct the $1.45 Basic or $2.90 unboxing inspection fee from your shipping quote.",
+  "정밀검수는 $4.90 그대로입니다. 지정 운송사에 인계하는 주문도 구매대행료 차감 대상에서 제외됩니다.": "Detailed inspection remains $4.90. Orders handed over to a carrier you choose receive no purchase fee credit."
 }
