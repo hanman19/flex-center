@@ -658,5 +658,11 @@
   "작동 시험·정품 감정·표시되지 않은 랜덤 사은품은 검수 범위에서 제외됩니다. 대량 주문과 추가 촬영은 별도 견적입니다.": "Les tests de fonctionnement, l’authentification et les cadeaux aléatoires non annoncés sont exclus. Les commandes en volume et les prises de vue supplémentaires font l’objet d’un devis.",
   "기본 구매대행 또는 개봉 검수 주문의 상품값이 $150 이상이면 MY SHIP 국제배송 견적에서 구매대행료를 차감합니다.": "Pour une commande de base ou avec contrôle au déballage d’au moins 150 USD de produits, les frais d’achat sont déduits du devis d’expédition internationale MY SHIP.",
   "한 주문의 상품값이 $150 이상이고 MY SHIP으로 해외배송하면, 기본 구매대행료 $1.45 또는 개봉 검수료 $2.90을 배송 견적에서 차감합니다.": "À partir de 150 USD de produits par commande expédiée à l’étranger avec MY SHIP, les frais de base (1,45 USD) ou de contrôle au déballage (2,90 USD) sont déduits du devis d’expédition.",
-  "정밀검수는 $4.90 그대로입니다. 지정 운송사에 인계하는 주문도 구매대행료 차감 대상에서 제외됩니다.": "L’inspection détaillée reste à 4,90 USD. La déduction ne s’applique pas si la commande est remise à un transporteur de votre choix."
+  "정밀검수는 $4.90 그대로입니다. 지정 운송사에 인계하는 주문도 구매대행료 차감 대상에서 제외됩니다.": "L’inspection détaillée reste à 4,90 USD. La déduction ne s’applique pas si la commande est remise à un transporteur de votre choix.",
+  "HS 코드 확인과 화물 추적": "Vérification du code SH et suivi",
+  "주문 품목에 HS 코드를 입력하거나, 모르면 FLEX에 확인을 요청할 수 있습니다. 품목명이나 HS 코드가 선적 제한에 해당하면 관리자가 검토합니다. Tracking API를 활성화한 고객은 도착 국가와 입고·계측·분류·BAG·MAWB·운송사 인계 기록을 조회할 수 있습니다.": "Saisissez un code SH par article ou demandez à FLEX de le vérifier. Notre équipe examine les envois signalés par le nom de l’article ou son code SH. Si l’API de suivi est activée pour votre compte, vous pouvez consulter le pays de destination et les étapes de réception, de mesure, de tri, de mise en sac, de liaison MAWB et de remise au transporteur.",
+  "선적 보류와 국내 반송": "Blocage d’expédition et retour en Corée",
+  "선적 제한 검토 중에는 합포장과 해외 발송이 보류됩니다. 해외 발송 불가 판정을 받으면 주문관리에서 판매처 수거 또는 FLEX 신규 택배 반송을 신청할 수 있습니다. 처리 상태와 반송 운송장은 입고 운송장과 별도로 표시됩니다.": "Le groupage et l’expédition internationale sont suspendus pendant la vérification des restrictions. Si le colis ne peut pas être expédié à l’étranger, demandez dans vos commandes une collecte par le vendeur ou un retour en Corée organisé par FLEX. Le statut et le numéro de retour sont affichés séparément du suivi à l’arrivée.",
+  "이후 입고 박스 1개당 $0.90/일": "Puis 0,90 USD par carton reçu et par jour",
+  "2박스 이상 합포장 시 첫 박스부터 개당 $1.80. 단건을 그대로 보내면 포장 작업비는 무료입니다.": "À partir de deux cartons, 1,80 USD par carton dès le premier. La préparation d’un seul carton expédié tel quel est gratuite."
 }

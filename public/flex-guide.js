@@ -797,12 +797,142 @@
     ]
   }
 };
+  const recentServiceNotes={
+  "ko": {
+    "express": [
+      "HS 코드 확인과 화물 추적",
+      "주문 품목에 HS 코드를 입력하거나, 모르면 FLEX에 확인을 요청할 수 있습니다. 품목명이나 HS 코드가 선적 제한에 해당하면 관리자가 검토합니다. Tracking API를 활성화한 고객은 도착 국가와 입고·계측·분류·BAG·MAWB·운송사 인계 기록을 조회할 수 있습니다."
+    ],
+    "ship": [
+      "선적 보류와 국내 반송",
+      "선적 제한 검토 중에는 합포장과 해외 발송이 보류됩니다. 해외 발송 불가 판정을 받으면 주문관리에서 판매처 수거 또는 FLEX 신규 택배 반송을 신청할 수 있습니다. 처리 상태와 반송 운송장은 입고 운송장과 별도로 표시됩니다."
+    ],
+    "credit": [
+      "구매대행료 차감과 결합 할인",
+      "한 주문의 상품값이 $150 이상이고 MY SHIP으로 해외배송하면, 기본 구매대행료 $1.45 또는 개봉 검수료 $2.90을 배송 견적에서 차감합니다. 정밀검수는 $4.90 그대로입니다. 지정 운송사에 인계하는 주문도 구매대행료 차감 대상에서 제외됩니다."
+    ]
+  },
+  "en": {
+    "express": [
+      "HS code review and tracking",
+      "Enter an HS code for each item, or ask FLEX to check it. Staff review shipments flagged by an item name or HS code. If Tracking API access is enabled for your account, you can look up the destination country and events for receiving, measurement, sorting, bagging, MAWB and carrier handover."
+    ],
+    "ship": [
+      "Shipping holds and returns within Korea",
+      "Consolidation and international dispatch are paused during a shipping restriction review. If your parcel cannot ship overseas, use Orders to request seller pickup or a new domestic return shipment arranged by FLEX. The return status and tracking number are shown separately from inbound tracking."
+    ],
+    "credit": [
+      "Purchase fee credit and combined-service discount",
+      "If your order contains at least $150 in merchandise and ships overseas with MY SHIP, we deduct the $1.45 Basic or $2.90 unboxing inspection fee from your shipping quote. Detailed inspection remains $4.90. Orders handed over to a carrier you choose receive no purchase fee credit."
+    ]
+  },
+  "ja": {
+    "express": [
+      "HSコードの確認と貨物追跡",
+      "品目ごとにHSコードを入力できます。不明な場合はFLEXに確認を依頼してください。品名やHSコードが発送制限に該当すると、担当者が確認します。Tracking APIを有効にした顧客は、到着国と入庫・計測・仕分け・袋詰め・MAWB・運送会社への引き渡しの記録を照会できます。"
+    ],
+    "ship": [
+      "発送保留と韓国内での返品",
+      "発送制限の確認中は、同梱と海外発送が保留されます。海外発送不可の場合は、注文管理から販売店による集荷、またはFLEX手配の韓国内返品を申請できます。返品状況と追跡番号は、入庫時の追跡番号とは別に表示されます。"
+    ],
+    "credit": [
+      "購入代行手数料の割引と併用特典",
+      "1件の商品代が150米ドル以上でMY SHIPの海外配送を利用すると、基本手数料の1.45米ドルまたは開封検品付きの2.90米ドルを送料見積もりから差し引きます。 詳細検品は4.90米ドルのままです。指定の配送業者に引き渡す注文も手数料割引の対象外です。"
+    ]
+  },
+  "zh-CN": {
+    "express": [
+      "HS 编码核对与货物追踪",
+      "可为每件商品填写 HS 编码，不确定时可请 FLEX 核对。商品名称或 HS 编码触发运输限制时，由工作人员审核。已启用 Tracking API 的客户可查询目的国及入库、测量、分拣、装袋、MAWB 和承运商交接记录。"
+    ],
+    "ship": [
+      "发货暂缓与韩国境内退回",
+      "运输限制审核期间暂停合箱和国际发货。无法寄往海外的包裹，可在订单管理中申请卖家取件，或由 FLEX 安排新的韩国境内退件。退件进度和运单号与入库运单分开显示。"
+    ],
+    "credit": [
+      "代购费抵扣与联用优惠",
+      "单笔商品金额满150美元且通过 MY SHIP 寄往海外时，基础代购费1.45美元或含开箱验货的代购费2.90美元将从运费报价中抵扣。 精细验货仍为4.90美元。订单交给您指定的承运商时，也不抵扣代购费。"
+    ]
+  },
+  "zh-TW": {
+    "express": [
+      "HS 編碼核對與貨件追蹤",
+      "可為每項商品填寫 HS 編碼，不確定時可請 FLEX 核對。品名或 HS 編碼觸發運送限制時，由工作人員審查。已啟用 Tracking API 的客戶可查詢目的國及入庫、量測、分揀、裝袋、MAWB 和承運商交接紀錄。"
+    ],
+    "ship": [
+      "暫緩出貨與韓國境內退回",
+      "運送限制審查期間暫停合箱和國際寄送。無法寄往海外的包裹，可在訂單管理中申請賣家取件，或由 FLEX 安排新的韓國境內退件。退件進度及運單編號會和入庫運單分開顯示。"
+    ],
+    "credit": [
+      "代購費折抵與搭配優惠",
+      "單筆商品金額滿150美元且使用 MY SHIP 寄往海外時，基本代購費1.45美元或含開箱驗貨的代購費2.90美元將從運費報價中折抵。 精細驗貨仍為4.90美元。訂單交給您指定的承運商時，也不折抵代購費。"
+    ]
+  },
+  "de": {
+    "express": [
+      "HS-Code-Prüfung und Sendungsverfolgung",
+      "Geben Sie je Artikel einen HS-Code an oder bitten Sie FLEX um Prüfung. Bei Hinweisen auf Versandbeschränkungen anhand der Artikelbezeichnung oder des HS-Codes prüft unser Team die Sendung. Mit aktivierter Tracking API können Sie Zielland und Ereignisse von der Annahme über Vermessung, Sortierung, Frachtbeutel und MAWB bis zur Übergabe abfragen."
+    ],
+    "ship": [
+      "Versandstopp und Rücksendung innerhalb Koreas",
+      "Während der Prüfung auf Versandbeschränkungen ruhen Zusammenpacken und Auslandsversand. Ist ein Auslandsversand ausgeschlossen, können Sie in der Bestellübersicht die Abholung durch den Händler oder eine von FLEX organisierte Inlandsrücksendung beantragen. Rücksendestatus und Sendungsnummer werden getrennt von der Eingangsnummer angezeigt."
+    ],
+    "credit": [
+      "Gutschrift der Kaufservicegebühr und Kombirabatt",
+      "Ab 150 USD Warenwert pro Bestellung ziehen wir bei Auslandsversand mit MY SHIP die Basisgebühr von 1,45 USD oder die Gebühr für die Auspackkontrolle von 2,90 USD vom Versandangebot ab. Die Detailprüfung kostet weiterhin 4,90 USD. Bei Übergabe an einen von Ihnen gewählten Versanddienstleister entfällt die Gutschrift."
+    ]
+  },
+  "fr": {
+    "express": [
+      "Vérification du code SH et suivi",
+      "Saisissez un code SH par article ou demandez à FLEX de le vérifier. Notre équipe examine les envois signalés par le nom de l’article ou son code SH. Si l’API de suivi est activée pour votre compte, vous pouvez consulter le pays de destination et les étapes de réception, de mesure, de tri, de mise en sac, de liaison MAWB et de remise au transporteur."
+    ],
+    "ship": [
+      "Blocage d’expédition et retour en Corée",
+      "Le groupage et l’expédition internationale sont suspendus pendant la vérification des restrictions. Si le colis ne peut pas être expédié à l’étranger, demandez dans vos commandes une collecte par le vendeur ou un retour en Corée organisé par FLEX. Le statut et le numéro de retour sont affichés séparément du suivi à l’arrivée."
+    ],
+    "credit": [
+      "Déduction des frais d’achat et remise combinée",
+      "À partir de 150 USD de produits par commande expédiée à l’étranger avec MY SHIP, les frais de base (1,45 USD) ou de contrôle au déballage (2,90 USD) sont déduits du devis d’expédition. L’inspection détaillée reste à 4,90 USD. La déduction ne s’applique pas si la commande est remise à un transporteur de votre choix."
+    ]
+  },
+  "es": {
+    "express": [
+      "Revisión del código SA y seguimiento",
+      "Introduce el código SA de cada producto o pídele a FLEX que lo verifique. Nuestro equipo revisa los envíos señalados por el nombre del producto o su código SA. Si tienes activada la API de seguimiento, puedes consultar el país de destino y los eventos de recepción, medición, clasificación, ensacado, enlace con el MAWB y entrega al transportista."
+    ],
+    "ship": [
+      "Envíos retenidos y devoluciones en Corea",
+      "La agrupación y el envío internacional se suspenden mientras se revisan las restricciones. Si no se puede enviar el paquete al extranjero, solicita desde Pedidos que lo recoja el vendedor o que FLEX organice una devolución nacional. El estado y el número de seguimiento de la devolución aparecen por separado del seguimiento de entrada."
+    ],
+    "credit": [
+      "Descuento de la tarifa de compra y ventaja combinada",
+      "Si los productos de un pedido suman al menos 150 USD y lo envías al extranjero con MY SHIP, descontamos del presupuesto de envío la tarifa básica de 1,45 USD o la de inspección al abrir el paquete de 2,90 USD. La inspección detallada sigue costando 4,90 USD. No se descuenta la tarifa de compra si entregamos el pedido al transportista que elijas."
+    ]
+  },
+  "ru": {
+    "express": [
+      "Проверка кода ТН ВЭД и отслеживание",
+      "Укажите код ТН ВЭД для каждого товара или попросите FLEX его проверить. Сотрудники проверят отправление, если название товара или код указывают на ограничение. При активном доступе к API отслеживания можно узнать страну назначения и увидеть приёмку, обмер, сортировку, упаковку в мешки, привязку MAWB и передачу перевозчику."
+    ],
+    "ship": [
+      "Приостановка отправки и возврат по Корее",
+      "На время проверки ограничений объединение посылок и международная отправка приостанавливаются. Если товар нельзя отправить за рубеж, в разделе заказов можно запросить забор продавцом или возврат по Корее через FLEX. Статус и трек-номер возврата показаны отдельно от номера входящей посылки."
+    ],
+    "credit": [
+      "Вычет комиссии за выкуп и скидка за совместное использование",
+      "При стоимости товаров от 150 долларов США в одном заказе и международной доставке через MY SHIP из расчёта доставки вычитается базовая комиссия (1,45 доллара) или комиссия за проверку после распаковки (2,90 доллара). Детальная проверка по-прежнему стоит 4,90 доллара США. При передаче заказа выбранному вами перевозчику комиссия не вычитается."
+    ]
+  }
+};
   function visibleServiceNotes(){
     const notes = localizedServiceNotes[locale]?.[code] ?? serviceNotes[code].map(([koTitle,enTitle,koText,enText])=>
       locale==='ko'?[koTitle,koText]:[enTitle,enText]);
+    const recent=recentServiceNotes[locale]??recentServiceNotes.en;
+    if(code==='my-ship')return [...notes,recent.ship,recent.credit];
     if(code!=='e-shipping')return notes;
     return [notes[0],managedApplicationNotes[locale]??managedApplicationNotes.en,
-      rentalUsageNotes[locale]??rentalUsageNotes.en,...notes.slice(1)];
+      rentalUsageNotes[locale]??rentalUsageNotes.en,...notes.slice(1),recent.express];
   }
   function drawServiceNotes() {
     let section = $('current-service-guide');

@@ -688,5 +688,11 @@
   "작동 시험·정품 감정·표시되지 않은 랜덤 사은품은 검수 범위에서 제외됩니다. 대량 주문과 추가 촬영은 별도 견적입니다.": "Functional tests, authenticity checks and unlisted random gifts are outside the inspection scope. Bulk orders and additional filming are quoted separately.",
   "기본 구매대행 또는 개봉 검수 주문의 상품값이 $150 이상이면 MY SHIP 국제배송 견적에서 구매대행료를 차감합니다.": "For Basic or unboxing-inspection orders with at least $150 in merchandise, we credit the purchase fee on the MY SHIP international shipping quote.",
   "한 주문의 상품값이 $150 이상이고 MY SHIP으로 해외배송하면, 기본 구매대행료 $1.45 또는 개봉 검수료 $2.90을 배송 견적에서 차감합니다.": "If your order contains at least $150 in merchandise and ships overseas with MY SHIP, we deduct the $1.45 Basic or $2.90 unboxing inspection fee from your shipping quote.",
-  "정밀검수는 $4.90 그대로입니다. 지정 운송사에 인계하는 주문도 구매대행료 차감 대상에서 제외됩니다.": "Detailed inspection remains $4.90. Orders handed over to a carrier you choose receive no purchase fee credit."
+  "정밀검수는 $4.90 그대로입니다. 지정 운송사에 인계하는 주문도 구매대행료 차감 대상에서 제외됩니다.": "Detailed inspection remains $4.90. Orders handed over to a carrier you choose receive no purchase fee credit.",
+  "HS 코드 확인과 화물 추적": "HS code review and tracking",
+  "주문 품목에 HS 코드를 입력하거나, 모르면 FLEX에 확인을 요청할 수 있습니다. 품목명이나 HS 코드가 선적 제한에 해당하면 관리자가 검토합니다. Tracking API를 활성화한 고객은 도착 국가와 입고·계측·분류·BAG·MAWB·운송사 인계 기록을 조회할 수 있습니다.": "Enter an HS code for each item, or ask FLEX to check it. Staff review shipments flagged by an item name or HS code. If Tracking API access is enabled for your account, you can look up the destination country and events for receiving, measurement, sorting, bagging, MAWB and carrier handover.",
+  "선적 보류와 국내 반송": "Shipping holds and returns within Korea",
+  "선적 제한 검토 중에는 합포장과 해외 발송이 보류됩니다. 해외 발송 불가 판정을 받으면 주문관리에서 판매처 수거 또는 FLEX 신규 택배 반송을 신청할 수 있습니다. 처리 상태와 반송 운송장은 입고 운송장과 별도로 표시됩니다.": "Consolidation and international dispatch are paused during a shipping restriction review. If your parcel cannot ship overseas, use Orders to request seller pickup or a new domestic return shipment arranged by FLEX. The return status and tracking number are shown separately from inbound tracking.",
+  "이후 입고 박스 1개당 $0.90/일": "Then $0.90 per incoming box per day",
+  "2박스 이상 합포장 시 첫 박스부터 개당 $1.80. 단건을 그대로 보내면 포장 작업비는 무료입니다.": "For two or more boxes, $1.80 per box starting with the first box. There is no packing fee for a single box shipped as received."
 }
