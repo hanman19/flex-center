@@ -319,30 +319,36 @@
       "Quote for sourcing or buying overseas goods",
       "국내 기업과 국내 개인은 운영공간에서 견적을 요청할 수 있습니다. 상품 링크가 있으면 주소와 수량을, 찾고 싶은 상품이면 모델·규격과 참고 자료를 보내세요. 국내 기업은 자사 명의 수입 조건을, 개인은 개인 구매와 수령 조건을 견적에서 확인합니다.",
       "Businesses and individuals in Korea can request quotes in the workspace. Send a product link and quantity, or share the model, specifications and references for a product you want sourced. Business customers review import terms under their own name. Individuals review the terms for personal purchase and delivery."
+    ],
+    [
+      "견적 확인·승인·변경",
+      "Review, approve and update a quote",
+      "상품 링크로 견적을 요청하거나 링크 없이 모델명과 규격으로 상품을 찾아달라고 요청할 수 있습니다. 견적 요청 상세에서 총예상비용, FLEX 선입금, 직접 납부, 추후 정산 항목을 확인하고 최신 견적을 승인하세요. 견적서는 인쇄하거나 PDF로 저장할 수 있고, 추가 비용은 변경 요청에서 확인하고 승인할 수 있습니다.",
+      "Request a quote with a product link, or ask FLEX to find a product by model and specifications. Open the quote request to check the estimated total, any upfront payment to FLEX, direct payments and amounts due later. Approve the latest quote and print it or save it as a PDF. Review and approve additional costs in the change request."
     ]
   ],
   "prep": [
     [
-      "입고 예정 등록과 작업 확인",
-      "Register inbound goods and review work",
-      "운영공간의 입고 예정 등록에서 플랫폼·SKU·수량·도착 예정일을 입력하세요. 접수 뒤 박스별 입고 라벨을 출력하고 필요한 상품 라벨을 첨부합니다. 입고·작업 현황에서 검수, 라벨·포장, 출고 진행을 확인하고 이용 내역·정산에서 완료 수량을 대조합니다.",
-      "In the workspace, register expected inbound goods by platform, SKU, quantity and arrival date. Print a receiving label per box and attach any required item labels. Check inspection, labeling, packing and dispatch under Receiving and work status, and reconcile completed quantities in Usage and billing."
+      "엑셀 등록·라벨·정산",
+      "Excel upload, labels and billing",
+      "입고 예정 등록에서 상품을 직접 입력하거나 플랫폼별 엑셀 양식을 내려받아 업로드할 수 있습니다. 등록 후 FLEX 입고 박스 라벨을 출력하고, 필요한 상품 라벨 PDF는 SKU별로 첨부하세요. 입고·작업 현황에서 진행을, 이용 내역·정산에서 실제 완료 수량과 예상 작업비를 확인하세요.",
+      "Enter products manually or download and upload the Excel template for your platform. After registering inbound goods, print the FLEX receiving label for each box and attach any required product label PDFs by SKU. Check progress in Receiving and work status, and completed quantities and estimated charges in Usage and billing."
     ]
   ],
   "import": [
     [
-      "제휴 수입 견적과 국내 납품",
-      "Partner import quote and delivery in Korea",
-      "국내 기업이 운영공간에서 상품·수량·납품지·희망 일정을 보내 견적을 요청합니다. 견적과 계약에서 제휴 수입업체, 수입자 명의, 필요한 서류와 납품 조건을 확인하고 진행 내역을 조회하세요. 분할 납품은 건별 일정과 수량을 대조합니다.",
-      "Korean businesses request a quote in the workspace with the goods, quantities, delivery location and dates. Confirm the partner importer, importer of record, documents and delivery terms in the quote and agreement, then follow progress. For split deliveries, reconcile dates and quantities per delivery."
+      "견적 승인과 국내 납품 현황",
+      "Quote approval and delivery progress in Korea",
+      "운영공간에서 품목·수량과 국내 납품 장소·희망 일정을 적어 견적을 요청하세요. 표시된 견적을 승인하기 전에 수입자, 국내 공급 주체, 포함 비용과 납품 조건을 확인하세요. 승인 후에는 작업 목록에서 담당자가 기록한 수입·납품 진행과 완료 내역을 확인할 수 있습니다.",
+      "Request a quote in the workspace with the items, quantities, delivery location in Korea and preferred dates. Before approving the quote, confirm the importer of record, domestic supplier, included costs and delivery terms. After approval, check the work list for import and delivery updates and completion details recorded by your FLEX contact."
     ]
   ],
   "recommerce": [
     [
-      "FLEX 반품 검수와 결과 확인",
-      "FLEX return inspection and reporting",
-      "예상 반품 수량과 판정 기준을 담당자에게 전달합니다. FLEX가 WMS에서 반품을 입고하고 상태·사진을 확인해 재입고 가능, 재포장 필요, 보류로 분류합니다. 고객은 담당자를 통해 결과와 후속 작업을 확인합니다. 고객 운영공간의 RECOMMERCE 메뉴는 아직 제공하지 않습니다.",
-      "Share expected returns and inspection rules with your contact. FLEX receives returns in its WMS, records condition and photos, and classifies items for restocking, repacking or hold. Your contact shares the results and next steps. A customer RECOMMERCE workspace is not yet available."
+      "반품 검수 결과를 받는 방법",
+      "How you receive return inspection results",
+      "FLEX가 반품을 입고하고 상태·수량과 검수 사진을 기록한 뒤 재입고 가능, 재포장 필요, 보류로 분류합니다. 고객은 담당자를 통해 검수 결과와 후속 작업을 확인합니다. 검수 완료 수량과 실제 재포장 수량이 작업비 기준이며, 판매채널 재고 반영은 별도로 협의합니다. 현재 반품 WMS는 FLEX 운영팀이 사용합니다.",
+      "FLEX receives returns, records quantities, condition and inspection photos, and classifies goods as ready to restock, requiring repacking, or on hold. Ask your FLEX contact for results and next steps. Charges are based on units inspected and units actually repacked. Updating stock on your sales channel is arranged separately. The returns workspace is operated by FLEX staff."
     ]
   ]
 };
@@ -391,24 +397,28 @@
       [
         "海外商品の調達・購入見積もり",
         "韓国の企業・個人は運用画面から見積もりを依頼できます。商品リンクと数量、または探したい品の型番・仕様・参考資料を送ります。企業は自社名義の輸入条件、個人は購入・受け取り条件を確認します。"
+      ],
+      [
+        "見積もりの確認・承認・変更",
+        "商品リンクで見積もりを依頼するか、型番と仕様を伝えて商品を探すよう依頼できます。見積もり依頼の詳細で概算総額、FLEXへの前払い、直接支払い、後日精算を確認し、最新の見積もりを承認してください。印刷やPDF保存もでき、追加費用は変更依頼で確認・承認できます。"
       ]
     ],
     "prep": [
       [
-        "入庫予定の登録と作業確認",
-        "運用画面でプラットフォーム、SKU、数量、到着予定日を登録します。受付後、箱ごとの入庫ラベルを印刷し、必要な商品ラベルを添付します。入庫・作業状況で検品、ラベル、梱包、出荷を追跡し、利用履歴・精算で完了数量を照合します。"
+        "Excel取込・ラベル・精算",
+        "入庫予定では商品を直接入力するか、プラットフォーム別のExcelひな形をダウンロードしてアップロードできます。登録後、FLEX入庫用ラベルを箱ごとに印刷し、必要な商品ラベルPDFをSKU別に添付してください。入庫・作業状況で進捗を確認し、利用履歴・精算で完了数量と概算作業費を確認できます。"
       ]
     ],
     "import": [
       [
-        "提携輸入の見積もりと韓国内納品",
-        "韓国企業は運用画面に商品・数量・納品先・希望日を入力して見積もりを依頼します。提携輸入業者、輸入者名義、書類・納品条件を見積もりと契約で確認し、進捗と分割納品ごとの日程・数量を確認します。"
+        "見積もりの承認と韓国内納品の進捗",
+        "運用画面で品目・数量、韓国内の納品先と希望日程を入力し、見積もりを依頼します。承認前に輸入者名義、韓国内の供給元、費用の内訳と納品条件をご確認ください。承認後は作業一覧で、担当者が記録した輸入・納品の進捗と完了内容を確認できます。"
       ]
     ],
     "recommerce": [
       [
-        "FLEXによる返品検品と結果確認",
-        "返品予定数と判定基準を担当者へ伝えます。FLEXがWMSで入庫と状態・写真を確認し、再入庫可、再梱包、保留に分類します。結果と次の対応は担当者から案内します。顧客用RECOMMERCE画面は未提供です。"
+        "返品検品結果の受け取り方",
+        "FLEXが返品を受け付け、商品の状態・数量と検品写真を記録し、再入庫可・再梱包が必要・保留に分類します。結果と今後の対応はFLEX担当者にご確認ください。作業料は検品済みの数量と実際に再梱包した数量に基づきます。販売チャネルの在庫反映は別途ご相談ください。 返品WMSはFLEXの運用スタッフが使用します。"
       ]
     ]
   },
@@ -455,24 +465,28 @@
       [
         "海外商品寻源与采购报价",
         "韩国企业与个人可在工作区申请报价。有商品链接时填写链接及数量；需要寻源时提交型号、规格和资料。企业确认以本公司名义进口的条件，个人确认个人购买与收货条件。"
+      ],
+      [
+        "查看、批准与修改报价",
+        "可凭商品链接申请报价，也可仅提供型号和规格，请 FLEX 查找商品。在报价申请详情中查看预计总费用、向 FLEX 预付的款项、直接支付项及后续结算项，并批准最新版本。报价可打印或保存为 PDF；如有额外费用，可在变更申请中查看和批准。"
       ]
     ],
     "prep": [
       [
-        "登记来货计划并查看作业",
-        "在工作区登记平台、SKU、数量和预计到货日期。受理后打印每箱收货标签并上传所需商品标签。通过入库和作业状态查看验货、贴标、包装及出库进度，在使用和结算中核对完成数量。"
+        "Excel 导入、标签与结算",
+        "可手动填写商品，也可下载并上传相应平台的 Excel 模板。登记后请为每个箱子打印 FLEX 入库标签，并按 SKU 附上所需的商品标签 PDF。在入库与作业页面查看进度，在使用与结算页面查看实际完成数量和预计作业费。"
       ]
     ],
     "import": [
       [
-        "合作进口报价及韩国国内交付",
-        "韩国企业在工作区提交商品、数量、交付地址和日期以申请报价。确认合作进口商、进口主体、文件与交付条件后跟踪进度。分批交付时，按批核对日期和数量。"
+        "批准报价与查看韩国境内交货进度",
+        "在工作区填写品项、数量、韩国境内交货地点和期望日期，申请报价。批准前请确认进口商、韩国境内供货方、报价所含费用及交货条件。批准后，可在作业列表中查看对接人员登记的进口、交货进度和完成记录。"
       ]
     ],
     "recommerce": [
       [
-        "FLEX退货验货与结果",
-        "向联系人提供预计退货数量与判定标准。FLEX在WMS中接收入库，记录商品状态与照片，并分为可重新入库、需重新包装、暂缓处理。结果和后续由联系人告知。客户工作区暂未开放该功能。"
+        "如何获取退货验货结果",
+        "FLEX 接收入库退件，记录商品状况、数量和验货照片，并标记为可重新入库、需重新包装或暂缓处理。请向 FLEX 对接人员查询结果及后续安排。作业费按照已验货数量和实际重新包装数量计算。销售平台库存更新需另行协商。 退货工作区由 FLEX 运营人员使用。"
       ]
     ]
   },
@@ -519,24 +533,28 @@
       [
         "海外商品尋源與採購報價",
         "韓國企業與個人可在工作區申請報價。已有商品連結時填寫連結與數量；需要尋源時可提供型號、規格及參考資料。企業確認以自家名義進口的條件，個人則確認購買與收貨條件。"
+      ],
+      [
+        "查看、核准與變更報價",
+        "可提供商品連結申請報價，或提供型號與規格請 FLEX 尋找商品。在報價申請明細中查看預估總費用、向 FLEX 預付的款項、直接支付項目及後續結算項目，並核准最新版本。報價可列印或儲存為 PDF；額外費用可在變更申請中查看並核准。"
       ]
     ],
     "prep": [
       [
-        "登錄進貨計畫及查看作業",
-        "在工作區登錄平台、SKU、數量與預計到貨日。受理後列印每箱入庫標籤並附上所需商品標籤。於入庫與作業狀態查看驗貨、貼標、包裝及出庫，並於使用與結算核對完成數量。"
+        "Excel 匯入、標籤與結算",
+        "可直接填寫商品，也可下載並上傳對應平台的 Excel 範本。登錄後請為每個箱子列印 FLEX 入庫標籤，並依 SKU 附上所需的商品標籤 PDF。在入庫與作業頁面查看進度，在使用與結算頁面查詢實際完成數量與預估作業費。"
       ]
     ],
     "import": [
       [
-        "合作進口報價與韓國國內交付",
-        "韓國企業在工作區提供商品、數量、交付地址與日期申請報價。確認合作進口商、進口人名義、文件與交付條件後追蹤進度。分批交付請逐批核對日期及數量。"
+        "核准報價與查看韓國境內交貨進度",
+        "在工作區填寫品項、數量、韓國境內交貨地點與期望日期，以申請報價。核准前請確認進口商、韓國境內供貨方、報價包含的費用與交貨條件。核准後可在作業清單查看聯絡窗口記錄的進口、交貨進度與完成資訊。"
       ]
     ],
     "recommerce": [
       [
-        "FLEX退貨驗貨與結果",
-        "請向聯絡人提供預計退貨量與判定標準。FLEX在WMS入庫並記錄商品狀態與照片，分類為可重新入庫、需重新包裝或暫緩。結果與後續由聯絡人通知。目前尚未開放客戶工作區。"
+        "如何取得退貨驗貨結果",
+        "FLEX 接收退件，記錄商品狀況、數量及驗貨照片，並分類為可重新入庫、需重新包裝或暫緩處理。請向 FLEX 聯絡窗口查詢結果與後續安排。作業費依已驗貨及實際重新包裝的件數計算。銷售通路庫存更新另行協商。 退貨工作區由 FLEX 營運人員使用。"
       ]
     ]
   },
@@ -583,24 +601,28 @@
       [
         "Angebot für Beschaffung oder Kauf im Ausland",
         "Unternehmen und Privatpersonen in Korea können im Arbeitsbereich ein Angebot anfordern. Senden Sie Produktlink und Menge oder Modell, Spezifikationen und Referenzen. Unternehmen prüfen die Einfuhrbedingungen im eigenen Namen, Privatpersonen die Kauf- und Lieferbedingungen."
+      ],
+      [
+        "Angebot prüfen, freigeben und ändern",
+        "Fordern Sie ein Angebot per Produktlink an oder lassen Sie FLEX anhand von Modell und Spezifikationen suchen. Prüfen Sie in der Anfrage die geschätzten Gesamtkosten, Vorauszahlungen an FLEX, direkte Zahlungen und später fällige Beträge. Geben Sie das neueste Angebot frei und drucken Sie es aus oder speichern Sie es als PDF. Zusatzkosten können Sie im Änderungsantrag prüfen und freigeben."
       ]
     ],
     "prep": [
       [
-        "Wareneingang anmelden und Arbeit prüfen",
-        "Melden Sie Plattform, SKU, Menge und erwartete Ankunft im Arbeitsbereich an. Drucken Sie pro Karton ein Wareneingangsetikett und fügen Sie erforderliche Artikeletiketten hinzu. Verfolgen Sie Prüfung, Etikettierung, Verpackung und Versand und prüfen Sie erledigte Mengen in der Abrechnung."
+        "Excel-Import, Etiketten und Abrechnung",
+        "Erfassen Sie Artikel direkt oder verwenden Sie die Excel-Vorlage Ihrer Plattform. Drucken Sie nach der Anmeldung für jeden Karton ein FLEX-Eingangsetikett und fügen Sie die benötigten Artikeletiketten als PDF je SKU bei. Unter Wareneingang und Bearbeitung sehen Sie den Fortschritt und unter Nutzung und Abrechnung die erledigten Mengen und geschätzten Kosten."
       ]
     ],
     "import": [
       [
-        "Partnerimport und Lieferung in Korea",
-        "Unternehmen in Korea fordern im Arbeitsbereich ein Angebot mit Ware, Menge, Lieferadresse und Termin an. Prüfen Sie Partner, Importeur, Unterlagen und Lieferbedingungen im Angebot und Vertrag. Vergleichen Sie bei Teillieferungen Termine und Mengen je Lieferung."
+        "Angebotsfreigabe und Lieferstatus in Korea",
+        "Geben Sie im Arbeitsbereich Artikel, Mengen, Lieferort in Korea und Wunschtermin an. Prüfen Sie vor der Freigabe den eingetragenen Importeur, den Lieferanten in Korea sowie Leistungen, Kosten und Lieferbedingungen. In der Auftragsliste sehen Sie anschließend die von Ihrer Ansprechperson erfassten Fortschritts- und Abschlussmeldungen."
       ]
     ],
     "recommerce": [
       [
-        "Retourenprüfung und Ergebnis durch FLEX",
-        "Teilen Sie Rücksendemengen und Prüfkriterien mit. FLEX erfasst die Retouren im WMS, hält Zustand und Fotos fest und stuft sie zur Wiedereinlagerung, Neuverpackung oder Zurückstellung ein. Ergebnisse erhalten Sie von Ihrem Ansprechpartner. Ein Kundenbereich für RECOMMERCE ist noch nicht verfügbar."
+        "So erhalten Sie die Prüfergebnisse für Retouren",
+        "FLEX nimmt Retouren an, dokumentiert Zustand, Stückzahl und Fotos und stuft die Ware als wieder einlagerbar, neu zu verpacken oder zurückzustellen ein. Ihre FLEX-Ansprechperson teilt Ihnen das Ergebnis und die nächsten Schritte mit. Abgerechnet werden geprüfte und tatsächlich neu verpackte Stücke. Die Bestandsaktualisierung im Vertriebskanal wird separat vereinbart. Das Retouren-WMS wird vom FLEX-Team bedient."
       ]
     ]
   },
@@ -647,24 +669,28 @@
       [
         "Devis pour achat ou sourcing à l’étranger",
         "Les entreprises et les particuliers en Corée peuvent demander un devis dans l’espace de travail. Envoyez le lien et la quantité ou indiquez le modèle, les caractéristiques et les références recherchées. Les entreprises vérifient les conditions d’importation à leur nom, les particuliers celles de l’achat et de la livraison."
+      ],
+      [
+        "Consulter, approuver et modifier un devis",
+        "Demandez un devis avec un lien produit ou demandez à FLEX de rechercher le produit à partir de son modèle et de ses caractéristiques. Dans le détail de la demande, vérifiez le total estimé, l’acompte à FLEX, les paiements directs et les frais à régler ultérieurement. Approuvez la dernière version, puis imprimez-la ou enregistrez-la en PDF. Consultez et approuvez les frais supplémentaires dans la demande de modification."
       ]
     ],
     "prep": [
       [
-        "Enregistrer la réception et suivre les opérations",
-        "Enregistrez la plateforme, le SKU, la quantité et la date d’arrivée dans l’espace de travail. Imprimez une étiquette de réception par carton et joignez les étiquettes produit nécessaires. Suivez le contrôle, l’étiquetage, l’emballage et l’expédition, puis vérifiez les quantités dans la facturation."
+        "Import Excel, étiquettes et facturation",
+        "Saisissez les produits à la main ou utilisez le modèle Excel de votre plateforme. Après enregistrement, imprimez une étiquette de réception FLEX par carton et joignez les PDF d’étiquettes produit par SKU si nécessaire. Suivez les opérations dans Réception et traitement, puis consultez les quantités traitées et les frais estimés dans Utilisation et facturation."
       ]
     ],
     "import": [
       [
-        "Devis d’importation partenaire et livraison en Corée",
-        "Les entreprises en Corée demandent un devis en indiquant les produits, quantités, adresses et dates. Vérifiez le partenaire importateur, le nom de l’importateur, les documents et les modalités de livraison. Contrôlez les dates et quantités en cas de livraisons fractionnées."
+        "Validation du devis et suivi de la livraison en Corée",
+        "Dans l’espace de travail, indiquez les articles, les quantités, le lieu de livraison en Corée et les dates souhaitées. Avant de valider le devis, vérifiez l’importateur déclaré, le fournisseur local, les frais inclus et les conditions de livraison. Après validation, retrouvez dans la liste des opérations les mises à jour et le compte rendu de livraison saisis par votre contact."
       ]
     ],
     "recommerce": [
       [
-        "Contrôle des retours et résultats par FLEX",
-        "Indiquez à votre interlocuteur les volumes de retour et les critères de contrôle. FLEX réceptionne, relève l’état et prend des photos dans le WMS, puis classe les articles à remettre en stock, à reconditionner ou à mettre en attente. Votre interlocuteur vous communique les résultats. L’espace client dédié n’est pas encore disponible."
+        "Comment recevoir les résultats du contrôle des retours",
+        "FLEX réceptionne les retours, enregistre leur état, les quantités et les photos, puis classe les produits à remettre en stock, à réemballer ou à mettre en attente. Votre contact FLEX vous communique les résultats et la suite. Les frais sont calculés selon les unités contrôlées et effectivement réemballées. La mise à jour du stock sur votre canal de vente fait l’objet d’un accord séparé. L’espace de gestion des retours est utilisé par l’équipe FLEX."
       ]
     ]
   },
@@ -711,24 +737,28 @@
       [
         "Presupuesto de búsqueda o compra en el extranjero",
         "Empresas y particulares en Corea pueden solicitar presupuesto. Envía el enlace y la cantidad o indica el modelo, la especificación y las referencias del producto que buscas. Las empresas revisan las condiciones de importación a su nombre y los particulares las de compra y recepción."
+      ],
+      [
+        "Revisar, aprobar y modificar presupuestos",
+        "Solicita un presupuesto con un enlace del producto o pide a FLEX que lo busque por modelo y especificaciones. Revisa el total estimado, el anticipo a FLEX, los pagos directos y los gastos pendientes en el detalle de la solicitud. Aprueba la última versión, imprímela o guárdala como PDF. Puedes revisar y aprobar los costes adicionales en la solicitud de cambio."
       ]
     ],
     "prep": [
       [
-        "Registrar la recepción y consultar el trabajo",
-        "Registra la plataforma, el SKU, la cantidad y la fecha de llegada. Imprime una etiqueta de recepción por caja y adjunta las etiquetas de producto necesarias. Consulta la inspección, el etiquetado, el embalaje y la salida, y comprueba las cantidades en el historial y la liquidación."
+        "Importación desde Excel, etiquetas y liquidación",
+        "Introduce los productos manualmente o usa la plantilla de Excel de tu plataforma. Tras el registro, imprime una etiqueta de recepción FLEX por caja y adjunta por SKU los PDF de etiquetas que correspondan. Consulta el progreso en Recepción y trabajos, y las cantidades completadas y los cargos estimados en Uso y liquidación."
       ]
     ],
     "import": [
       [
-        "Presupuesto de importación y entrega en Corea",
-        "Las empresas en Corea solicitan presupuesto indicando productos, cantidades, dirección y fechas. Confirma el importador asociado, el titular de la importación, los documentos y las condiciones de entrega. Comprueba fechas y cantidades de cada entrega parcial."
+        "Aprobación del presupuesto y seguimiento de la entrega en Corea",
+        "Solicita un presupuesto en el área de trabajo con los artículos, las cantidades, el lugar de entrega en Corea y las fechas deseadas. Antes de aprobarlo, confirma quién figura como importador, quién suministra en Corea, los gastos incluidos y las condiciones. Después, consulta en la lista de trabajos el progreso y la finalización que registre tu contacto."
       ]
     ],
     "recommerce": [
       [
-        "Inspección de devoluciones y resultados de FLEX",
-        "Indica a tu contacto el volumen y los criterios de revisión. FLEX registra los retornos en el WMS, toma nota del estado y las fotos, y clasifica los artículos para reingreso, reembalaje o espera. Tu contacto informa de los resultados y pasos siguientes. El espacio de cliente de RECOMMERCE aún no está disponible."
+        "Cómo recibir los resultados de inspección de devoluciones",
+        "FLEX recibe las devoluciones, registra el estado, la cantidad y las fotos y clasifica los artículos para reponerlos, reembalarlos o dejarlos en espera. Tu contacto en FLEX te comunica los resultados y los siguientes pasos. Los cargos se calculan por las unidades revisadas o efectivamente reembaladas. La actualización del inventario en el canal de venta se acuerda aparte. El entorno de gestión de devoluciones lo utiliza el equipo de FLEX."
       ]
     ]
   },
@@ -775,24 +805,28 @@
       [
         "Расчёт поиска и покупки товаров за рубежом",
         "Компании и частные лица в Корее могут запросить расчёт в рабочем разделе. Укажите ссылку и количество либо пришлите модель, характеристики и примеры. Компании проверяют условия импорта от своего имени, частные лица — условия личной покупки и доставки."
+      ],
+      [
+        "Просмотр, утверждение и изменение расчёта",
+        "Запросите расчёт по ссылке на товар или попросите FLEX подобрать товар по модели и характеристикам. В деталях заявки проверьте общую предварительную стоимость, предоплату FLEX, прямые платежи и суммы к последующей оплате. Утвердите последнюю версию, распечатайте её или сохраните в PDF. Дополнительные расходы можно проверить и утвердить в заявке на изменение."
       ]
     ],
     "prep": [
       [
-        "Планирование приёмки и контроль работ",
-        "Укажите площадку, SKU, количество и ожидаемую дату поступления. Распечатайте этикетку приёмки для каждой коробки и приложите этикетки товаров. Следите за проверкой, маркировкой, упаковкой и отправкой и сверяйте выполненные объёмы в разделе расчётов."
+        "Импорт из Excel, этикетки и расчёт",
+        "Введите товары вручную или загрузите таблицу по шаблону вашей площадки. После регистрации распечатайте приёмную этикетку FLEX для каждой коробки и при необходимости приложите PDF товарных этикеток по SKU. Статус работ можно посмотреть в разделе приёмки и обработки, фактическое количество и предварительные расходы — в разделе услуг и расчётов."
       ]
     ],
     "import": [
       [
-        "Расчёт партнёрского импорта и поставка в Корее",
-        "Компании в Корее запрашивают расчёт с указанием товаров, количества, адреса и сроков. Проверьте партнёра-импортёра, имя импортёра, документы и условия поставки. При частичных поставках сверяйте даты и объёмы каждой партии."
+        "Утверждение расчёта и ход поставки по Корее",
+        "Укажите в рабочем разделе товары, количество, место доставки по Корее и желаемые сроки. Перед утверждением уточните, кто указан импортёром и поставщиком в Корее, какие расходы включены и каковы условия поставки. Затем проверяйте в списке работ этапы импорта, доставки и сведения о завершении, которые вносит ваш менеджер."
       ]
     ],
     "recommerce": [
       [
-        "Проверка возвратов и результаты FLEX",
-        "Сообщите ожидаемое число возвратов и правила проверки. FLEX принимает товары в WMS, фиксирует состояние и фото и решает, что вернуть на склад, перепаковать или отложить. Результаты и дальнейшие действия вам сообщит менеджер FLEX. Клиентский раздел RECOMMERCE пока недоступен."
+        "Как получить результаты проверки возвратов",
+        "FLEX принимает возвраты, фиксирует состояние, количество и фотографии, затем распределяет товары на повторное размещение, переупаковку или ожидание решения. Узнайте результаты и дальнейшие шаги у своего менеджера FLEX. Плата рассчитывается по фактически проверенным и переупакованным единицам. Обновление остатков на торговой площадке согласуется отдельно. Рабочим разделом возвратов пользуется команда FLEX."
       ]
     ]
   }
